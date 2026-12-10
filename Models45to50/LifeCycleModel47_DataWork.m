@@ -48,8 +48,16 @@
 % Rename the file which is .sps to _sps.txt
 % Rename the file which is _format.sps to _formate_sps.txt
 % (if you don't rename these ImportPSIDdata will just give a warning telling you to do so)
-% Then the following line of code will import that PSID data
-MyPSIDdataset=ImportPSIDdata('J325247');
+% Then the following lines of code will import that PSID data
+% ImportPSIDdata requires options.datatype, which must be either 'rawdata' or 'randomize'.
+% 'rawdata' imports the PSID data as downloaded, which is what we use here.
+% 'randomize' instead imports a randomized copy that keeps the 'shape' of the data (same
+% variables, same kinds of values), but in which no individual-level record is real. It is
+% intended for writing and debugging your data-analysis code without seeing the actual data,
+% for example when working with an AI/LLM, as the PSID Conditions of Use prohibit using
+% AI/LLMs with PSID data. Once the code works, do a single run with 'rawdata'.
+PSIDoptions.datatype='rawdata';
+MyPSIDdataset=ImportPSIDdata('J325247',PSIDoptions);
 
 % Reading the PSID documentation we learn that:
 % Whether or not family is in SEO is based on data variable "Family Number"
