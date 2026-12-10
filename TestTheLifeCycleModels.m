@@ -10,7 +10,7 @@
 % 7: Models 45-50 - GMM estimation
 % 8: Models A1-A12
 % 9: Assignments
-doPart=[0,0,0,1,0,0,0,0,0];
+doPart=[1,1,1,1,1,1,1,1,1];
 
 %% Diary of the command window output
 if exist('./TestLifeCycleDiary.txt','file')
