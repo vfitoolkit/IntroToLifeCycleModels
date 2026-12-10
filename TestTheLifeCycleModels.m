@@ -133,10 +133,9 @@ if doPart(3)==1
     fprintf('Now solving Life-Cycle Model 24: Using Names for Permanent Types: patient and impatient \n')
     LifeCycleModel24
 
-    % There is no model 25 (yet)
-    % clearvars -except doPart
-    % fprintf('Now solving Life-Cycle Model 25: More Permanent Types \n')
-    % LifeCycleModel25
+    clearvars -except doPart
+    fprintf('Now solving Life-Cycle Model 25: Two-Layer Permanent Types \n')
+    LifeCycleModel25
 
     clearvars -except doPart
     fprintf('Now solving Life-Cycle Model 26: Earnings Dynamics (Gaussian-Mixtures) \n')

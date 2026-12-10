@@ -217,12 +217,40 @@ The names we give the permanent types are automatically used for output, hence w
 
 
 
-\subsection{Life-Cycle model 25: More Permanent Types}
-There are lots of other things you can do with permanent types: different return functions, different number of periods, different exogenous shock processes, and much much more. Hopefully more examples coming soon :D
+\subsection{Life-Cycle model 25: Two-Layer Permanent Types}
+Life-Cycle model 23 gave agents a permanent type for the fixed-effect in earnings, $\alpha_i$. Life-Cycle model 24 gave agents a permanent type for the discount factor, $\beta$, and used names for the types. Now we will do both at once. One way to do this would be to simply create all the combinations (e.g., 'lowalphahighbeta') as different permanent types using one of the two approaches seen so far. Here we do something more advanced and use two `layers' of permanent type. There are three main advantages of using two layers: easier to set up (can be very tedious writing out all the combinations), easier to have the second layer types differ across the first-layer groupings, and we get statistics by layer. This is very helpful, e.g., if you have a model where the top-layer is countries and the bottom layer is gender, you will get results both at the top-layer (e.g., hours worked in Australia) and at the bottom layer (e.g., hours worked by women in Australia), and having gender-gaps differ by country is much easier to implement.
 
-If there is a particular thing you think would be good to see, please email or use forum:  \href{http://discourse.vfitoolkit.com/}{discourse.vfitoolkit.com}.
+VFI Toolkit does this with the PType2L commands, \textit{ValueFnIter\_{}FHorz\_{}PType2L}, \textit{StationaryDist\_{}FHorz\_{}PType2L}, \textit{LifeCycleProfiles\_{}FHorz\_{}PType2L}, and so on. The top layer is named ($Names\_{}i$, a cell array) and the bottom layer is numeric ($N\_{}i$). So here the top layer is patience, \{`patient',`impatient'\}, and the bottom layer is the five values of the earnings fixed-effect $\alpha_i$; there are $2 \times 5 = 10$ permanent types in total. The bottom layer can differ across each of the top layer permanent types.
+
+Anything that depends on the top layer is a structure keyed by $Names\_{}i$, so $Params.beta.patient$ and $Params.beta.impatient$, exactly as in Life-Cycle model 24. Anything that depends on the bottom layer is a vector of length $N\_{}i$, exactly as in Life-Cycle model 23. Something that depends on both is a structure keyed by $Names\_{}i$ whose entries are vectors of length $N\_{}i$, which is what we do with $\alpha_i$. Note also that $N\_{}i$ is itself allowed to be a structure keyed by $Names\_{}i$, so the number of bottom-layer types can differ across top-layer types (we do not use this here).
+
+The household problem is just that of Life-Cycle model 23, and indeed the model reuses its return function unchanged. What is new is not the problem an individual agent solves, but which agents there are. The return function never needs to know anything about permanent types; it simply receives whichever $\alpha_i$ and $\beta$ belong to the type currently being solved.
+
+We give the patient agents an ability distribution skewed towards high $\alpha_i$ and the impatient agents one skewed towards low $\alpha_i$, so that patience and earnings ability are positively correlated, as they are empirically. The two then compound each other: the patient save more out of any given income, and they are also the ones with the higher incomes.
+
+The permanent types, and the correlation between the two layers, are as follows. The top layer is patience, $\beta_{patient}=0.96$ and $\beta_{impatient}=0.90$, which in the codes is $Params.beta.patient=0.96$ and $Params.beta.impatient=0.90$. The distribution over the top layer is $Pr(patient)=0.6$ and $Pr(impatient)=0.4$, which in the codes is $Params.betadist=[0.6,0.4]$ together with $TopPTypeDistParamNames=\{'betadist'\}$ to tell VFI Toolkit that this parameter is the distribution of the top layer. The bottom layer is the earnings fixed-effect, $\alpha_i \in \{e^{0.5},e^{0.3},1,e^{-0.3},e^{-0.5}\}$, which in the codes is $Params.alpha\_{}i.patient=exp([0.5,0.3,0,-0.3,-0.5])$ (and the same for $Params.alpha\_{}i.impatient$). The distribution of the bottom layer depends on the top layer,
+\begin{eqnarray*}
+Pr(\alpha_i \mid patient) &=& (0.25,\; 0.25,\; 0.30,\; 0.15,\; 0.05) \\
+Pr(\alpha_i \mid impatient) &=& (0.05,\; 0.15,\; 0.30,\; 0.25,\; 0.25)
+\end{eqnarray*}
+which in the codes is $Params.alphadist.patient=[0.25,0.25,0.30,0.15,0.05]$ and $Params.alphadist.impatient=[0.05,0.15,0.30,0.25,0.25]$, together with $PTypeDistParamNames=\{'alphadist'\}$ to tell VFI Toolkit that this parameter is the distribution of the bottom layer (conditional on the top layer). Because the patient put more weight on the high values of $\alpha_i$, patience and ability are positively correlated.
+
+For the case where the two layers are independent, we instead give both top-layer types the ability distribution of the population as a whole,
+\begin{eqnarray*}
+Pr^{indep}(\alpha_i \mid patient) = Pr^{indep}(\alpha_i \mid impatient) &=& 0.6\, Pr(\alpha_i \mid patient) + 0.4\, Pr(\alpha_i \mid impatient) \\
+&=& (0.17,\; 0.21,\; 0.30,\; 0.19,\; 0.13)
+\end{eqnarray*}
+which in the codes is
+\begin{eqnarray*}
+Params.alphadist\_{}independent &=& Params.betadist(1)*Params.alphadist.patient \\
+&& + Params.betadist(2)*Params.alphadist.impatient
+\end{eqnarray*}
+after which we set $Params.alphadist.patient$ and $Params.alphadist.impatient$ both equal to it. This leaves the marginal distribution of ability unchanged, and removes the correlation.
+
+To see what the correlation does, the codes solve the model once and then compute the agent distribution twice: once with the two layers correlated, and once with them independent. The marginal distribution of ability and the marginal distribution of patience are identical across the two, by construction, so the only thing that differs is whether the high-ability agents are also the patient ones. Note that the value functions and policies do not need to be recomputed for the second one: they depend on the parameters, not on how many agents are of each type, so only the agent distribution is redone.
+
+With the two layers correlated, mean assets are 1.54, against 1.43 when they are independent, so about 8\% higher, and the standard deviation of assets is about 9\% higher. Relative to the mean, however, the dispersion of assets barely changes: the coefficient of variation is 1.51 against 1.49, and the Gini of assets is 0.715 against 0.706. So in this model the correlation between patience and ability mainly raises the level of wealth, with its spread rising roughly in proportion, rather than making wealth noticeably more unequal.
+
+Statistics come back both grouped over everyone and separately conditional on each top-layer type, as in $AgeConditionalStats.earnings.Mean$ and $AgeConditionalStats.earnings.patient.Mean$. There are also statistics conditional on each bottom-layer type, as in $AgeConditionalStats.earnings.patient.ptype001.Mean$ (note that conditioning on the bottom-layer implies also conditioning on the layer above).
 
 The following Life-Cycle model 26 also uses permanent types, for the same purpose of modelling a fixed-effect as was seen in Life-Cycle model 23.
-
-
-
