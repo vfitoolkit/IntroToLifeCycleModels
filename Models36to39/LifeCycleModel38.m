@@ -1,5 +1,5 @@
-%% Life-Cycle Model 38: Loss Aversion (Prospect Theory)
-% Alter life-cycle model 10 to have loss-aversion
+%% Life-Cycle Model 38: Prospect Theory (Loss Aversion and Rank-Dependent Expected Utility)
+% Alter life-cycle model 10 to have loss-aversion, and use rank-dependent expected utility
 
 % There are essentially three parts to using loss aversion.
 % 1. Set up the loss-aversion parameters
@@ -24,7 +24,13 @@ Params.theta=0.5; % the (inverse of) the importance of loss aversion, relative t
 vfoptions.residualasset=1; % Using an residual asset
 simoptions.residualasset=1;
 
-% That is all. Every other line of code is unchanged!! Loss aversion really is that easy ;)
+% Probability weighting (rank-dependent expected utility), the other half of prospect theory:
+% when taking the expectation of next period value, the probabilities are replaced by decision weights
+vfoptions.exoticpreferences='RankDependentEUtility';
+vfoptions.probweightingFn=@(p,pw_gamma) (p.^pw_gamma)./((p.^pw_gamma+(1-p).^pw_gamma).^(1./pw_gamma)); % Tversky and Kahneman (1992) probability weighting function
+Params.pw_gamma=0.61; % Tversky and Kahneman (1992) estimate
+
+% That is all. Every other line of code is unchanged!! Prospect Theory really is that easy ;)
 
 %% How does VFI Toolkit think about this?
 %

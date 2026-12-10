@@ -208,7 +208,7 @@ if doPart(5)==1
     LifeCycleModel37B
 
     clearvars -except doPart
-    fprintf('Now solving Life-Cycle Model 38: Loss Aversion (Prospect Theory) \n')
+    fprintf('Now solving Life-Cycle Model 38: Prospect Theory (Loss Aversion and Rank-Dependent Expected Utility) \n')
     LifeCycleModel38
 
     clearvars -except doPart
