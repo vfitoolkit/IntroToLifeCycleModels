@@ -6,7 +6,7 @@
 % 3: Models 20-30 - shocks and permanent types
 % 4: Models 31-35, 35Balt - portfolio choice
 % 5: Models 36-39, 36B, 37B, 39B - alternative preferences
-% 6: Models 40-44 - two states
+% 6: Models 40-44 - two and three endogenous states
 % 7: Models 45-50 - GMM estimation
 % 8: Models A1-A12
 % 9: Assignments
@@ -240,18 +240,21 @@ if doPart(6)==1
     fprintf('Now solving Life-Cycle Model 43: experienceassetz (Earnings-Indexed Pensions) \n')
     LifeCycleModel43
 
-    % Model 44 is not finished yet (its subsection in the pdf is still
-    % commented out), so leave it out of the test for now
+    clearvars -except doPart
+    fprintf('Now solving Life-Cycle Model 44A: Three standard endogenous states (Housing and Retirement) \n')
+    LifeCycleModel44A
 
-    % clearvars -except doPart
-    % fprintf('Now solving Life-Cycle Model 44: Liquid and Illiquid Assets \n')
-    % LifeCycleModel44
+    clearvars -except doPart
+    fprintf('Now solving Life-Cycle Model 44B: Two standard endogenous states and an experienceasset (Housing and Human Capital) \n')
+    LifeCycleModel44B
+
+    clearvars -except doPart
+    fprintf('Now solving Life-Cycle Model 44C: One standard endogenous state and two experienceassetz (Human Capital and Earnings-Indexed Pensions) \n')
+    LifeCycleModel44C
 
 end
 
 %% Part 7: Models 45-50
-% Temporarily running only Model 46, while debugging it; the other five are
-% commented out below and doPart is set to run only this part
 if doPart(7)==1
 
     clearvars -except doPart
@@ -357,11 +360,6 @@ if doPart(9)==1
     clearvars -except doPart
     fprintf('Now solving Assignment 2 Life-Cycle Model: Alternative Utility Functions \n')
     Assignment2_LifeCycleModel
-
-    % Assignment3_LifeCycleModel.m does not exist yet, so this stays commented out
-    % clearvars -except doPart
-    % fprintf('Now solving Assignment 3 Life-Cycle Model \n')
-    % Assignment3_LifeCycleModel
 
     clearvars -except doPart
     fprintf('Now solving Assignment 4 Life-Cycle Model: Deterministic income growth with exogenous labor supply and exogenous shocks \n')

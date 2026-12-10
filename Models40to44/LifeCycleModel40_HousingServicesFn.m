@@ -1,6 +1,6 @@
-function housingservices=LifeCycleModel40_HousingServicesFn(aprime,hprime,a,h,z,w,r,p,theta,upsilon,phi,delta_o,agej,Jr,pension,kappa_j)
+function housingservices=LifeCycleModel40_HousingServicesFn(aprime,houseprime,a,house,z,w,r,p,theta,upsilon,phi,delta_o,agej,Jr,pension,kappa_j)
 % Returns housing services consumed this period:
-%   d for renters (chosen at price p; here solved analytically), hprime for owners.
+%   d for renters (chosen at price p; here solved analytically), houseprime for owners.
 
 % Income (working age vs retired)
 if agej<Jr
@@ -9,16 +9,16 @@ else
     income=pension;
 end
 
-% Housing transactions cost (paid when h changes)
-if hprime==h
-    tau_hhprime=0;
+% Housing transactions cost (paid when house changes)
+if houseprime==house
+    tau_house=0;
 else
-    tau_hhprime=phi*h;
+    tau_house=phi*house;
 end
 
-resources=income+(1+r)*a+(1-delta_o)*h-tau_hhprime;
+resources=income+(1+r)*a+(1-delta_o)*house-tau_house;
 
-if hprime==0
+if houseprime==0
     %% Renter (analytic split of cspend into c and p*d; see
     % http://discourse.vfitoolkit.com/t/models-with-housing-a-simplification-to-handle-renters-splitting-cspend-analytically-into-consumption-c-and-housing-services-d/653)
     cspend=resources-aprime; % cspend=c+p*d
@@ -32,7 +32,7 @@ if hprime==0
     housingservices=d;
 else
     %% Owner
-    housingservices=hprime;
+    housingservices=houseprime;
 end
 
 end

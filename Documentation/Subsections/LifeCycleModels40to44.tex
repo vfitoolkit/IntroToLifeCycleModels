@@ -1,33 +1,32 @@
-All of our examples thus far have had one endogenous state. We now turn to examples with more than one endogenous state, and also to other kinds of endogenous states. We start with Life-Cycle Model 40, which has two standard endogenous states, used for assets and housing. Life-Cycle Models 41-42 demonstrate two other types of endogenous state, which the toolkit calls experienceasset, experienceassetu.
-We actually already saw two other types of endogenous state, the riskyasset in the portfolio-choice models of Life-Cycle Models 31-35, as well as residualasset in Life-Cycle Model 38. Some of these two endogenous state models may throw out-of-memory errors on smaller/older gpus; if this occurs you can try setting \textit{vfoptions.lowmemory=1}, which uses loops (over exogenous shocks) to reduce memory use but comes at the cost of slower runtimes.
+All of our examples thus far have had one endogenous state. We now turn to examples with more than one endogenous state, and also to other kinds of endogenous states. We start with Life-Cycle Model 40, which has two standard endogenous states, used for assets and housing. Life-Cycle Models 41-43 demonstrate three other types of endogenous state, which the toolkit calls \textit{experienceasset}, \textit{experienceassetu}, and \textit{experienceassetz}. Lastly, in Life-Cycle Model 44 we show how to set up three endogenous state models: 44A shows three standard endogenous states, 44B shows two standard and one experienceasset, 44C shows one standard and two experience asset. Some of these two or more endogenous state models may throw out-of-memory errors on smaller/older gpus; if this occurs you can try setting \textit{vfoptions.lowmemory=1}, which uses loops (over exogenous shocks) to reduce memory use but comes at the cost of slower runtimes.
 
 A standard endogenous asset in VFI Toolkit has a current endogenous state $a$, and next period endogenous state $aprime$ can be chosen directly (and as a result, $aprime$ and $a$ both appear in the ReturnFn and the FnsToEvaluate). For other endogenous asset types we again have the current endogenous state $a$, but next periods endogenous state $aprime$ cannot be chosen directly (and as a result, only $a$ appears in the ReturnFn and the FnsToEvaluate).
 
-We already saw the example of 'riskyasset' in the portfolio-choice problems in Life-Cycle Models 31-35, where $aprime(d,u)$, that is next period endogenous state is a function of decision variable $d$ and i.i.d. between-period shock $u$.
-
-'experienceasset' models $aprime(d,a)$, that is next period endogenous state is a function of the current endogenous state $a$ and a decision variable $d$. This can be used for anything that cumuluates based on current decisions, and in Life-Cycle Model 41 we will use it for 'female labor force partipation history'. 'experienceassetu' models $aprime(d,a,u)$, that is next period endogenous state is a function of the current endogenous state $a$ a decision variable $d$ and an i.i.d. between-period shock $u$. This can be used for anything that cumuluates with uncertainty and based on current decisions, and in Life-Cycle Model 42 we will use it for uncertain human capital. While the main uses of 'experienceasset' and 'experienceassetu' are modelling human capital and uncertain human capital, the can of course be used for anything where $aprime(d,a)$ and $aprime(d,a,u)$ are relevant, respectively.
+'experienceasset' models $aprime(d,a)$, that is next period endogenous state is a function of the current endogenous state $a$ and a decision variable $d$. This can be used for anything that cumuluates based on current decisions, and in Life-Cycle Model 41 we will use it for 'female labor force partipation history'. 'experienceassetu' models $aprime(d,a,u)$, that is next period endogenous state is a function of the current endogenous state $a$ a decision variable $d$ and an i.i.d. between-period shock $u$. This can be used for anything that cumuluates with uncertainty and based on current decisions, and in Life-Cycle Model 42 we will use it for uncertain human capital. 'experienceassetz' models $aprime(d,a,z)$, that is next period endogenous state is a function of the current endogenous state $a$ a decision variable $d$ and a markov shock $z$. This can be used for anything that cumuluates based on current decisions and current markov, and in Life-Cycle Model 43 we will use it for cumulating life-time earnings so that we can implement a pension indexed to life-time earnings. These experienceasset variants (there are also others, listed shortly below) can be used for modelling anything that cumulates.\footnote{If you look carefully, you will see that actually \textit{experienceasset} itself could be used to model a standard endogenous state. Just set the grid on the decision variable equal to the next period endogenous state grid, and have $aprime(d,a)=d$. They can also be powerful at modelling some quite complex endogenous states by setting up complicated $aprime(d,a)$ functions.}
 
 When using any alternative endogenous state together with a standard endogenous state, the ordering is that the standard endogenous state, call it $a1$, is first and the alternative endogenous state, call it $a2$ is second. So in the ReturnFn and FnsToEvaluate we will have $a1prime,a1,a2$ (recall alternative states mean we cannot choose $a2prime$ directly); with decision variables before these and exogenous states after these. If the model has multiple decision variables, the 'last' decision variables will be understood as those that determine the evolution of the alternative endogenous state.
 
+We actually already saw two other types of endogenous state, the \textit{riskyasset} in the portfolio-choice models of Life-Cycle Models 31-35, as well as residualasset in Life-Cycle Model 38. With \textit{riskyasset} we had $aprime(d,u)$, that is next period endogenous state is a function of decision variable $d$ and an i.i.d. between-period shock $u$.
 
-Summarizing, we have
+Summarizing, and listing the various other kinds of alternative states the toolkit supports, we have
 \begin{itemize}
  \item riskyasset: $aprime(d,u)$
  \item experienceasset: $aprime(d,a)$
  \item experienceassetu: $aprime(d,a,u)$
-%  \item experienceassetz: $aprime(d,a,z)$
-%  \item experienceassete: $aprime(d,a,e)$
-%  \item experienceassetze: $aprime(d,a,z,e)$
+ \item experienceassetz: $aprime(d,a,z)$
+ \item experienceassete: $aprime(d,a,e)$
+ \item experienceassetze: $aprime(d,a,z,e)$
+ \item experienceassetsemiz: $aprime(d,a,semiz)$
  \item residualasset: $a2prime(d,a1prime,a1)$
 \end{itemize}
 
-For experienceasset and experienceassetu, while the decision variable is chosen on the grid, the value for $aprime$ is evaluated using linear interpolation, and so you can use less points on experienceasset and experienceassetu than you would on a standard endogenous state.
+For all alternative endogenous states, while the decision variable is chosen on the grid, the value for $aprime$ is evaluated using linear interpolation, and so you can use less points on an experienceasset (or other alternative endogenous state) than you would on a standard endogenous state.
 
 Both divide-and-conquer and grid interpolation layer can only be applied to standard endogenous states, not the any of the alternative endogneous states.\footnote{This is a limiation of codes, conceptually it could be done.} In a model with two standard endogenous states, when you use divide-and-conquer and grid interpolation layer the are applied only to the first of the two standard endogenous states. For models with one standard endogenous state and one non-standard endogenous state, you can use divide-and-conquer and grid interpolation layer and they will be applied only to the standard endogenous state.
 
 
 \subsection{Life-Cycle model 40: Two Endogenous States (Housing)}
-The household has two standard endogenous states: financial assets $a$ and housing $h$. In each period the household chooses whether to be a renter ($hprime=0$) or an owner ($hprime>0$). Renters purchase housing services $d$ at rental price $p$. Owners receive housing services equal to the size of their house, so housing services are $hprime$. Owners may borrow against their house subject to a downpayment requirement $\gamma$, so $aprime\geq -(1-\gamma)hprime$. Renters cannot borrow ($aprime\geq 0$). A transactions cost $\phi h$ is paid whenever the household changes house ($hprime \neq h$), and owner-occupied housing depreciates at rate $\delta_o$. Every other feature of the model (preferences over consumption, earnings process, retirement, survival, warm glow) follows the earlier intro Life-Cycle Models.
+The household has two standard endogenous states: financial assets $a$ and housing $house$. In each period the household chooses whether to be a renter ($houseprime=0$) or an owner ($houseprime>0$). Renters purchase housing services $d$ at rental price $p$. Owners receive housing services equal to the size of their house, so housing services are $houseprime$. Owners may borrow against their house subject to a downpayment requirement $\gamma$, so $aprime\geq -(1-\gamma)houseprime$. Renters cannot borrow ($aprime\geq 0$). A transactions cost $\phi house$ is paid whenever the household changes house ($houseprime \neq house$), and owner-occupied housing depreciates at rate $\delta_o$. Every other feature of the model (preferences over consumption, earnings process, retirement, survival, warm glow) follows the earlier intro Life-Cycle Models.
 
 Per-period utility is CES over the nondurable consumption good and housing services,
 \begin{equation*}
@@ -35,13 +34,17 @@ Per-period utility is CES over the nondurable consumption good and housing servi
 \end{equation*}
 which collapses to Cobb-Douglas, $u(c,d)=\frac{1}{1-\sigma}\left(c^\theta d^{1-\theta}\right)^{1-\sigma}$, when $\upsilon=0$.
 
-Letting $y_j = w \kappa_j z$ if $j<Jr$ and $y_j=pension$ otherwise, and writing $\tau(h,hprime)=\phi h \cdot \mathbb{I}_{(hprime\neq h)}$, the household problem is
+Letting $y_j = w \kappa_j z$ if $j<Jr$ and $y_j=pension$ otherwise, and writing $\tau(house,houseprime)=\phi house \cdot \mathbb{I}_{(houseprime\neq house)}$, the household problem is
 \begin{eqnarray*}
- V(a,h,z,j) &=& \max_{c,d,aprime,hprime} u(c,d) + (1-s_j)\beta \mathbb{I}_{(j\geq Jr+10)} warmglow(aprime+(1-\delta_o)hprime) \\
-&& \quad \quad \quad \quad \quad \quad + s_j \beta E[V(aprime,hprime,zprime,j+1)|z] \\
-&& \text{if renter (}hprime=0\text{):} \quad c + p d + aprime = y_j + (1+r) a + (1-\delta_o) h - \tau(h,hprime), \; aprime \geq 0 \\
-&& \text{if owner (}hprime>0\text{):} \quad d=hprime, \quad c + hprime + aprime = y_j + (1+r) a + (1-\delta_o) h - \tau(h,hprime) \\
-&& \phantom{\text{if owner (}hprime>0\text{):}} \; aprime \geq -(1-\gamma) hprime \\
+ V(a,house,z,j) &=& \max_{c,d,aprime,houseprime} u(c,d) \\
+&& \quad + (1-s_j)\beta \mathbb{I}_{(j\geq Jr+10)} warmglow(aprime+(1-\delta_o)houseprime) \\
+&& \quad + s_j \beta E[V(aprime,houseprime,zprime,j+1)|z] \\
+&& \text{if renter (}houseprime=0\text{):} \\
+&& \quad c + p d + aprime = y_j + (1+r) a + (1-\delta_o) house - \tau(house,houseprime), \quad aprime \geq 0 \\
+&& \text{if owner (}houseprime>0\text{):} \\
+&& \quad d=houseprime \\
+&& \quad c + houseprime + aprime = y_j + (1+r) a + (1-\delta_o) house - \tau(house,houseprime) \\
+&& \quad aprime \geq -(1-\gamma) houseprime \\
 && log(zprime)=\rho_z log(z) + \epsilon, \; \epsilon \sim N(0,\sigma_{\epsilon,z}^2)
 \end{eqnarray*}
 Note that for the renter the static choice of $d$ given $cspend\equiv c+pd$ has a closed-form CES solution, so $d$ does not need to be carried as a decision variable: the return function simply splits $cspend$ analytically into $c$ and $pd$. The derivation is at \url{http://discourse.vfitoolkit.com/t/models-with-housing-a-simplification-to-handle-renters-splitting-cspend-analytically-into-consumption-c-and-housing-services-d/653}.
@@ -59,7 +62,7 @@ Empirically, perhaps the most important difference between male and female labor
 
 The rest of the household problem is as close as possible to earlier examples, and is,
 \begin{eqnarray*}
- V(a,h,z,j) &=& \max_{c,aprime,p} \frac{c^{1-\sigma}}{1-\sigma} - \varphi p + (1-s_j)\beta  \mathbb{I}_{(j>=Jr+10)} warmglow(aprime)    \\
+ V(a,h,z,j) &=& \max_{aprime,p} \frac{c^{1-\sigma}}{1-\sigma} - \varphi p + (1-s_j)\beta  \mathbb{I}_{(j>=Jr+10)} warmglow(aprime)    \\
  && \quad \quad \quad \quad \quad \quad  + s_j \beta E[V(aprime,hprime,zprime,j+1)|z] \\
 && \text{if }j<Jr: \; c+aprime=(1+r)a+ y_{m,j} + y_f - childcarecosts_j p\\
 && \phantom{\text{if }j<Jr:} \; y_f=p h z \\
@@ -79,7 +82,7 @@ The household will have two endogenous states, the first is a standard endogenou
 
 The household problem is,
 \begin{eqnarray*}
- V(a,h,z,j) &=& \max_{c,aprime,s,l} \frac{c^{1-\sigma}}{1-\sigma} + \varphi \frac{leisure^{1-\eta}}{1-\eta} + (1-s_j)\beta  \mathbb{I}_{(j>=Jr+10)} warmglow(aprime)    \\
+ V(a,h,z,j) &=& \max_{aprime,s,l} \frac{c^{1-\sigma}}{1-\sigma} + \varphi \frac{leisure^{1-\eta}}{1-\eta} + (1-s_j)\beta  \mathbb{I}_{(j>=Jr+10)} warmglow(aprime)    \\
  && \quad \quad \quad \quad \quad \quad  + s_j \beta E[V(aprime,hprime,zprime,j+1)|z] \\
 && \text{if }j<Jr: \; c+aprime=(1+r)a+ w h l z \\
 && \phantom{\text{if }j<Jr:} \; hprime=u (ability (s h)^{\alpha_h} + (1-\delta_h) h) \\
@@ -104,7 +107,7 @@ Why experienceassetz and not the plain experienceasset of Life-Cycle model 41? B
 
 The household problem is,
 \begin{eqnarray*}
- V(a,\bar{e},z,j) &=& \max_{c,aprime,h} \frac{c^{1-\sigma}}{1-\sigma} - \psi \frac{h^{1+\eta}}{1+\eta} + (1-s_j)\beta  \mathbb{I}_{(j>=Jr+10)} warmglow(aprime)    \\
+ V(a,\bar{e},z,j) &=& \max_{aprime,h} \frac{c^{1-\sigma}}{1-\sigma} - \psi \frac{h^{1+\eta}}{1+\eta} + (1-s_j)\beta  \mathbb{I}_{(j>=Jr+10)} warmglow(aprime)    \\
  && \quad \quad \quad \quad \quad \quad  + s_j \beta E[V(aprime,\bar{e}prime,zprime,j+1)|z] \\
 && \text{if }j<Jr: \; c+aprime=(1+r)a+ w \kappa_j z h \\
 && \phantom{\text{if }j<Jr:} \; \bar{e}prime=\bar{e}+\frac{w \kappa_j z h - \bar{e}}{j} \\
@@ -126,5 +129,66 @@ The interesting economics is what this does to labor supply. Working an extra ho
 
 More generally, experienceassetz will be useful for any kind of model where you want next period endogenous state to be a function of this period endogenous state, a decision variable, and the exogenous markov state, so $aprime(d,a,z)$. Note that it is important when setting up $n\_{}a$ that the endogenous state is the second asset, and for the grids you create $a\_{}grid$ as a stacked column vector of the grids for each of the two assets. And that if you have multiple decision variables, when setting up $n\_{}d$ the decision that matters for the experienceassetz must be the last one, and for the grids you create $d\_{}grid$ as a stacked column vector of the grids for each decision variable. You can also use an experienceassetz in a one endogenous state model (as the only endogenous state).
 
-% \subsection{Life-Cycle model 44: Liquid and Illiquid Assets}
-% We are going to use experienceasset, which was originally developed for human capital and which we saw in Life-Cycle Model 42, and now reuse it by noticing that it is actually useful for any asset in which we can think about choosing the 'change in assets', and where the magnitudes of these changes are substantially smaller than the magnitudes of the assets. We can therefore use experienceasset to model such assets, putting less points on d than we do on a, and taking advantage of the fact that the changes in assets are smaller than the asset holdings. Specifically, we will use experienceasset to model 'illiquid assets'.
+\subsection{Life-Cycle models 44A, 44B and 44C: Three Endogenous States}
+So far we have seen two endogenous states set up in a few different ways: two standard endogenous states (Life-Cycle model 40), and a standard endogenous state together with an experience asset (Life-Cycle models 41-43). Life-Cycle models 44A, 44B and 44C show how to set up models with three endogenous states, one for each of the ways these can be combined:
+\begin{itemize}
+\item 44A: three standard endogenous states (financial assets, housing, and whether retired).
+\item 44B: two standard endogenous states and an experienceasset (financial assets, housing, and human capital).
+\item 44C: one standard endogenous state and two experienceassetz (financial assets, human capital, and lifetime average earnings).
+\end{itemize}
+In all three cases the endogenous states are set up just as with two: $n\_{}a$ has one entry per endogenous state, and $a\_{}grid$ is a stacked column vector of the grid for each. Any experience assets must come after the standard endogenous states. The ReturnFn and FnsToEvaluate take the next-period values of the standard endogenous states, then the current values of all the endogenous states, then the exogenous states; the next-period values of any experience assets are not inputs, as they are not chosen directly.
+
+\subsubsection*{Life-Cycle model 44A: three standard endogenous states (Housing and Retirement)}
+In every model so far retirement happened at a fixed age, $Jr$. Here we add a retirement decision to the housing model of Life-Cycle model 40. From age 60 the household can retire, it must have retired by age 70, and retirement is absorbing (you cannot un-retire). The decision to retire is made one period ahead: choosing $retiredprime=1$ today means you are retired next period. This is just like choosing $aprime$ or $houseprime$, so $retired$ is a third standard endogenous state, with only two grid points, 0 (working) and 1 (retired). Anything that is `chosen today and is a state tomorrow' can be set up as a standard endogenous state, even when it can only take two values.
+
+What makes households retire at different ages is health. Health is a three-state markov process (good, fair, poor) whose transition probabilities depend on age, with health tending to get worse as you get older. Health matters in two ways: working incurs a disutility $\psi_{health}$ which is higher the worse your health, and poor health lowers labor productivity by a factor $\kappa_{health}$ (equal to 1, 0.85 and 0.6 for good, fair and poor health). Retiring means giving up earnings for the pension, so it is the households in poor health, for whom working is both less pleasant and less well paid, that retire early. The codes plot the fraction retired by age, separately for those in good and in poor health.
+
+The household problem is that of Life-Cycle model 40, with the retirement decision added,
+\begin{eqnarray*}
+ V(a,house,retired,zprod,health,j) &=& \max_{c,d,aprime,houseprime,retiredprime} u(c,d) \\
+&& \quad - \psi_{health} (1-retired) \\
+&& \quad + (1-s_j)\beta \mathbb{I}_{(j\geq Jr_{max}+5)} warmglow(aprime+(1-\delta_o)houseprime) \\
+&& \quad + s_j \beta E[V(aprime,houseprime,retiredprime, \\
+&& \quad \quad \quad \quad \quad \quad zprodprime,healthprime,j+1)|zprod,health] \\
+&& y=\begin{cases} w \kappa_j \kappa_{health} zprod & \text{if } retired=0 \\ pension & \text{if } retired=1 \end{cases} \\
+&& retiredprime = \begin{cases} 0 & \text{if } j+1<Jr_{min} \\
+0 \text{ or } 1 & \text{if } retired=0, Jr_{min}\leq j+1<Jr_{max} \\
+1 & \text{if } retired=1, \text{ or } j+1\geq Jr_{max} \end{cases}
+\end{eqnarray*}
+where the budget constraint, the renting/owning, and the collateral constraint are exactly as in Life-Cycle model 40 (with income $y$), and $Jr_{min}$ and $Jr_{max}$ are the model periods corresponding to ages 60 and 70. As in Life-Cycle model 40, the renter's choice of housing services $d$ has a closed-form solution given $cspend\equiv c+p_{rent}d$, so $d$ is not a decision variable in the codes: the return function simply splits $cspend$ analytically into $c$ and $p_{rent}d$.
+
+With two exogenous markov states we set $n\_{}z=[n\_{}zprod,n\_{}health]$, so the exogenous states are $z=(zprod,health)$, as in Life-Cycle model 27, and because the health transitions depend on age we input an age-dependent transition matrix (as in Life-Cycle model A4); the codes build it as the Kronecker product of the health transition matrix at each age with the transition matrix for $zprod$.
+
+\subsubsection*{Life-Cycle model 44B: two standard endogenous states and an experienceasset (Housing and Human Capital)}
+This combines the housing of Life-Cycle model 40 with the human capital of Life-Cycle model 41. Financial assets $a$ and housing $house$ are standard endogenous states, and human capital $hc$ is an experienceasset. Each period the household decides whether to work, $p \in \{0,1\}$; earnings are $w\, hc\, z\, p$, and human capital evolves as in Life-Cycle model 41, $hcprime=exp(log(hc)+hc_{accum,j} p-\delta_{hc}(1-p))$, rising when working and depreciating when not. Working incurs a disutility $\psi p$, and there is no working once retired (at the fixed age $Jr$).
+
+The household problem is,
+\begin{eqnarray*}
+ V(a,house,hc,z,j) &=& \max_{c,d,aprime,houseprime,p} u(c,d) - \psi p \\
+&& \quad + (1-s_j)\beta \mathbb{I}_{(j\geq Jr+10)} warmglow(aprime+(1-\delta_o)houseprime) \\
+&& \quad + s_j \beta E[V(aprime,houseprime,hcprime,zprime,j+1)|z] \\
+&& \text{if }j<Jr: \; y = w\, hc\, z\, p, \quad \text{if }j\geq Jr: \; y=pension, \; p=0 \\
+&& hcprime=exp(log(hc)+hc_{accum,j} p-\delta_{hc}(1-p)), \quad p \in \{0,1\}
+\end{eqnarray*}
+where again the budget constraint, renting/owning, and collateral constraint are as in Life-Cycle model 40. (Because $p$ is now the decision to work, the rental price of housing services is called $p_{rent}$ in the codes.) Again as in Life-Cycle model 40, the renter's choice of housing services $d$ has a closed-form solution, so $d$ is not a decision variable in the codes, and the return function splits $cspend\equiv c+p_{rent}d$ analytically into $c$ and $p_{rent}d$.
+
+With an experienceasset VFI Toolkit requires that the experienceasset is the last of the endogenous states, so $n\_{}a=[n\_{}assets,n\_{}house,n\_{}hc]$, and the decision variable that controls the experienceasset is the last decision variable. The ReturnFn takes $(p,aprime,houseprime,a,house,hc,z,\dots)$. Divide-and-conquer and the grid interpolation layer are used, applied to the first endogenous state, financial assets.
+
+\subsubsection*{Life-Cycle model 44C: one standard endogenous state and two experienceassetz (Human Capital and Earnings-Indexed Pensions)}
+We now use both human capital and earnings-indexed pensions, essentially combining Life-Cycle models 41 and 43 although human capital accumulation now also depends on $z$. As there, lifetime average earnings $\bar{e}$ is an experienceassetz which determines the pension. Now earnings also depend on human capital, $w\, hc\, z\, h$, where $h$ is the fraction of time worked, and human capital is accumulated by `learning-by-doing', $hcprime=(1-\delta_{hc}) hc + hc_{accum,j}\, z\, h$, where how much you learn depends on how much you work and on $z$. So human capital is also an experienceassetz, and the model has two of them. The main trick for two experienceassetz is that you set up $aprime(d,a,z)$ as a single function whoese last input 'whicha' determines which of the two to output the next-period value for.
+
+The household problem is,
+\begin{eqnarray*}
+ V(a,hc,\bar{e},z,j) &=& \max_{aprime,h} \frac{c^{1-\sigma}}{1-\sigma} - \psi \frac{h^{1+\eta}}{1+\eta} + (1-s_j)\beta  \mathbb{I}_{(j>=Jr+10)} warmglow(aprime)    \\
+ && \quad \quad \quad \quad \quad \quad  + s_j \beta E[V(aprime,hcprime,\bar{e}prime,zprime,j+1)|z] \\
+&& \text{if }j<Jr: \; c+aprime=(1+r)a+ w\, hc\, z\, h \\
+&& \phantom{\text{if }j<Jr:} \; \bar{e}prime=\bar{e}+\frac{w\, hc\, z\, h - \bar{e}}{j} \\
+&& \text{if }j>=Jr: \; c+aprime=(1+r)a + pension(\bar{e}) \\
+&& \phantom{\text{if }j>=Jr:} \; \bar{e}prime=\bar{e} \\
+&& hcprime=(1-\delta_{hc}) hc + hc_{accum,j}\, z\, h \\
+&& 0 \leq h \leq 1, aprime\geq 0 \\
+&& log(zprime)=\rho_z log(z) + \epsilon, \; \epsilon \sim N(0,\sigma_{\epsilon,z}^2)
+\end{eqnarray*}
+with the pension formula of Life-Cycle model 43.
+
+With two experience assets we set \textit{vfoptions.experienceassetz=2} (rather than 1), and $n\_{}a=[n\_{}assets,n\_{}hc,n\_{}\bar{e}]$. Both laws of motion are given by a single \textit{vfoptions.aprimeFn}, whose first inputs are $(h,hc,\bar{e},z,whicha)$: the decision variable, the two experience assets, the exogenous state, and then $whicha$, which says which of the two experience assets to return the next period value of (1 for $hcprime$, 2 for $\bar{e}prime$). It is done this way because on the gpu a function can only have one output, so the toolkit calls it once for each experience asset. The ReturnFn takes $(h,aprime,a,hc,\bar{e},z,\dots)$. Divide-and-conquer and the grid interpolation layer are again used on the first endogenous state, financial assets. Note that computing the expectation of next period value requires interpolating over both experience assets, which uses quite a lot of gpu memory, and so the grids in this model are kept fairly small.

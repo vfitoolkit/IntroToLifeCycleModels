@@ -1,11 +1,11 @@
 %% Life-Cycle Model 40: Two Endogenous States (Housing)
-% Two endogenous states: a (financial assets), h (housing)
+% Two endogenous states: a (financial assets), house (housing)
 % One exogenous state: z (AR(1) on labor productivity units)
 %
 % The housing setup follows Chen (2010): agents can rent or own. Owners
-% receive housing services equal to the size of their house, hprime.
+% receive housing services equal to the size of their house, houseprime.
 % Renters purchase housing services d at price p. Transactions costs are
-% paid when h changes. Owners can borrow with their house as collateral,
+% paid when house changes. Owners can borrow with their house as collateral,
 % subject to a downpayment requirement (gamma).
 %
 % Setting up two endogenous states is easy enough with, e.g., n_a=[301,21]; and
@@ -33,7 +33,7 @@
 %% How does VFI Toolkit think about this?
 %
 % No decision variable. Can set n_d=0, d_grid=[]
-% Two endogenous state variables: a, financial assets; h, housing
+% Two endogenous state variables: a, financial assets; house, housing
 % One stochastic exogenous state variable: z, an AR(1) process (in logs), idiosyncratic shock to labor productivity units
 % Age: j
 
@@ -66,7 +66,7 @@ Params.p=0.07; % Rental price of housing services (per unit of housing, per peri
 % Housing
 Params.delta_o=0.013; % Depreciation rate for owner-occupied housing
 Params.phi=0.05; % Transactions cost for changing housing (fraction of current house value)
-Params.gamma=0.2; % Downpayment ratio (collateral constraint: aprime>=-(1-gamma)*hprime)
+Params.gamma=0.2; % Downpayment ratio (collateral constraint: aprime>=-(1-gamma)*houseprime)
 
 % Demographics
 Params.agej=1:1:Params.J; % Is a vector of all the agej: 1,2,3,...,J
@@ -98,14 +98,14 @@ Params.wg2=3; % degree to which bequests are a luxury good (>=1; =1 would be a n
 Params.wg3=Params.sigma; % By using the same curvature as the utility of consumption it makes it much easier to guess appropriate parameter values for the warm glow
 
 %% Grids
-% Housing grid, from 0 to maxh. hprime=0 means renter; hprime>0 means owner.
-minh=0;
-maxh=5;
-h_grid=minh+(maxh-minh)*linspace(0,1,n_a(2))'.^2; % ^2 puts more points near minh
+% Housing grid, from 0 to maxhouse. houseprime=0 means renter; houseprime>0 means owner.
+minhouse=0;
+maxhouse=5;
+house_grid=minhouse+(maxhouse-minhouse)*linspace(0,1,n_a(2))'.^2; % ^2 puts more points near minhouse
 
 % Asset grid. Includes a negative portion to allow mortgage borrowing.
-% The minimum possible value of assets is -(1-gamma)*maxh (the maximum mortgage).
-minassets=-(1-Params.gamma)*maxh;
+% The minimum possible value of assets is -(1-gamma)*maxhouse (the maximum mortgage).
+minassets=-(1-Params.gamma)*maxhouse;
 maxassets=10;
 % Negative part of the grid: evenly spaced from minassets up to 0.
 n_a_neg=round(0.1*n_a(1)); % roughly 10% of points in the negative range
@@ -116,7 +116,7 @@ asset_grid_pos=maxassets*linspace(0,1,n_a(1)-n_a_neg+1)'.^3;
 asset_grid=[asset_grid_neg(1:end-1); asset_grid_pos];
 
 % Stacked column vector for the two endogenous states
-a_grid=[asset_grid; h_grid];
+a_grid=[asset_grid; house_grid];
 
 % AR(1) process for z (labor productivity units)
 [z_grid,pi_z]=discretizeAR1_FarmerToda(0,Params.rho_z,Params.sigma_epsilon_z,n_z);
@@ -129,9 +129,9 @@ d_grid=[]; % No decision variables
 %% Now, create the return function
 DiscountFactorParamNames={'beta','sj'};
 
-ReturnFn=@(aprime,hprime,a,h,z,w,r,p,sigma,theta,upsilon,gamma,phi,delta_o,agej,Jr,pension,kappa_j,wg1,wg2,wg3,beta,sj) ...
-    LifeCycleModel40_ReturnFn(aprime,hprime,a,h,z,w,r,p,sigma,theta,upsilon,gamma,phi,delta_o,agej,Jr,pension,kappa_j,wg1,wg2,wg3,beta,sj);
-% (aprime,hprime,a,h,z,...): two next-period endogenous states, then two current
+ReturnFn=@(aprime,houseprime,a,house,z,w,r,p,sigma,theta,upsilon,gamma,phi,delta_o,agej,Jr,pension,kappa_j,wg1,wg2,wg3,beta,sj) ...
+    LifeCycleModel40_ReturnFn(aprime,houseprime,a,house,z,w,r,p,sigma,theta,upsilon,gamma,phi,delta_o,agej,Jr,pension,kappa_j,wg1,wg2,wg3,beta,sj);
+% (aprime,houseprime,a,house,z,...): two next-period endogenous states, then two current
 % endogenous states, then the exogenous state z, then parameters.
 
 %% Solve the value function
@@ -166,23 +166,23 @@ AgeWeightsParamNames={'mewj'};
 StationaryDist=StationaryDist_FHorz_Case1(jequaloneDist,AgeWeightsParamNames,Policy,n_d,n_a,n_z,N_j,pi_z,Params,simoptions);
 
 %% FnsToEvaluate are how we say what we want to graph the life-cycles of
-% First inputs must be (aprime,hprime,a,h,z), then any relevant parameters.
-FnsToEvaluate.earnings=@(aprime,hprime,a,h,z,w,kappa_j) w*kappa_j*z; % labor earnings (zero in retirement since kappa_j=0)
-FnsToEvaluate.assets=@(aprime,hprime,a,h,z) a; % financial assets
-FnsToEvaluate.housing=@(aprime,hprime,a,h,z) h; % current housing stock
-FnsToEvaluate.homeownership=@(aprime,hprime,a,h,z) (hprime>0); % =1 if owner next period, =0 if renter
-FnsToEvaluate.totalwealth=@(aprime,hprime,a,h,z) a+h; % financial assets plus housing
-FnsToEvaluate.loantovalue=@(aprime,hprime,a,h,z) (aprime<0)*(hprime>0)*abs(aprime)/max(hprime,eps); % LTV ratio (only for borrowers)
-FnsToEvaluate.consumption=@(aprime,hprime,a,h,z,w,r,p,theta,upsilon,phi,delta_o,agej,Jr,pension,kappa_j) ...
-    LifeCycleModel40_ConsumptionFn(aprime,hprime,a,h,z,w,r,p,theta,upsilon,phi,delta_o,agej,Jr,pension,kappa_j);
-FnsToEvaluate.housingservices=@(aprime,hprime,a,h,z,w,r,p,theta,upsilon,phi,delta_o,agej,Jr,pension,kappa_j) ...
-    LifeCycleModel40_HousingServicesFn(aprime,hprime,a,h,z,w,r,p,theta,upsilon,phi,delta_o,agej,Jr,pension,kappa_j);
+% First inputs must be (aprime,houseprime,a,house,z), then any relevant parameters.
+FnsToEvaluate.earnings=@(aprime,houseprime,a,house,z,w,kappa_j) w*kappa_j*z; % labor earnings (zero in retirement since kappa_j=0)
+FnsToEvaluate.assets=@(aprime,houseprime,a,house,z) a; % financial assets
+FnsToEvaluate.housing=@(aprime,houseprime,a,house,z) house; % current housing stock
+FnsToEvaluate.homeownership=@(aprime,houseprime,a,house,z) (houseprime>0); % =1 if owner next period, =0 if renter
+FnsToEvaluate.totalwealth=@(aprime,houseprime,a,house,z) a+house; % financial assets plus housing
+FnsToEvaluate.loantovalue=@(aprime,houseprime,a,house,z) (aprime<0)*(houseprime>0)*abs(aprime)/max(houseprime,eps); % LTV ratio (only for borrowers)
+FnsToEvaluate.consumption=@(aprime,houseprime,a,house,z,w,r,p,theta,upsilon,phi,delta_o,agej,Jr,pension,kappa_j) ...
+    LifeCycleModel40_ConsumptionFn(aprime,houseprime,a,house,z,w,r,p,theta,upsilon,phi,delta_o,agej,Jr,pension,kappa_j);
+FnsToEvaluate.housingservices=@(aprime,houseprime,a,house,z,w,r,p,theta,upsilon,phi,delta_o,agej,Jr,pension,kappa_j) ...
+    LifeCycleModel40_HousingServicesFn(aprime,houseprime,a,house,z,w,r,p,theta,upsilon,phi,delta_o,agej,Jr,pension,kappa_j);
 
 %% Calculate the life-cycle profiles
 AgeConditionalStats=LifeCycleProfiles_FHorz_Case1(StationaryDist,Policy,FnsToEvaluate,Params,[],n_d,n_a,n_z,N_j,d_grid,a_grid,z_grid,simoptions);
 
 %% Some aggregate statistics, with stats conditional on being a homeowner
-simoptions.conditionalrestrictions.Homeowners=@(aprime,hprime,a,h,z) (hprime>0);
+simoptions.conditionalrestrictions.Homeowners=@(aprime,houseprime,a,house,z) (houseprime>0);
 AllStats=EvalFnOnAgentDist_AllStats_FHorz_Case1(StationaryDist,Policy,FnsToEvaluate,Params,[],n_d,n_a,n_z,N_j,d_grid,a_grid,z_grid,simoptions);
 
 fprintf('Quantitative properties of the benchmark economy \n')
@@ -201,7 +201,7 @@ title('Life Cycle Profile: Labor Earnings (w \kappa_j z)')
 subplot(3,1,2); plot(agevec,AgeConditionalStats.assets.Mean)
 title('Life Cycle Profile: Financial Assets (a)')
 subplot(3,1,3); plot(agevec,AgeConditionalStats.housing.Mean)
-title('Life Cycle Profile: Housing (h)')
+title('Life Cycle Profile: Housing (house)')
 
 figure(2)
 plot(agevec,AgeConditionalStats.consumption.Mean)
