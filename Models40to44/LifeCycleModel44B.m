@@ -40,7 +40,7 @@ Params.J=100-Params.agejshifter; % =81, Number of period in life-cycle
 
 % Grid sizes to use
 n_d=2; % Work or not work
-n_a=[201,11,11]; % Endogenous asset holdings, housing, human capital
+n_a=[151,21,21]; % Endogenous asset holdings, housing, human capital
 n_z=11; % Exogenous labor productivity units shock
 N_j=Params.J; % Number of periods in finite horizon
 

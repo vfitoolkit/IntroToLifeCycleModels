@@ -43,7 +43,7 @@ Params.J=100-Params.agejshifter; % =81, Number of period in life-cycle
 
 % Grid sizes to use
 n_d=11; % Endogenous labour choice (fraction of time worked)
-n_a=[201,11,15]; % Endogenous asset holdings, human capital, lifetime average earnings
+n_a=[151,21,21]; % Endogenous asset holdings, human capital, lifetime average earnings
 n_z=7; % Exogenous labor productivity units shock
 % With two experience assets the expectation of next period value has to interpolate over both of them,
 % which needs arrays of size about n_d*n_a(1)*n_a(2)*n_a(3)*n_z*n_z, so the grids here are kept small.
