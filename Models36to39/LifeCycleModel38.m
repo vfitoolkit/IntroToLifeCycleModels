@@ -1,7 +1,7 @@
 %% Life-Cycle Model 38: Loss Aversion (Prospect Theory)
 % Alter life-cycle model 10 to have loss-aversion
 
-% There are essentially two parts to using loss aversion.
+% There are essentially three parts to using loss aversion.
 % 1. Set up the loss-aversion parameters
 % 2. Set up a 'residual asset' for the lag of consumption (an endogenous state that is determined 'residually' by all the other variables)
 % 3. Set up the return function appropriately
@@ -9,13 +9,13 @@
 % Lag of consumption forms the reference point for loss-aversion
 
 % 1. The loss-aversion parameters are
-Params.lambda=2.25; % the (inverse of) the importance of loss aversion
+Params.lambda=2.25; % indexes the degree of loss aversion, effectively determining the importance of losses relative to gains
 Params.mu=1; % controls how quickly the sensitivity of gains decreases at the margin with larger gains
 Params.upsilon=1; % controls how quickly the sensitivity of losses decreases at the margin with larger losses
-Params.theta=0.5; % indexes the degree of loss aversion, effectively determining the importance of losses relative to gains
+Params.theta=0.5; % the (inverse of) the importance of loss aversion, relative to the standard utility
 % There is also sigma which is the CES utility coefficient
 % I use the following notation
-% (1-theta)*u(c_t)+theta*v(u(c_t)-u(c_t-1))
+% theta*u(c_t)+(1-theta)*v(u(c_t)-u(c_t-1))
 % where v(Delta)=(1-e^(-mu*Delta))/mu for Delta>=0
 %       v(Delta)=-lambda*(1-e^((upsilon/lambda)*Delta))/upsilon for Delta<0
 % I set
