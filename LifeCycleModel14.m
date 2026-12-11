@@ -1,10 +1,15 @@
-%% Life-Cycle Model 14: More Life-Cycle Profiles
-% We have previously looked at mean life-cycle profiles.
-% But life-cycle profile are really just any model statistic conditional on age.
-% So we look at some others, which were already automatically calculated, but in deterministic models were largely pointless to look at.
-% We also look at how to group ages/periods together in bins, and report the life-cycle profiles conditional on these bins.
+%% Life-Cycle Model 14: Model Statistics
+% Now that our model has idiosyncratic shocks, households of the same age are no longer identical, and there are lots of
+% model statistics worth looking at. We look at the commands VFI Toolkit has to evaluate model statistics from the agent distribution:
+% 1. Aggregate variables (the mean over the whole population)
+% 2. All the statistics of the whole population (mean, median, variance, gini, quantiles, etc.)
+% 3. Life-cycle profiles, which are all these statistics conditional on age (and how to group ages together in bins)
+% 4. Statistics conditional on a restriction (e.g., just for those households with positive assets)
+% 5. Covariances and correlations between variables (in the whole population, and conditional on age)
+% 6. Auto-correlations and transition probabilities, how variables are related across ages for the same household
+% 7. The values of a function on the grid
 %
-% The model is just that of Life-Cycle Model 9, and there is no change until line 154
+% The model is just that of Life-Cycle Model 9, and there is no change until line 161
 
 %% How does VFI Toolkit think about this?
 %
@@ -157,14 +162,54 @@ title('Life Cycle Profile, Mean: Assets (a)')
 % Except minor change to titles of the Life Cycle Profiles ploted just a
 % few lines above. So that it will be clearer the difference from what we plot next.
 
-%% We have looked already at life-cycle profiles of the age-conditional mean.
-% But lots of other things are being calculated.
+%% 1. Aggregate variables
+% The simplest model statistic is the aggregate (the mean over the whole population, all ages together)
+AggVars=EvalFnOnAgentDist_AggVars_FHorz_Case1(StationaryDist,Policy,FnsToEvaluate,Params,[],n_d,n_a,n_z,N_j,d_grid,a_grid,z_grid,simoptions);
+% Note that the inputs are the same as for LifeCycleProfiles_FHorz_Case1(), as they are for all the model statistics commands
+fprintf('Aggregate (mean) earnings are %8.4f, and aggregate (mean) assets are %8.4f \n',AggVars.earnings.Mean,AggVars.assets.Mean)
+% Aggregate variables are what we use most often in general equilibrium models (e.g., in an OLG model, aggregate assets is the capital stock)
+
+%% 2. All the statistics of the whole population
+% If we want more than just the mean of the whole population we use AllStats
+AllStats=EvalFnOnAgentDist_AllStats_FHorz_Case1(StationaryDist,Policy,FnsToEvaluate,Params,[],n_d,n_a,n_z,N_j,d_grid,a_grid,z_grid,simoptions);
+% You can see all the statistics by looking at, e.g.
+AllStats.assets
+% We see there is Mean, Median, RatioMeanToMedian, Variance, StdDeviation, LorenzCurve, Gini, Minimum, Maximum, QuantileCutoffs, QuantileMeans, and MoreInequality
+fprintf('Assets: the mean is %8.4f, the median is %8.4f, and the gini coefficient is %8.4f \n',AllStats.assets.Mean,AllStats.assets.Median,AllStats.assets.Gini)
+fprintf('Assets: the share of the top 10 percent is %8.4f, and the share of the bottom 50 percent is %8.4f \n',AllStats.assets.MoreInequality.Top10share,AllStats.assets.MoreInequality.Bottom50share)
+
+% We can plot the Lorenz curves (by default the Lorenz curve has 100 points, simoptions.npoints can be used to change this)
+figure(2)
+plot(linspace(0,1,length(AllStats.earnings.LorenzCurve)),AllStats.earnings.LorenzCurve)
+hold on
+plot(linspace(0,1,length(AllStats.assets.LorenzCurve)),AllStats.assets.LorenzCurve)
+plot([0,1],[0,1],'k:')
+hold off
+legend('Labor Earnings','Assets','45-degree line','Location','northwest')
+title('Lorenz Curves (whole population)')
+xlabel('Fraction of population')
+ylabel('Fraction of total')
+% Note: earnings are zero for all the retirees, so the Lorenz curve of earnings is flat for the bottom part of the population
+
+% The quantiles are ventiles by default, we can change to deciles by setting
+simoptions.nquantiles=10;
+AllStats_deciles=EvalFnOnAgentDist_AllStats_FHorz_Case1(StationaryDist,Policy,FnsToEvaluate,Params,[],n_d,n_a,n_z,N_j,d_grid,a_grid,z_grid,simoptions);
+% QuantileCutoffs are the values that divide the deciles (including the min and max, so there are 11), and QuantileMeans are the mean within each decile
+figure(3)
+bar(AllStats_deciles.assets.QuantileMeans)
+title('Mean Assets in each Decile of the Asset Distribution (whole population)')
+xlabel('Decile')
+
+%% 3. Life-Cycle Profiles: all the statistics conditional on age
+% We have looked already at life-cycle profiles of the age-conditional mean.
+% But LifeCycleProfiles_FHorz_Case1() calculates all the same statistics as AllStats, just conditional on age.
 % You can see them all be looking at, e.g.
 AgeConditionalStats.earnings
-% We see there are also: Median, Variance, LorenzCurve, Gini, QuantileCutoffs, and QuantileMeans
+% In earlier deterministic models all agents were identical at each age so the statistics other than the mean were trivial,
+% but now that we have an idiosyncratic shock z they are meaningful and worth looking at.
 
 % So for example, we could plot the life-cycle profiles of the age-conditional variance
-figure(2)
+figure(4)
 subplot(3,1,1); plot(1:1:Params.J,AgeConditionalStats.fractiontimeworked.Variance)
 title('Life Cycle Profile, Variance: Fraction Time Worked (h)')
 subplot(3,1,2); plot(1:1:Params.J,AgeConditionalStats.earnings.Variance)
@@ -173,35 +218,24 @@ subplot(3,1,3); plot(1:1:Params.J,AgeConditionalStats.assets.Variance)
 title('Life Cycle Profile, Variance: Assets (a)')
 xlabel('Age j')
 
-
-% Notice that by default the 
-% AgeConditionalStats.earnings.LorenzCurve
-% has all 100 percentiles.
-
-% We can very easily switch to just 10 deciles using the options
-simoptions.npoints=10;
-% We need to include options as the last input in
-AgeConditionalStats_npoints10=LifeCycleProfiles_FHorz_Case1(StationaryDist,Policy,FnsToEvaluate,Params,[],n_d,n_a,n_z,N_j,d_grid,a_grid,z_grid,simoptions);
-% And we plot the decile means
-figure(3)
-subplot(3,1,1); plot(1:1:Params.J,AgeConditionalStats_npoints10.fractiontimeworked.QuantileMeans)
+% AgeConditionalStats was computed before we set simoptions.nquantiles=10, so it has the default 20 quantiles (ventiles).
+% We recompute to get the decile means conditional on age
+AgeConditionalStats_deciles=LifeCycleProfiles_FHorz_Case1(StationaryDist,Policy,FnsToEvaluate,Params,[],n_d,n_a,n_z,N_j,d_grid,a_grid,z_grid,simoptions);
+% And we plot the decile means (each line is one decile)
+figure(5)
+subplot(3,1,1); plot(1:1:Params.J,AgeConditionalStats_deciles.fractiontimeworked.QuantileMeans)
 title('Life Cycle Profile, Decile Means: Fraction Time Worked (h)')
-subplot(3,1,2); plot(1:1:Params.J,AgeConditionalStats_npoints10.earnings.QuantileMeans)
+subplot(3,1,2); plot(1:1:Params.J,AgeConditionalStats_deciles.earnings.QuantileMeans)
 title('Life Cycle Profile, Decile Means: Labor Earnings (w kappa_j z h)')
-subplot(3,1,3); plot(1:1:Params.J,AgeConditionalStats_npoints10.assets.QuantileMeans)
+subplot(3,1,3); plot(1:1:Params.J,AgeConditionalStats_deciles.assets.QuantileMeans)
 title('Life Cycle Profile, Decile Means: Assets (a)')
 xlabel('Age j')
 
-% Let's switch back up to 100 points 
-% (100 is default, I turn it back up as the number of points forms the basis of the calculation of the Gini coefficient.)
-simoptions.npoints=100;
-AgeConditionalStats2=LifeCycleProfiles_FHorz_Case1(StationaryDist,Policy,FnsToEvaluate,Params,[],n_d,n_a,n_z,N_j,d_grid,a_grid,z_grid,simoptions);
-
 % We can plot the life-cycle profiles of the age-conditional Gini coefficients
-figure(4)
-subplot(2,1,1); plot(1:1:Params.J,AgeConditionalStats2.earnings.Gini)
+figure(6)
+subplot(2,1,1); plot(1:1:Params.J,AgeConditionalStats.earnings.Gini)
 title('Life Cycle Profile, Gini: Labor Earnings (w kappa_j z h)')
-subplot(2,1,2); plot(1:1:Params.J,AgeConditionalStats2.assets.Gini)
+subplot(2,1,2); plot(1:1:Params.J,AgeConditionalStats.assets.Gini)
 title('Life Cycle Profile, Gini: Assets (a)')
 xlabel('Age j')
 
@@ -213,7 +247,7 @@ xlabel('Age j')
 simoptions.agegroupings=1:5:N_j;
 AgeConditionalStats_5yrs=LifeCycleProfiles_FHorz_Case1(StationaryDist,Policy,FnsToEvaluate,Params,[],n_d,n_a,n_z,N_j,d_grid,a_grid,z_grid,simoptions);
 
-figure(5)
+figure(7)
 subplot(2,1,1); plot(1:5:Params.J,AgeConditionalStats_5yrs.earnings.Gini)
 title('Life Cycle Profile, Gini: Labor Earnings (w kappa_j z h)')
 subplot(2,1,2); plot(1:5:Params.J,AgeConditionalStats_5yrs.assets.Gini)
@@ -223,17 +257,87 @@ xlabel('Age j, grouped into 5 year age bins')
 % We might also set a group of 'working age'
 simoptions.agegroupings=[1,Params.Jr];
 AgeConditionalStats_WorkingAgeRetired=LifeCycleProfiles_FHorz_Case1(StationaryDist,Policy,FnsToEvaluate,Params,[],n_d,n_a,n_z,N_j,d_grid,a_grid,z_grid,simoptions);
+fprintf('Gini of labor earnings among working age: %8.4f \n',AgeConditionalStats_WorkingAgeRetired.earnings.Gini(1))
+fprintf('Gini of assets among working age: %8.4f, and among retirees: %8.4f \n',AgeConditionalStats_WorkingAgeRetired.assets.Gini(1),AgeConditionalStats_WorkingAgeRetired.assets.Gini(2))
+% Note: The Gini coefficient of earnings of the retirees is NaN because there is no variation in the earnings (they are all zero).
 
-% Note: The Gini coefficient of earnings of the retirees is calculated to be NaN
-% because there is no variation in the earnings. I manually replace it with
-% zero in the following graphs.
-figure(6)
-subplot(2,1,1); plot([1,Params.Jr],[AgeConditionalStats_WorkingAgeRetired.earnings.Gini(1),0])
-title('Life Cycle Profile, Gini: Labor Earnings (w kappa_j z h)')
-subplot(2,1,2); plot([1,Params.Jr],AgeConditionalStats_WorkingAgeRetired.assets.Gini)
-title('Life Cycle Profile, Gini: Assets (a)')
+% Go back to the default of every age being its own age group
+simoptions=rmfield(simoptions,'agegroupings');
 
+%% 4. Statistics conditional on a restriction
+% Sometimes we want the statistics of just part of the population. For example, just those households with positive assets.
+% We do this using a conditional restriction, which is a function that takes the value 1 for those we want to include, and 0 for those we do not.
+% Conditional restrictions take the same inputs as FnsToEvaluate.
+simoptions.conditionalrestrictions.positiveassets=@(h,aprime,a,z) (a>0);
+AllStats_restricted=EvalFnOnAgentDist_AllStats_FHorz_Case1(StationaryDist,Policy,FnsToEvaluate,Params,[],n_d,n_a,n_z,N_j,d_grid,a_grid,z_grid,simoptions);
+% The unconditional statistics are the same as before, and the statistics conditional on the restriction are in, e.g.,
+AllStats_restricted.positiveassets.earnings
+% We also get the mass (fraction of the population) satisfying the restriction
+fprintf('Fraction of households with positive assets: %8.4f \n',AllStats_restricted.positiveassets.RestrictedSampleMass)
+fprintf('Mean earnings: of all households %8.4f, of households with positive assets %8.4f \n',AllStats_restricted.earnings.Mean,AllStats_restricted.positiveassets.earnings.Mean)
 
+% Conditional restrictions work in the same way in life-cycle profiles
+AgeConditionalStats_restricted=LifeCycleProfiles_FHorz_Case1(StationaryDist,Policy,FnsToEvaluate,Params,[],n_d,n_a,n_z,N_j,d_grid,a_grid,z_grid,simoptions);
+figure(8)
+subplot(2,1,1); plot(1:1:Params.J,AgeConditionalStats_restricted.positiveassets.RestrictedSampleMass./Params.mewj)
+title('Fraction of Households with Positive Assets, by age')
+subplot(2,1,2); plot(1:1:Params.J,AgeConditionalStats_restricted.earnings.Mean)
+hold on
+plot(1:1:Params.J,AgeConditionalStats_restricted.positiveassets.earnings.Mean)
+hold off
+legend('All households','Households with positive assets')
+title('Life Cycle Profile, Mean: Labor Earnings (w kappa_j z h)')
+xlabel('Age j')
+% Note: the restricted sample mass in life-cycle profiles is the mass at each age that satisfies the restriction (as a fraction of the
+% whole population), so we divide by the mass of each age (Params.mewj) to get the fraction of each age that satisfies the restriction.
 
+% Remove the conditional restriction
+simoptions=rmfield(simoptions,'conditionalrestrictions');
 
+%% 5. Covariances and correlations between variables
+% We can calculate the cross-sectional covariance and correlation between every pair of FnsToEvaluate
+CrossSectionCorr=EvalFnOnAgentDist_CrossSectionCovarCorr_FHorz(StationaryDist,Policy,FnsToEvaluate,Params,[],n_d,n_a,n_z,N_j,d_grid,a_grid,z_grid,simoptions);
+fprintf('Correlation of labor earnings and assets (whole population): %8.4f \n',CrossSectionCorr.earnings.CorrelationWith.assets)
+% They are also given as matrices (rows and columns in the same order as FnsToEvaluate)
+CrossSectionCorr.CorrelationMatrix
 
+% And we can calculate the same conditional on age
+AgeConditionalCrossSectionCorr=EvalFnOnAgentDist_AgeConditionalStats_CrossSectionCovarCorr_FHorz(StationaryDist,Policy,FnsToEvaluate,Params,[],n_d,n_a,n_z,N_j,d_grid,a_grid,z_grid,simoptions);
+figure(9)
+plot(1:1:Params.Jr-1,AgeConditionalCrossSectionCorr.earnings.CorrelationWith.assets(1:Params.Jr-1))
+title('Correlation of Labor Earnings and Assets, conditional on age (working age)')
+xlabel('Age j')
+% Note: for the retirees earnings are all zero, so the correlation is NaN (we only plot working ages)
+% Note: in the first period everyone has zero assets, so the correlation is also NaN at age j=1
+
+%% 6. Auto-correlations and transition probabilities
+% The statistics so far are all about the cross-section. We can also look at how the same household is related across ages.
+% For example, the correlation between earnings this period and earnings next period.
+% These are calculated from the agent distribution and the policy, without needing to simulate panel data (which we saw in Life-Cycle Model 13)
+% We need to input pi_z, as the auto-correlations depend on how the exogenous shocks evolve
+simoptions.transprobs={'earnings'}; % compute the transition probabilities for earnings (by default none are computed)
+simoptions.transprobquantiles=5; % compute the transition probabilities between quintiles
+CorrTransProbs=EvalFnOnAgentDist_AutoCorrTransProbs_FHorz(StationaryDist,Policy,FnsToEvaluate,Params,[],n_d,n_a,n_z,N_j,d_grid,a_grid,z_grid,pi_z,simoptions);
+figure(10)
+plot(1:1:Params.Jr-2,CorrTransProbs.earnings.AutoCorrelation(1:Params.Jr-2))
+title('Auto-correlation of Labor Earnings, between age j and age j+1 (working age)')
+xlabel('Age j')
+% Note: the auto-correlation between age j and j+1 is reported for j=1,...,N_j-1, and is NaN once one of the two ages is retired
+
+% The transition probabilities between earnings quintiles, from age 40 to age 41
+jj=40-Params.agejshifter; % model period for age 40
+disp('Transition probabilities between earnings quintiles, from age 40 (rows) to age 41 (columns)')
+CorrTransProbs.earnings.TransitionProbs(:,:,jj)
+% simoptions.timehorizons can be used to get the auto-correlations between age j and j+K for other horizons K
+
+simoptions=rmfield(simoptions,{'transprobs','transprobquantiles'});
+
+%% 7. The values on the grid
+% Sometimes we just want the values of a function at every point on the grid, so that we can do our own calculations with them
+ValuesOnGrid=EvalFnOnAgentDist_ValuesOnGrid_FHorz_Case1(Policy,FnsToEvaluate,Params,[],n_d,n_a,n_z,N_j,d_grid,a_grid,z_grid,simoptions);
+% Note that this does not use the agent distribution, and so StationaryDist is not an input
+size(ValuesOnGrid.earnings) % is [n_a,n_z,N_j]
+% Combining this with the agent distribution (which is also [n_a,n_z,N_j]) we can calculate any model statistic we want ourselves.
+% For example, the aggregate earnings are
+AggEarnings=sum(ValuesOnGrid.earnings(:).*StationaryDist(:));
+fprintf('Aggregate earnings computed from ValuesOnGrid: %8.4f, and from AggVars: %8.4f \n',AggEarnings,AggVars.earnings.Mean)

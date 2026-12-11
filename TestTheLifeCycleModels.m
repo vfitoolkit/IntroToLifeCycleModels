@@ -87,7 +87,7 @@ if doPart(2)==1
     LifeCycleModel13
 
     clearvars -except doPart
-    fprintf('Now solving Life-Cycle Model 14: More Life-Cycle Profiles \n')
+    fprintf('Now solving Life-Cycle Model 14: Model Statistics \n')
     LifeCycleModel14
 
     clearvars -except doPart
