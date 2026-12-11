@@ -21,7 +21,7 @@ The household value fn problem is,
 && \text{if }j<Jr: \; c+aprime=(1+r)a+w \kappa_j z h \\
 && \text{if }j>=Jr: \; c+aprime=(1+r)a -z +pension\\
 && 0\leq h \leq 1, aprime\geq 0 \\
-&& zprime=\pi_z(z), \text{  is a two-state markov}
+&& zprime=\pi_z(z), \text{  is a two-state Markov}
 \end{eqnarray*}
 where now $z$ also appears in the retired ($j>=Jr$) budget constraint (interpreted as subtracting a medical expense).
 
@@ -40,7 +40,7 @@ For the renormalization to work we need to be careful about what exactly grows. 
 
 A brief further discussion of what kinds of utility functions can be used with models that have growth is appropriate. You are probably familiar with the neoclassical growth model (a.k.a. Solow or Solow-Swan model). The general characterization of preferences consistent with the existence of a steady-state in a model with deterministic productivity growth are 'Uzawa preferences'. Two extensions may also be of interest. The first is the extension of Uzawa preferences to models with endogenous human capital, by \cite*{GrossmanHelpmanOberfieldSampson2017}. The second is \cite*{BoppartKrusell2020} which provides preferences consistent with the combination of both income growth and moderate decrease in hours worked in high income countries over the 20th century.
 
-We will first do two models without idiosyncratic shocks. Let's start with the exogenous labor case, as it is slightly simpler, and then do the endogenous labor case. After these we solve the endogenous labor case with idiosyncratic shocks. For Assignment 4 you are provided with just the model set up for exogenous labor supply with idiosyncratic shocks and deterministic income growth; solving the equations to renormalize the exogenous labor case is left as Assignment 4 (a code 'solution' is provided).
+We will first do two models without idiosyncratic shocks. Let's start with the exogenous labor case, as it is slightly simpler, and then do the endogenous labor case. After these we solve the endogenous labor case with idiosyncratic shocks. For Assignment 5 you are provided with just the model set up for exogenous labor supply with idiosyncratic shocks and deterministic income growth; solving the equations to renormalize the exogenous labor case is left as Assignment 5 (a code 'solution' is provided).
 
 \subsubsection{Deterministic income growth with exogenous labor supply}
 I will explain the method using a very simple life-cycle model to make clear the concepts, and then simply write out what Life-Cycle Model 10 becomes with deterministic growth.
@@ -142,7 +142,7 @@ note that we now just have $w_1$ and $pension_{Jr}$. Notice also the $warmglow(\
 
 We will solve this model in the standard way, and simulate some panel data with it. Note that what we simulate will be $\hat{a}$, $w_1 \kappa_j z_j h$, and $h$. We will then create panel data for the original model, by changing these to $a$, $w_j \kappa_j z_j h$ and $h$; this requires multiplying the first two by $(1+g)^{j-1}$ but leaving the third unchanged (we need to modify to get $a$ and $w_j$).
 
-\subsubsection{Assignment 4: Deterministic income growth with exogenous labor supply and exogenous shocks}
+\subsubsection{Assignment 5: Deterministic income growth with exogenous labor supply and exogenous shocks}
 Life-Cycle Model 10, with deterministic growth in the stochastic endowment is given by,
 \begin{eqnarray*}
  V(a,z,j)&=& \max_{c,aprime} \frac{c^{1-\sigma}}{1-\sigma}+ (1-s_j)\beta  \mathbb{I}_{(j>=Jr+10)} warmglow(aprime)    \\
@@ -154,11 +154,11 @@ Life-Cycle Model 10, with deterministic growth in the stochastic endowment is gi
 && w_j=(1+g) w_{j-1}, \quad w_1\text{ given} \\
 && pension_j=(1+g)pension_{j-1}, \quad pension_{Jr}\text{ given}
 \end{eqnarray*}
-for Assignment 4 you first need to convert this model into one where there is a stationary equilibrium (by normalizing by the income growth), and then solve the model with code. Then use the solution to the stationary model to simulate some panel data, and then put the deterministic income growth back into the panel data.
+for Assignment 5 you first need to convert this model into one where there is a stationary equilibrium (by normalizing by the income growth), and then solve the model with code. Then use the solution to the stationary model to simulate some panel data, and then put the deterministic income growth back into the panel data.
 
 We mentioned previously that with exogenous labor supply it is income that grows, while with endogenous labor it is important that it is the wage that grows. So how come we have the growth in the 'wage' in this exogenous growth model? Because a 'wage' is somewhat meaningless for exogenous labor, and notice that there is no difference between $w_j kappa_j z$ growing and $w_j$ growing if they are all constants (or stationary stochastic processes).
 
-A solution code for Assignment 4 is provided, but try to solve without looking at it.
+A solution code for Assignment 5 is provided, but try to solve without looking at it.
 
 % COMMENTED OUT
 % Renormalized model equations are

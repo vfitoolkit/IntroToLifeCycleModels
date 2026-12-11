@@ -160,11 +160,6 @@ vfoptions.exoticpreferences='AmbiguityAversion';
 vfoptions.n_ambiguity=n_ambiguity;
 vfoptions.ambiguity_pi_z_J=ambiguity_pi_z_J;
 
-% Divide-and-conquer and Grid Interpolation Layer have not yet been implemented with Ambiguity Aversion preferences.
-% vfoptions.divideandconquer=1; % turn on divide-and-conquer (divide-and-conquer is explained in Life-Cycle Model 29)
-% vfoptions.gridinterplayer=1; % turn on grid interpolation layer (grid interpolation layer is explained in Life-Cycle Model 30)
-% vfoptions.ngridinterp=20; % 20 evenly-spaced points between each pair of consecutive a_grid points
-
 %% Now, create the return function
 DiscountFactorParamNames={'beta','sj'};
 
@@ -174,6 +169,9 @@ ReturnFn=@(aprime,a,z,w,sigma,agej,Jr,pension,r,kappa_j)...
 
 %% Solve the value function iteration problem
 disp('Solve for Value fn and Policy fn using ValueFnIter command')
+vfoptions.divideandconquer=1; % turn on divide-and-conquer (divide-and-conquer is explained in Life-Cycle Model 29)
+vfoptions.gridinterplayer=1; % turn on grid interpolation layer (grid interpolation layer is explained in Life-Cycle Model 30)
+vfoptions.ngridinterp=20; % 20 evenly-spaced points between each pair of consecutive a_grid points
 tic;
 [V, Policy]=ValueFnIter_Case1_FHorz(n_d,n_a,n_z,N_j, d_grid, a_grid, z_grid, pi_z, ReturnFn, Params, DiscountFactorParamNames, [], vfoptions);
 toc
@@ -195,6 +193,8 @@ for jj=2:length(Params.mewj)
 end
 Params.mewj=Params.mewj./sum(Params.mewj); % Normalize to one
 AgeWeightsParamNames={'mewj'}; % So VFI Toolkit knows which parameter is the mass of agents of each age
+simoptions.gridinterplayer=vfoptions.gridinterplayer; % grid interpolation layer must also be set in simoptions (because it changes Policy size/interpretation)
+simoptions.ngridinterp=vfoptions.ngridinterp;
 StationaryDist=StationaryDist_FHorz_Case1(jequaloneDist,AgeWeightsParamNames,Policy,n_d,n_a,n_z,N_j,pi_z,Params,simoptions);
 
 %% FnsToEvaluate are how we say what we want to graph the life-cycles of

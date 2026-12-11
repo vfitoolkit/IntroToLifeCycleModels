@@ -1,4 +1,4 @@
-%% Life-Cycle Model A7: Three markov (z) and three iid (e) shocks
+%% Life-Cycle Model A7: Three Markov (z) and three iid (e) shocks
 % We now have six exogenous states, three markovs (z1, z2, z3) and three
 % i.i.d. (e1,e2,e3).
 %

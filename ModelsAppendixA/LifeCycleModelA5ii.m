@@ -1,4 +1,4 @@
-%% Life-Cycle Model A5ii: Two markov (z) shocks, joint-grids
+%% Life-Cycle Model A5ii: Two Markov (z) shocks, joint-grids
 % We make zero changes to the model in Life-Cycle model A5i.
 % All we do is look at a different way to set up z_grid, as a 'joint-grid'
 % rather than a 'stacked column vector'.

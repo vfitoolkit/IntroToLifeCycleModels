@@ -304,19 +304,19 @@ if doPart(8)==1
     LifeCycleModelA4
 
     clearvars -except doPart
-    fprintf('Now solving Life-Cycle Model A5i: Two markov (z) shocks, independent \n')
+    fprintf('Now solving Life-Cycle Model A5i: Two Markov (z) shocks, independent \n')
     LifeCycleModelA5i
 
     clearvars -except doPart
-    fprintf('Now solving Life-Cycle Model A5ii: Two markov (z) shocks, joint-grids \n')
+    fprintf('Now solving Life-Cycle Model A5ii: Two Markov (z) shocks, joint-grids \n')
     LifeCycleModelA5ii
 
     clearvars -except doPart
-    fprintf('Now solving Life-Cycle Model A5iii: Two markov (z) shocks, correlated-grids \n')
+    fprintf('Now solving Life-Cycle Model A5iii: Two Markov (z) shocks, correlated-grids \n')
     LifeCycleModelA5iii
 
     clearvars -except doPart
-    fprintf('Now solving Life-Cycle Model A5iv: Two markov (z) shocks, probabilities that depend on each other \n')
+    fprintf('Now solving Life-Cycle Model A5iv: Two Markov (z) shocks, probabilities that depend on each other \n')
     LifeCycleModelA5iv
 
     clearvars -except doPart
@@ -324,7 +324,7 @@ if doPart(8)==1
     LifeCycleModelA6
 
     clearvars -except doPart
-    fprintf('Now solving Life-Cycle Model A7: Three markov (z) and three iid (e) shocks \n')
+    fprintf('Now solving Life-Cycle Model A7: Three Markov (z) and three iid (e) shocks \n')
     LifeCycleModelA7
 
     clearvars -except doPart
@@ -362,8 +362,16 @@ if doPart(9)==1
     Assignment2_LifeCycleModel
 
     clearvars -except doPart
-    fprintf('Now solving Assignment 4 Life-Cycle Model: Deterministic income growth with exogenous labor supply and exogenous shocks \n')
+    fprintf('Now solving Assignment 3 Life-Cycle Model: The Natural Borrowing Limit \n')
+    Assignment3_LifeCycleModel
+
+    clearvars -except doPart
+    fprintf('Now solving Assignment 4 Life-Cycle Model: Precautionary Savings and the Amount of Risk \n')
     Assignment4_LifeCycleModel
+
+    clearvars -except doPart
+    fprintf('Now solving Assignment 5 Life-Cycle Model: Deterministic income growth with exogenous labor supply and exogenous shocks \n')
+    Assignment5_LifeCycleModel
 
 end
 

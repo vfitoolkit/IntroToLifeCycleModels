@@ -1,4 +1,4 @@
-%% Life-Cycle Model A5i: Two markov (z) shocks, independent
+%% Life-Cycle Model A5i: Two Markov (z) shocks, independent
 % Use two exogenous shocks: z1 and z2, both are shocks to labor efficiency units
 % We have to change ReturnFn and FnsToEvaluate inputs to take (...,z1,z2,...)
 % We start with a simple example where we just have two independent markovs.

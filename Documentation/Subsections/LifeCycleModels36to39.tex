@@ -1,5 +1,5 @@
 We now turn to various behavioural models. We look at behavioural models for modelling the concepts of impatience (Quasi-Hyperbolic Discounting), loss aversion and probability weighting (Prospect Theory), temptation and self-control (Gul-Pesendorfer Preferences), unknown unknowns (Ambiguity Aversion). We also already saw Epstein-Zin preferences in Life-Cycle Model 12, which separate risk aversion from the intertemporal elasticity of substitution.
-Most of these are based off of Life-Cycle Model 10 (exogenous labor and an idiosyncratic markov shock; here without warm-glow of bequests\footnote{We would have to be careful about how the warm-glow of bequests might interact with the various behavioural aspects being modelled here, so I just remove it for simplicity.}), and modify it for a variety of behavioural aspects (the exception is Ambiguity Aversion which is based off of Life-Cycle Model 21).
+Most of these are based off of Life-Cycle Model 10 (exogenous labor and an idiosyncratic Markov shock; here without warm-glow of bequests\footnote{We would have to be careful about how the warm-glow of bequests might interact with the various behavioural aspects being modelled here, so I just remove it for simplicity.}), and modify it for a variety of behavioural aspects (the exception is Ambiguity Aversion which is based off of Life-Cycle Model 21).
 For impatience and temptation we also have a 'Model B', which has endogenous labor and is based off of Life-Cycle Model 9 (except without warm-glow of bequests).
 
 \subsection{Life-Cycle Model 36: Impatience (Quasi-Hyperbolic Discounting)}
@@ -7,7 +7,7 @@ Quasi-Hyperbolic discounting is a way to model 'impatience'. Impatient household
 
 There are two types of quasi-hyperbolic discounting, called \textit{sophisticated} and \textit{naive}, based on whether are sophisticated and recognise that your future-self will suffer the same impatience problems as you do, or whether you are naive and simply (incorrectly) assume your future-self will not suffer from the same impatience, respectively.
 
-We will use Life-Cycle Model 10, and simply change to quasi-hyperbolic discounting. This is easy to code as we essentially just tell $vfoptions$ to use quasi-hyperbolic discounting and add the 'additional' discount factor. Near the start of the codes we choose which of naive and sophisticated quasi-hyperbolic discounting to use. Notice that quasi-hyperbolic discounting affects how the household makes decisions are therefore needs to be in $vfoptions$, but it is irrelevant once the policy function is known, and therefore is not in $simoptions$.
+We will use Life-Cycle Model 10, and simply change to quasi-hyperbolic discounting. This is easy to code as we essentially just tell $vfoptions$ to use quasi-hyperbolic discounting and add the 'additional' discount factor. Near the start of the codes we choose which of naive and sophisticated quasi-hyperbolic discounting to use; the code solves the sophisticated first, and then near the end also solves the naive so that we can compare them. Notice that quasi-hyperbolic discounting affects how the household makes decisions are therefore needs to be in $vfoptions$, but it is irrelevant once the policy function is known, and therefore is not in $simoptions$.
 
 We start with the naive quasi-hyperbolic discounting problem. Notice first that the naive quasi-hyperbolic discounter (naively) believes their future self will act like an exponential discounter. So we first define the 'continuation value function' which is just the exponential discounting value function,
 \begin{eqnarray*}
@@ -25,7 +25,7 @@ we can then define the naive quasi-hyperbolic discounters value function, which 
 && aprime\geq 0 \\
 && log(zprime)=\rho_z log(z) + \epsilon, \; \epsilon \sim N(0,\sigma_{\epsilon,z}^2)
 \end{eqnarray*}
-There are a few things worth noting. That on the right-hand side we have the 'continuation' next period value function $V$, while on the left we have the naive quasi-hyperbolic discounters value function $\tilde{V}$. That the discount factor is $\beta_0 \beta$, as we are applying the additional discount factor $\beta_0$ that captures quasi-hyperbolic discounting.\footnote{I also apply $\beta_0$ to discounting the warm-glow.}
+There are a few things worth noting. That on the right-hand side we have the 'continuation' next period value function $V$, while on the left we have the naive quasi-hyperbolic discounters value function $\tilde{V}$. That the discount factor is $\beta_0 \beta$, as we are applying the additional discount factor $\beta_0$ that captures quasi-hyperbolic discounting.
 
 Now we can think about the sophisticated quasi-hyperbolic discounter. Again we will need to define a 'continuation' value function, but now it is more complex as the sophisticated quasi-hyperbolic discounter knows that their future self will follow the policy function of a sophisticated quasi-hyperbolic discounter, but discount between future periods based on the exponential discount factor (see document linked below for explanation). We will go the reverse order, first defining the value function of the sophisticated quasi-hyperbolic discounter, $\hat{V}$,
 \begin{eqnarray*}
@@ -37,9 +37,11 @@ Now we can think about the sophisticated quasi-hyperbolic discounter. Again we w
 \end{eqnarray*}
 notice that I have denoted the policy variables with hats, $\hat{c}$, $\hat{a}prime$. Note that we have the additional discount factor $\beta_0$. The continuation value function is now $\underbar{V}$ which is the policies of the sophisticated quasi-hyperbolic discounter but evaluated with the exponential discount factor, and is given by
 \begin{eqnarray*}
- \underbar{V}(k,z,j)&=&\frac{\hat{c}^{1-\sigma}}{1-\sigma} + s_j \beta_0 \beta E[ \underbar{V}(\hat{a}prime,zprime,j+1)|z]
+ \underbar{V}(a,z,j)&=&\frac{\hat{c}^{1-\sigma}}{1-\sigma} + s_j \beta E[ \underbar{V}(\hat{a}prime,zprime,j+1)|z]
 \end{eqnarray*}
 where in a slight abuse of notation I am now using $\hat{c},\hat{a}prime$ to signify the optimal policies (the argmax) from the value function problem of the sophisticated quasi-hyperbolic discounter.
+
+With quasi-hyperbolic discounting $ValueFnIter\_Case1\_FHorz$ can return more than just the value function and policy function. For the sophisticated quasi-hyperbolic discounter, $[V, Policy, Vunderbar]$ gives the value function $\hat{V}$, the policy function, and the continuation value function $\underbar{V}$. For the naive quasi-hyperbolic discounter, $[Vtilde, Policy, V, Policyalt]$ gives the value function $\tilde{V}$, the policy function, the continuation value function $V$ (the exponential discounting value function), and $Policyalt$ which is the policy function of the exponential discounter (what the naive discounter believes their future-self will do, but not what they actually do). So solving the naive problem also gives us the solution of the exponential discounter, and the code uses this to plot the life-cycle profile of assets for the exponential, naive and sophisticated discounters together. You can just ask for $[V,Policy]$ if you do not need the other outputs.
 
 Quasi-hyperbolic preferences are explained in Appendix \ref{app:QuasiHyperbolic}
 
@@ -74,7 +76,7 @@ For a sophisticated quasi-hyperbolic discounter the value function is given by,
 \end{eqnarray*}
 notice that I have denoted the policy variables with hats, $\hat{c}$, $\hat{a}prime$, $\hat{h}$. The continuation value function is now $\underbar{V}$ which is the policies of the sophisticated quasi-hyperbolic discounter but evaluated with the exponential discount factor, and is given by
 \begin{eqnarray*}
- \underbar{V}(k,z,j)&=&\frac{\hat{c}^{1-\sigma}}{1-\sigma}  - \psi \frac{\hat{h}^{1+\eta}}{1+\eta}+ s_j \beta E[ \underbar{V}(\hat{a}prime,zprime,j+1)|z]
+ \underbar{V}(a,z,j)&=&\frac{\hat{c}^{1-\sigma}}{1-\sigma}  - \psi \frac{\hat{h}^{1+\eta}}{1+\eta}+ s_j \beta E[ \underbar{V}(\hat{a}prime,zprime,j+1)|z]
 \end{eqnarray*}
 
 
@@ -139,7 +141,7 @@ Risk is 'known unknowns', we know all the possible future states and assign a pr
 
 In practice, ambiguity is modelled as 'multiple priors'. Each prior assigns (different) specific probabilities to each possible future state, and we then behave based on the 'worst case' (minimum) across our multiple priors. Notice that ambiguity aversion is solely about the way we form expectations about the future, the way the present is handled is unchanged.
 
-We will introduce ambiguity aversion to life-cycle model 21. The reason for this choice is that this model has a markov shock which is an earnings shock during working age, and then a medical shock during retirement. We will set it up so that the earnings shock is a risk, while the medical shock is an ambiguity. The trick is that risk is just one prior, and we can implement this by simply having all the multiple priors be identical. We set the number of priors for the ambiguity to three (\textit{vfoptions.n\_{}ambiguity}=3), and these priors differ for the medical shock so that is an ambiguity, but all three priors are identical for the earnings shock so that is a risk (we then show how you can refine this by setting an age-dependent vector for  \textit{vfoptions.n\_{}ambiguity} which speeds the computation).
+We will introduce ambiguity aversion to life-cycle model 21. The reason for this choice is that this model has a Markov shock which is an earnings shock during working age, and then a medical shock during retirement. We will set it up so that the earnings shock is a risk, while the medical shock is an ambiguity. The trick is that risk is just one prior, and we can implement this by simply having all the multiple priors be identical. We set the number of priors for the ambiguity to three (\textit{vfoptions.n\_{}ambiguity}=3), and these priors differ for the medical shock so that is an ambiguity, but all three priors are identical for the earnings shock so that is a risk (we then show how you can refine this by setting an age-dependent vector for  \textit{vfoptions.n\_{}ambiguity} which speeds the computation).
 
 Our household problem is thus,
 \begin{eqnarray*}
@@ -147,7 +149,7 @@ Our household problem is thus,
 && \text{if }j<Jr: \; c+aprime=(1+r)a+w \kappa_j z \\
 && \text{if }j>=Jr: \; c+aprime=(1+r)a -z +pension\\
 && aprime\geq 0 \\
-&& zprime=\pi_z(z), \text{  is a two-state markov}
+&& zprime=\pi_z(z), \text{  is a two-state Markov}
 \end{eqnarray*}
 Observe how our expectations are now based on the minimum across the multiple priors \[\min_{\pi(z) \in \mathcal{P}} E^{\pi(z)}[V(aprime,zprime,j+1)|z],\] where $\mathcal{P}$ is the set of multiple priors (in practice, different transition matrices for $z$). $E^{\pi(z)}$ denotes the expectation taken using the prior (transition matrix) $\pi(z)$. Note that during working age ($j<Jr$) $z$ is an employment/unemployment shock, while in retirement $z$ is a medical shock (at all ages it can take two values).
 
@@ -162,7 +164,7 @@ Adds endogenous labor supply to Life-Cycle model 39, so the household problem is
 && \text{if }j<Jr: \; c+aprime=(1+r)a+w \kappa_j z h \\
 && \text{if }j>=Jr: \; c+aprime=(1+r)a -z +pension\\
 && 0\leq h \leq 1, aprime\geq 0 \\
-&& zprime=\pi_z(z), \text{  is a two-state markov}
+&& zprime=\pi_z(z), \text{  is a two-state Markov}
 \end{eqnarray*}
 The ambiguity aversion is set up exactly as in Life-Cycle model 39, the only change is adding the decision variable $h$ (hours worked) to the return function.
 

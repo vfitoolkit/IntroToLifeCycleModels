@@ -1,4 +1,4 @@
-%% Life-Cycle Model A5iv: Two markov (z) shocks, probabilities that depend on each other
+%% Life-Cycle Model A5iv: Two Markov (z) shocks, probabilities that depend on each other
 % We will have two exogenous shocks, z1 and z2, each of which takes two possible values
 % z2 is our 'macroeconomic' shock, it takes a value of 1 for 'recession' and 0 for 'expansion'
 % z1 is our 'microeconomic' shock, it takes a value of 1 for 'employment' and 0 for 'unemployment'

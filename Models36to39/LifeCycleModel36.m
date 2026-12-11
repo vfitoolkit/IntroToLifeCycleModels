@@ -15,10 +15,9 @@ vfoptions.exoticpreferences='QuasiHyperbolic'; % Use the quasi-hyperbolic prefer
 % If you turn this off you would just solve the same model but with standard exponential discounting (parameter beta0 removed from discount factor by code below). 
 % This is intended as purely illustrative. A serious comparison of the preference types would require you to recalibrate the model.
 
-% 2. (optional) Use vfoptions to state whether you want 'naive' or 'sophisticated' Quasi-Hyperbolic discounting. (Optional as naive by default)
-% Also need to choose which of the two quasi-hyperbolic solutions, naive or sophisticated, to use.
-% vfoptions.quasi_hyperbolic='Naive' % This is the default, alternative is 'Sophisticated'.
-vfoptions.quasi_hyperbolic='Sophisticated'; % Default is 'Naive', alternative is 'Sophisticated'.
+% 2. Use vfoptions to state whether you want 'naive' or 'sophisticated' Quasi-Hyperbolic discounting.
+vfoptions.quasi_hyperbolic='Sophisticated'; % The alternative is 'Naive'
+% We first solve the sophisticated, and then near the end of this code we also solve the naive (and compare the two).
 
 % 3. Set the appropriate preference parameters.
 vfoptions.QHadditionaldiscount='beta0';
@@ -116,8 +115,13 @@ ReturnFn=@(aprime,a,z,w,sigma,agej,Jr,pension,r,kappa_j) ...
 %% Solve the value function iteration problem
 disp('Solve for Value fn and Policy fn using ValueFnIter command')
 tic;
-[V, Policy]=ValueFnIter_Case1_FHorz(n_d,n_a,n_z,N_j, d_grid, a_grid, z_grid, pi_z, ReturnFn, Params, DiscountFactorParamNames, [], vfoptions);
+[V, Policy, Vunderbar]=ValueFnIter_Case1_FHorz(n_d,n_a,n_z,N_j, d_grid, a_grid, z_grid, pi_z, ReturnFn, Params, DiscountFactorParamNames, [], vfoptions);
 toc
+% With sophisticated quasi-hyperbolic discounting there are three outputs:
+% V is the value fn of the sophisticated quasi-hyperbolic discounter (Vhat in the pdf)
+% Policy is the policy fn of the sophisticated quasi-hyperbolic discounter
+% Vunderbar is the continuation value fn: the value of following Policy, but evaluated using exponential discounting
+% (You can just ask for [V,Policy] if you don't need Vunderbar.)
 
 %% Let's take a quick look at what we have calculated, namely V and Policy
 
@@ -222,3 +226,27 @@ title('Life Cycle Profile: Assets (a)')
 
 
 
+
+%% Naive quasi-hyperbolic discounting
+% Now solve the naive quasi-hyperbolic discounter, which has four outputs:
+% Vtilde is the value fn of the naive quasi-hyperbolic discounter
+% Policy_naive is the policy fn of the naive quasi-hyperbolic discounter
+% V_exp is the continuation value fn: the naive discounter believes their future-self will be an exponential discounter, so this is just the exponential discounting value fn
+% Policy_exp is the policy fn of the exponential discounter (this is what the naive discounter believes their future-self will do; but it is not what they actually do)
+vfoptions.quasi_hyperbolic='Naive';
+tic;
+[Vtilde, Policy_naive, V_exp, Policy_exp]=ValueFnIter_Case1_FHorz(n_d,n_a,n_z,N_j, d_grid, a_grid, z_grid, pi_z, ReturnFn, Params, DiscountFactorParamNames, [], vfoptions);
+toc
+
+% Since the naive solution also gives us the exponential discounter, we can compare all three
+StationaryDist_naive=StationaryDist_FHorz_Case1(jequaloneDist,AgeWeightsParamNames,Policy_naive,n_d,n_a,n_z,N_j,pi_z,Params,simoptions);
+StationaryDist_exp=StationaryDist_FHorz_Case1(jequaloneDist,AgeWeightsParamNames,Policy_exp,n_d,n_a,n_z,N_j,pi_z,Params,simoptions);
+AgeConditionalStats_naive=LifeCycleProfiles_FHorz_Case1(StationaryDist_naive,Policy_naive,FnsToEvaluate,Params,[],n_d,n_a,n_z,N_j,d_grid,a_grid,z_grid,simoptions);
+AgeConditionalStats_exp=LifeCycleProfiles_FHorz_Case1(StationaryDist_exp,Policy_exp,FnsToEvaluate,Params,[],n_d,n_a,n_z,N_j,d_grid,a_grid,z_grid,simoptions);
+
+figure(6)
+plot(Params.agejshifter+(1:1:Params.J),AgeConditionalStats_exp.assets.Mean,Params.agejshifter+(1:1:Params.J),AgeConditionalStats_naive.assets.Mean,Params.agejshifter+(1:1:Params.J),AgeConditionalStats.assets.Mean)
+legend('Exponential','Naive quasi-hyperbolic','Sophisticated quasi-hyperbolic')
+title('Life Cycle Profile: Assets (a)')
+xlabel('Age in Years')
+% Compare how much each of them saves; the difference between exponential and quasi-hyperbolic is the impatience.

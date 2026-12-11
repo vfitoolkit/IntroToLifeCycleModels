@@ -86,10 +86,10 @@ d_grid=[];
 %% Set up the temptation function in terms of (d,aprime,a,z) (this model does not have d), doing this is a lot like just a copy of the return function
 vfoptions.temptationFn=@(aprime,a,z,w,sigmatempt,scaletemptation,agej,Jr,pension,r,kappa_j) LifeCycleModel37_TemptationFn(aprime,a,z,w,sigmatempt,scaletemptation,agej,Jr,pension,r,kappa_j);
 
-% Divide-and-conquer and Grid Interpolation Layer have not yet been implemented with Gul-Pesendorfer preferences.
-% vfoptions.divideandconquer=1; % turn on divide-and-conquer (divide-and-conquer is explained in Life-Cycle Model 29)
-% vfoptions.gridinterplayer=1; % turn on grid interpolation layer (grid interpolation layer is explained in Life-Cycle Model 30)
-% vfoptions.ngridinterp=20; % 20 evenly-spaced points between each pair of consecutive a_grid points
+% Use divide-and-conquer and grid interpolation layer
+vfoptions.divideandconquer=1; % turn on divide-and-conquer (divide-and-conquer is explained in Life-Cycle Model 29)
+vfoptions.gridinterplayer=1; % turn on grid interpolation layer (grid interpolation layer is explained in Life-Cycle Model 30)
+vfoptions.ngridinterp=20; % 20 evenly-spaced points between each pair of consecutive a_grid points
 
 %% Now, create the return function
 DiscountFactorParamNames={'beta','sj'};
@@ -179,7 +179,8 @@ for jj=2:length(Params.mewj)
 end
 Params.mewj=Params.mewj./sum(Params.mewj); % Normalize to one
 AgeWeightsParamNames={'mewj'}; % So VFI Toolkit knows which parameter is the mass of agents of each age
-simoptions=struct(); % use default options
+simoptions.gridinterplayer=vfoptions.gridinterplayer; % grid interpolation layer must also be set in simoptions (because it changes Policy size/interpretation)
+simoptions.ngridinterp=vfoptions.ngridinterp;
 StationaryDist=StationaryDist_FHorz_Case1(jequaloneDist,AgeWeightsParamNames,Policy,n_d,n_a,n_z,N_j,pi_z,Params,simoptions);
 
 %% FnsToEvaluate are how we say what we want to graph the life-cycles of

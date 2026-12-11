@@ -1,4 +1,4 @@
-%% Life-Cycle Model A5iii: Two markov (z) shocks, correlated-grids
+%% Life-Cycle Model A5iii: Two Markov (z) shocks, correlated-grids
 % When we created z_grid as a joint-grid in Life-Cycle model A5ii we had
 % that the first column represents z1 and the second column represents z2.
 % We just created z_grid by first having a z1_grid and a z2_grid,
