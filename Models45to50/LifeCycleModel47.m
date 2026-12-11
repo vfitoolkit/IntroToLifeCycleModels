@@ -295,7 +295,7 @@ end
 % We set up a structure containing all of our targets
 TargetMoments.AgeConditionalStats.earnings.Mean=[MeanEarningsProfile_CFE; nan(N_j-Params.Jr+1,1)]; % Note: NaN in retirement ages to omit them
 % Note: When setting up TargetMoments there are some rules you must follow
-% There are two options TargetMomements.AgeConditionalStats and TargetMoments.AllStats (you can use both). 
+% There are two options TargetMoments.AgeConditionalStats and TargetMoments.AllStats (you can use both). 
 % Within these you must follow the structure that you get when you run the commands
 % AgeConditionalStats=LifeCycleProfiles_FHorz_Case1()
 % and

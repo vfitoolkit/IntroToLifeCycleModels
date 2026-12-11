@@ -2,7 +2,7 @@
 % We make no changes to the model.
 % We just want to look at how we can create 'life-cycle profiles'
 % Life-cycle profiles are a variable conditional on age, in our case it will be the conditional mean of three 'functions to evaluate'.
-% This code is unchanged from Life-Cycle Model 3 until line 74.
+% This code is unchanged from Life-Cycle Model 3 until line 70.
 
 %% How does VFI Toolkit think about this?
 %

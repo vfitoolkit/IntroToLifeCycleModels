@@ -3,7 +3,7 @@ function [z_grid,pi_z]=LifeCycleModel20_ExogShockFn(agej,Jr)
 
 z_grid=[1;0];
 
-% Emprically unemployment rates are higher for the young, so we will change
+% Empirically unemployment rates are higher for the young, so we will change
 % the transition matrix with age so that the duration of employment
 % increases with age.
 % One way to do this is to make the transition matrix at any age a linear

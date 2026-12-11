@@ -1,5 +1,5 @@
 %% Life-Cycle Model 45: GMM Estimation, the basics
-% This is just life-cycle model 9, and is essentially copy paste until line 150
+% This is just life-cycle model 9, and is essentially copy paste until line 172
 % To keep things clear, we will not use any real-world data (that is done in Life-Cycle Model 47)
 % We will first solve the model to get age-conditional mean earnings.
 % Then we estimate three of the preference parameters, with these age-conditional mean earnings as the targets.
@@ -201,7 +201,7 @@ EstimParamNames={'sigma','eta','psi'};
 % We set up a structure containing all of our targets
 TargetMoments.AgeConditionalStats.earnings.Mean=AgeConditionalStats.earnings.Mean;
 % Note: When setting up TargetMoments there are some rules you must follow
-% There are two options TargetMomements.AgeConditionalStats and TargetMoments.AllStats (you can use both). 
+% There are two options TargetMoments.AgeConditionalStats and TargetMoments.AllStats (you can use both). 
 % Within these you must follow the structure that you get when you run the commands
 % AgeConditionalStats=LifeCycleProfiles_FHorz_Case1()
 % and

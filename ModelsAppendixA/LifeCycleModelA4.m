@@ -171,7 +171,7 @@ size(V)
 size(Policy)
 % which is the same as
 [length(n_d)+length(n_a),n_a,n_z,N_j]
-% The n_a,n_z,N_j represent the state on which the decisions/policys
+% The n_a,n_z,N_j represent the state on which the decisions/policies
 % depend, and there is one decision for each decision variable 'd' and each endogenous state variable 'a'
 
 %% Now, we want to graph Life-Cycle Profiles
@@ -226,7 +226,7 @@ title('Life Cycle Profile: Assets (a)')
 % Add consumption to the functions to evaluate
 FnsToEvaluate.consumption=@(h,aprime,a,z,agej,Jr,w,kappa_j,r,pension) (agej<Jr)*(w*kappa_j*z*h+(1+r)*a-aprime) + (agej>=Jr)*(pension+(1+r)*a-aprime);
 
-% Calculate the AgeCondtionalStats again
+% Calculate the AgeConditionalStats again
 AgeConditionalStats=LifeCycleProfiles_FHorz_Case1(StationaryDist,Policy,FnsToEvaluate,Params,[],n_d,n_a,n_z,N_j,d_grid,a_grid,z_grid_J,simoptions);
 
 figure(6)

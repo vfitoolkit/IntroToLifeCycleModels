@@ -10,10 +10,10 @@
 % Changes from Life-Cycle Model 45 are:
 % - around line 90, we modify the setup of the exogenous shocks to be a
 %   function, as we want to estimate the parameters
-% - around line 125, we set up jequaloneDist as a function, as we want to
+% - around line 181, we set up jequaloneDist as a function, as we want to
 %   estimate the parameters (importantly: covariance matrices should be
 %   reparametrized for estimation, and we do this)
-% - around line 240, we now try to estimate more parameters, and have
+% - around line 254, we now try to estimate more parameters, and have
 %   additional targets (so weighting matrix and covariance of data moments
 %   matrices are also updated). We restrict some of the parameters (e.g.,
 %   the standard deviation parameter is restricted to be positive, and the
@@ -272,7 +272,7 @@ estimoptions.constrainAtoBlimits.rho_z=[0,0.95]; % 'constrainAtoBlimits' has to 
 TargetMoments.AgeConditionalStats.earnings.Mean=AgeConditionalStats.earnings.Mean;
 TargetMoments.AgeConditionalStats.fractiontimeworked.Mean=AgeConditionalStats.fractiontimeworked.Mean;
 % Note: When setting up TargetMoments there are some rules you must follow
-% There are two options TargetMomements.AgeConditionalStats and TargetMoments.AllStats (you can use both). 
+% There are two options TargetMoments.AgeConditionalStats and TargetMoments.AllStats (you can use both). 
 % Within these you must follow the structure that you get when you run the commands
 % AgeConditionalStats=LifeCycleProfiles_FHorz_Case1()
 % and

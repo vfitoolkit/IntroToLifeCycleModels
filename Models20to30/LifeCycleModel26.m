@@ -242,7 +242,7 @@ size(V.ptype001)
 size(Policy.ptype001)
 % which is the same as
 [length(n_a),n_a,n_z,n_e,N_j] % note: n_z is z1 and upsilon
-% The n_a,n_z,n_e,N_j represent the state on which the decisions/policys
+% The n_a,n_z,n_e,N_j represent the state on which the decisions/policies
 % depend, and the only action is to choose aprime.
 
 %% We won't plot the Value and Policy fn, but thinking out how you would might be a good way to check you understand the form of V and Policy

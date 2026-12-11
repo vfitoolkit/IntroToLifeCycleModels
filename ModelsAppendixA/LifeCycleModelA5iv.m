@@ -113,7 +113,7 @@ z2_grid=[1;0]; % the first entry is expansion, the second is recession.
 z_grid=[z1_grid;z2_grid];
 
 % We will take a few steps to construct pi_z.
-% The probabilites of transitioning between a expansion and a recession,
+% The probabilities of transitioning between a expansion and a recession,
 % for z2, are given by
 pi_z2=[0.9375,0.0625; 0.0625,0.9375];
 % Now, in the recession, we want the transition between employment and unemployment to be:
@@ -143,7 +143,7 @@ pi_z(3:4,1:2)=pi_z1_r*pi_z2(2,1); % employment probabilities given in recession,
 % And last two columns are e,u if we are in recession tomorrow
 pi_z(3:4,3:4)=pi_z1_r*pi_z2(2,2);% employment probabilities given in recession, times probability of transitioning recession-recession
 
-% Done, pi_z is now created. We have transition probabilites for z2 which
+% Done, pi_z is now created. We have transition probabilities for z2 which
 % are independent of z1. While the transition probabilities for z1 depend on
 % the current value of z2.
 
@@ -183,7 +183,7 @@ size(V)
 size(Policy)
 % which is the same as
 [length(n_d)+length(n_a),n_a,n_z,N_j]
-% The n_a,n_z,N_j represent the state on which the decisions/policys
+% The n_a,n_z,N_j represent the state on which the decisions/policies
 % depend, and there is one decision for each decision variable 'd' and each endogenous state variable 'a'
 
 %% Now, we want to graph Life-Cycle Profiles

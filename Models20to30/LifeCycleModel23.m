@@ -176,7 +176,7 @@ size(Policy.ptype001)
 [length(n_d)+length(n_a),n_a,n_z,n_e,N_j]
 % The other permanent types are numbered through N_i, so the last in our current case is
 % V.ptype005
-% The n_a,n_z,n_e,N_j represent the state on which the decisions/policys
+% The n_a,n_z,n_e,N_j represent the state on which the decisions/policies
 % depend, and there is one decision for each decision variable 'd' and each
 % endogenous state variable 'a', and one for the markov exogenous state variable
 % 'z', and one for the markov exogenous state variable 'e'.

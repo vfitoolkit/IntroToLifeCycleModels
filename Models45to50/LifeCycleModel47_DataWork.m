@@ -182,7 +182,7 @@ NarrowSample.Age=AgeOfHead(I_narrow);
 NarrowSample.Year=Year(I_narrow);
 NarrowSample.Individual=IndividualIndicator(I_narrow);
 
-% Get get an idea how restrictive each of these is
+% To get an idea how restrictive each of these is
 sum(sum(I1))
 sum(sum(I2))
 sum(sum(I3A))

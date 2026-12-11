@@ -28,7 +28,7 @@ vfoptions.divideandconquer=1; % turn on divide-and-conquer
 vfoptions.gridinterplayer=1; % turn on grid interpolation layer
 vfoptions.ngridinterp=20; % 20 evenly-spaced points between each pair of consecutive a_grid points
 Params.beta0=0.85; % The quasi-hyperbolic discounting parameter controlling 'additional' discounting between 'today and tomorrow'
-% Params.beta      % The quasi-hyperbolic discounting parameter controlling discounting between any two periods (note that once combined with the survival probabilites this give a discount factor that is typically less than one).
+% Params.beta      % The quasi-hyperbolic discounting parameter controlling discounting between any two periods (note that once combined with the survival probabilities this give a discount factor that is typically less than one).
 % Note that beta is set below.
 % Note that setting beta0=1 would give standard exponential discounting.
 

@@ -3,7 +3,7 @@ function prob=LifeCycleModelA9_SemiExoStateFn(n,work,nprime,workprime,f,search,p
 probn=-1;  % Just a placeholder (one that will cause errors if not overwritten)
 probwork=-1;  % Just a placeholder (one that will cause errors if not overwritten)
 
-% First, probabilites for workprime, which depend on work and search
+% First, probabilities for workprime, which depend on work and search
 if work==1 
     if workprime==0
         probwork=probjobseparation; % exogenous probability of losing job

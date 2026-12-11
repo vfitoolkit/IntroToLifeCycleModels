@@ -152,7 +152,7 @@ ReturnFn=@(savings,a,z,w,sigma,agej,Jr,pension,kappa_j) ...
 
 %% Solve the value function iteration problem
 disp('Solve for Value fn and Policy fn using ValueFnIter command')
-% divide-and-conquer and grid interpolation layer cannot be applied to non-standard endogneous states, such as riskyasset
+% divide-and-conquer and grid interpolation layer cannot be applied to non-standard endogenous states, such as riskyasset
 tic;
 [V, Policy]=ValueFnIter_Case1_FHorz(n_d,n_a,n_z,N_j,d_grid, a_grid, z_grid, pi_z, ReturnFn, Params, DiscountFactorParamNames, [], vfoptions);
 toc
@@ -167,7 +167,7 @@ size(V)
 size(Policy)
 % which is the same as
 [length(n_d),n_a,n_z,N_j]
-% The n_a,n_z,N_j represent the state on which the decisions/policys
+% The n_a,n_z,N_j represent the state on which the decisions/policies
 % depend, and there is one decision for each decision variable 'd'
 
 

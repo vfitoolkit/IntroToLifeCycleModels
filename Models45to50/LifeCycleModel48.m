@@ -4,14 +4,14 @@
 % other outputs.
 
 % Essentially all changes are after the estimation, so at the bottom of
-% this script from roughly line 314 on. The few exceptions are mentions just 
+% this script from roughly line 319 on. The few exceptions are mentions just 
 % below in square brackets [].
 
 % First, instead of targeting the same moments, for half of them we target the log 
 % of the moment. To do this we set estimoptions.logmoments to be a column 
 % vector zeros of the length of the vector of moments to be estimated, but with ones 
 % in the elements that correspond to the moments we wish to restrict to be positive.
-% [see estimoptions.logmoments, around line 240]
+% [see estimoptions.logmoments, around line 264]
 % Note that the moments that we put into TargetMoments are not logged, the
 % logs will be taken internally. But the covariancematrix must be already
 % based on the log moments.
@@ -19,7 +19,7 @@
 % Second, rather than targeting (log) age-conditional mean earnings we instead target 
 % just the even ages, this just involves putting NaN in the target moments for any 
 % that we want to ignore (in our case all the odd ages).
-% [see TargetMoments, around line 250]
+% [see TargetMoments, around line 254]
 
 % Third, the default is reporting 90-percent confidence intervals for the estimated 
 % parameters. We can change this using, e.g., estimoptions.confidenceintervals=95 to 
@@ -39,7 +39,7 @@
 % estimoptions.CalibParamsNames={'w'} , means there will be a 
 % estsummary.sensitivitytocalibrationmatrix which reports the sensitivity of estimated 
 % parameters (rows) to the pre-calibrated parameters (columns).
-% [see estimoptions.CalibParamsNames, around line 255]
+% [see estimoptions.CalibParamsNames, around line 281]
 
 % Seventh, before you estimate a model you need to think about which moments
 % to target given the parameters you want to estimate. We are going to care
@@ -253,7 +253,7 @@ EstimParamNames={'sigma','eta','psi'};
 % We set up a structure containing all of our targets
 TargetMoments.AgeConditionalStats.earnings.Mean=log(AgeConditionalStats.earnings.Mean); % We are going to target the log moment, which we have to say using estimoptions about 10 lines below this
 % Note: When setting up TargetMoments there are some rules you must follow
-% There are two options TargetMomements.AgeConditionalStats and TargetMoments.AllStats (you can use both). 
+% There are two options TargetMoments.AgeConditionalStats and TargetMoments.AllStats (you can use both). 
 % Within these you must follow the structure that you get when you run the commands
 % AgeConditionalStats=LifeCycleProfiles_FHorz_Case1()
 % and

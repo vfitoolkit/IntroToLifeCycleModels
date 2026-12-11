@@ -177,7 +177,7 @@ size(V)
 size(Policy)
 % which is the same as
 [length(n_d)+length(n_a),n_a,n_z(1),n_z(2),N_j]
-% The n_a,n_z(1),n_z(2),N_j represent the state on which the decisions/policys
+% The n_a,n_z(1),n_z(2),N_j represent the state on which the decisions/policies
 % depend, and there is one decision for each decision variable 'd' and each
 % endogenous state variable 'a', and one for each exogenous state variable 'z'
 

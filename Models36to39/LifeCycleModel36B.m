@@ -24,7 +24,7 @@ vfoptions.quasi_hyperbolic='Sophisticated'; % Default is 'Naive', alternative is
 % 3. Set the appropriate preference parameters.
 Params.beta0=0.85; % The quasi-hyperbolic discounting parameter controlling 'additional' discounting between 'today and tomorrow'
 vfoptions.QHadditionaldiscount='beta0';
-% Params.beta      % The quasi-hyperbolic discounting parameter controlling discounting between any two periods (note that once combined with the survival probabilites this give a discount factor that is typically less than one).
+% Params.beta      % The quasi-hyperbolic discounting parameter controlling discounting between any two periods (note that once combined with the survival probabilities this give a discount factor that is typically less than one).
 % Note that beta is set below.
 % Note that setting beta0=1 would give standard exponential discounting.
 

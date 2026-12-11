@@ -234,7 +234,7 @@ EstimParamNames={'logalpha_mean','logalpha_stddev'};
 TargetMoments.AgeConditionalStats.earnings.Mean=AgeConditionalStats.earnings.Mean;
 TargetMoments.AgeConditionalStats.earnings.Variance=AgeConditionalStats.earnings.Variance;
 % Note: When setting up TargetMoments there are some rules you must follow
-% There are two options TargetMomements.AgeConditionalStats and TargetMoments.AllStats (you can use both). 
+% There are two options TargetMoments.AgeConditionalStats and TargetMoments.AllStats (you can use both). 
 % Within these you must follow the structure that you get when you run the commands
 % AgeConditionalStats=LifeCycleProfiles_FHorz_Case1()
 % and

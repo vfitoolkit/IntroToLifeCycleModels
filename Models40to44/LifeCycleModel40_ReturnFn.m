@@ -11,7 +11,7 @@ else
     income=pension;
 end
 
-% Housing transactions cost (paid when house changes; proportional to current house house)
+% Housing transactions cost (paid when house changes; proportional to current house)
 if houseprime==house
     tau_house=0;
 else

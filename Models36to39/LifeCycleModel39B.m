@@ -4,7 +4,7 @@
 % We will have the medical shocks being ambiguous (while the earnings shocks are risk)
 % Does not have warm-glow of bequests
 
-% Ambiguity Aversion setup is lines 115-155
+% Ambiguity Aversion setup is lines 123-165
 
 % Some explanation of how the ambiguity aversion is done: 
 % z_grid_J represents the grid on the exogenous shocks.

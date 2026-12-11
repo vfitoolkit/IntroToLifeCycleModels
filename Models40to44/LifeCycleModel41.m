@@ -13,7 +13,7 @@
 % FnsToEvaluate.
 
 % We have to set up n_a and a_grid appropriately, and then the main thing
-% is creating aprimeFn (roughly, lines 105-125).
+% is creating aprimeFn (roughly, lines 115-134).
 
 %% How does VFI Toolkit think about this?
 %
@@ -169,7 +169,7 @@ size(V)
 size(Policy)
 % which is the same as
 [length(n_d)+length(n_a)-1,n_a,n_z,N_j]
-% The n_a,n_z,N_j represent the state on which the decisions/policys
+% The n_a,n_z,N_j represent the state on which the decisions/policies
 % depend, and there is one decision for each decision variable 'd' and each
 % endogenous state variable 'a', minus one because the next period
 % experienceasset cannot be chosen directly
