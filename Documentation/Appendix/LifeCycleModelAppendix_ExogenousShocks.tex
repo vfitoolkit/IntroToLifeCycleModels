@@ -30,7 +30,15 @@ To discretize an \textbf{AR(1) process with normally distributed innovations}
  \item \textit{discretizeAR1\_{}TauchenHussey}: Tauchen-Hussey method
  \item \textit{discretizeAR1\_{}Rouwenhorst}: Tauchen method
 \end{itemize}
-Note, you can also use these to discretize a i.i.d. normal distribution, setting the autocorrelation to zero (and just use the first row of the transition matrix as your probabilities). 'Farmer-Toda' is the extension of Tanaka-Toda to Markov processes (Tanaka-Toda was about i.i.d.).
+'Farmer-Toda' is the extension of Tanaka-Toda to Markov processes (Tanaka-Toda was about i.i.d.).
+
+\smallskip
+To discretize an \textbf{i.i.d. normal distribution}
+\begin{itemize}
+ \item \textit{discretizeIIDNormal\_{}TanakaToda}: Tanaka-Toda method
+ \item \textit{discretizeIIDNormal\_{}Tauchen}: Tauchen method
+\end{itemize}
+These return a grid and a column vector of probabilities, which is how VFI Toolkit expects i.i.d. variables.
 
 \smallskip
 To discretize an \textbf{AR(1) process with gaussian-mixture innovations}
@@ -332,7 +340,7 @@ Our household value function now has $z_1 z_2$ in place of $z$ to determine idio
 \end{eqnarray*}
 Notice that $z_1$ is AR(1) and $z_2$ is i.i.d. normal (in logs).
 
-Note that to get an exogenous shock (log) $z_2$ which is i.i.d. $N(0,\sigma_{z2}^2)$, we can simply use the same method as we did for the AR(1) process and just set $\rho=0$.\footnote{If we wanted any other i.i.d. distribution we just create the transition matrix for $z_2$, $\pi_{z2}$, so that it has all rows with that same distribution. Recall that a row of the transition matrix represents the probabilities of going from the state that the row represents to each of the other states, so if all the rows are the same it is saying that the current state does not matter, which means it will be i.i.d. So, e.g., we could make $z_2$ a uniformly distributed variable by making the transition matrix a matrix of ones, divided by the number of states of $z_2$ (really we just want to divide each row, but dividing the whole matrix is an easy way of implementing this).}
+Note that to get an exogenous shock (log) $z_2$ which is i.i.d. $N(0,\sigma_{z2}^2)$, we use \textit{discretizeIIDNormal\_{}TanakaToda}, which gives a grid and a column vector of probabilities. Because here we treat $z_2$ as a Markov ($z$) variable, we need a transition matrix, so we make every row of $\pi_{z2}$ equal to that vector of probabilities.\footnote{If we wanted any other i.i.d. distribution we just create the transition matrix for $z_2$, $\pi_{z2}$, so that it has all rows with that same distribution. Recall that a row of the transition matrix represents the probabilities of going from the state that the row represents to each of the other states, so if all the rows are the same it is saying that the current state does not matter, which means it will be i.i.d. So, e.g., we could make $z_2$ a uniformly distributed variable by making the transition matrix a matrix of ones, divided by the number of states of $z_2$ (really we just want to divide each row, but dividing the whole matrix is an easy way of implementing this).}
 
 How do we let the codes know we have two exogenous shocks? First we have to set $n\_{}z$ to be a vector with the number of grid points of the first and second exogenous shocks, so if we use $21$ points for the AR(1) shock and $5$ for the iid shock we will set $n\_{}z=[21,5]$. Second we set $z\_{}grid=[z1\_{}grid; z2\_{}grid];$ (we 'stack' the column grids of the two shocks). Third, we set the joint transition matrix $pi\_{}z=kron(pi\_{}z2, pi\_{}z1);$, by using the kronecker product, notice that when doing this you must put them in reverse order. We also need to modify the inputs to the ReturnFn and FnsToEvaluate so that they include both $z1$ and $z2$.
 

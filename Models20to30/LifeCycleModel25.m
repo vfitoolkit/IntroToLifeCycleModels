@@ -136,9 +136,8 @@ z_grid=exp(z_grid); % Take exponential of the grid
 z_grid=z_grid./mean_z; % Normalise the grid on z (so that the mean of z is exactly 1)
 
 % Second, the i.i.d. process e
-[e_grid,pi_e]=discretizeAR1_FarmerToda(0,0,Params.sigma_epsilon_e,n_e);
+[e_grid,pi_e]=discretizeIIDNormal_TanakaToda(0,Params.sigma_epsilon_e,n_e); % pi_e is a column vector of probabilities, which is what VFI Toolkit uses for i.i.d. variables
 e_grid=exp(e_grid); % Take exponential of the grid
-pi_e=pi_e(1,:)'; % as i.i.d., the transition matrix is the same for every row, so just keep one
 mean_e=pi_e'*e_grid;
 e_grid=e_grid./mean_e; % Normalise the grid on e (so that the mean of e is exactly 1)
 

@@ -84,12 +84,13 @@ z1_grid=exp(z1_grid); % Take exponential of the grid
 [mean_z1,~,~,~]=MarkovChainMoments(z1_grid,pi_z1); % Calculate the mean of the grid so as can normalise it
 z1_grid=z1_grid./mean_z1; % Normalise the grid on z (so that the mean of z is 1)
 % Now the iid normal process z2
-[z2_grid,pi_z2]=discretizeAR1_FarmerToda(0,0,Params.sigma_epsilon_z2,n_z(2));
+[z2_grid,pi_z2]=discretizeIIDNormal_TanakaToda(0,Params.sigma_epsilon_z2,n_z(2)); % pi_z2 is a column vector of probabilities
 z2_grid=exp(z2_grid); % Take exponential of the grid
-mean_z2=pi_z2(1,:)*z2_grid; % Because it is iid, pi_z2 is the stationary distribution (you could just use MarkovChainMoments(), I just wanted to demonstrate a handy trick)
+mean_z2=pi_z2'*z2_grid; % Mean of z2 (pi_z2 is the distribution of z2)
 z2_grid=z2_grid./mean_z2; % Normalise the grid on z (so that the mean of z is 1)
 % Now combine z1 and z2 together
 z_grid=[z1_grid; z2_grid];
+pi_z2=ones(n_z(2),1)*pi_z2'; % We are treating z2 as a Markov (z) variable, so we need a transition matrix; as z2 is i.i.d., every row is the same distribution
 pi_z=kron(pi_z2,pi_z1); % Note, these should be in 'reverse' order
 
 % Grid for labour choice

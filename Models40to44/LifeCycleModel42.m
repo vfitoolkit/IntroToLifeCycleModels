@@ -140,9 +140,8 @@ simoptions.d_grid=d_grid; % Needed to handle aprimeFn
 simoptions.a_grid=a_grid; % Needed to handle aprimeFn
 
 % And we need to define the i.i.d. shocks u
-[u_grid,pi_u]=discretizeAR1_FarmerToda(0,0,Params.sigma_epsilon_u,n_u);
+[u_grid,pi_u]=discretizeIIDNormal_TanakaToda(0,Params.sigma_epsilon_u,n_u); % pi_u is a column vector of probabilities
 u_grid=exp(u_grid); % Take exponential of the grid
-pi_u=pi_u(1,:)'; % as i.i.d. (so stationary dist is just a row of the transition matrix that we created for a markov)
 mean_u=sum(pi_u.*u_grid);
 u_grid=u_grid./mean_u; % Normalise the grid on u (so that the mean of u is exactly 1)
 

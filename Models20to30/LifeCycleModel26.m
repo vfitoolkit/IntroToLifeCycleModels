@@ -174,11 +174,10 @@ pi_z_J2=repmat(eye(n_z(1)*2,n_z(1)*2),1,1,Params.J-Params.Jr+1);
 pi_z_J(:,:,Params.Jr:Params.J)=pi_z_J2;
 
 % In this model, we also discretize the parameter alpha_i across permanent
-alphaoptions.nSigmas=1.2; % number of standard deviations for the max and min points of grid used for alpha
 Params.sigma_alpha=0.472;
-fprintf('Discretizing alpha using Farmer-Toda quadrature method (discretizeAR1_FarmerToda) \n')
-[alpha_grid,pi_alpha] = discretizeAR1_FarmerToda(0,0,Params.sigma_alpha,N_i,alphaoptions);
-statdist_alpha=pi_alpha(1,:)'; % Because it is i.i.d., we can just take any row
+fprintf('Discretizing alpha using Tanaka-Toda quadrature method (discretizeIIDNormal_TanakaToda) \n')
+[alpha_grid,pi_alpha] = discretizeIIDNormal_TanakaToda(0,Params.sigma_alpha,N_i);
+statdist_alpha=pi_alpha; % column vector of probabilities over the N_i values of alpha_i
 Params.alpha=alpha_grid; % Store the values of alpha_i in Params
 % While we are here, put the distribution over permanent types into Params
 % as well and set up 

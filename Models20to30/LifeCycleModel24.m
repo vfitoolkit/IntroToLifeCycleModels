@@ -125,10 +125,9 @@ z_grid=exp(z_grid); % Take exponential of the grid
 [mean_z,~,~,~]=MarkovChainMoments(z_grid,pi_z); % Calculate the mean of the grid so as can normalise it
 z_grid=z_grid./mean_z; % Normalise the grid on z (so that the mean of z is 1)
 % Now the iid normal process e
-[e_grid,pi_e]=discretizeAR1_FarmerToda(0,0,Params.sigma_epsilon_e,n_e);
+[e_grid,pi_e]=discretizeIIDNormal_TanakaToda(0,Params.sigma_epsilon_e,n_e); % pi_e is a column vector of probabilities, which is what VFI Toolkit uses for i.i.d. variables
 e_grid=exp(e_grid); % Take exponential of the grid
-pi_e=pi_e(1,:)'; % Because it is iid, the distribution is just the first row (all rows are identical). We use pi_e as a column vector for VFI Toolkit to handle iid variables.
-mean_e=pi_e'*e_grid; % Because it is iid, pi_e is the stationary distribution (you could just use MarkovChainMoments(), I just wanted to demonstrate a handy trick)
+mean_e=pi_e'*e_grid; % Mean of e (pi_e is the distribution of e)
 e_grid=e_grid./mean_e; % Normalise the grid on z (so that the mean of e is 1)
 % To use e variables we have to put them into the vfoptions and simoptions
 vfoptions.n_e=n_e;
