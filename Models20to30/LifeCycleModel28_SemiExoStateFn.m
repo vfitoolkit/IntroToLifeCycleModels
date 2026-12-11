@@ -97,7 +97,7 @@ end
 if n1==0
     if f==0
         if n1prime==0
-            probn1=1; % If dont have infant and f=0 then definitely no infant;
+            probn1=1; % If don't have infant and f=0 then definitely no infant;
         elseif n1prime==1
             probn1=0;
         end
@@ -113,7 +113,7 @@ if n1==0
 end
 if n1==1 % Note, this is effectively independent of f [Note that if model is annual, then it is not possible to have infants in consecutive years]
     if n1prime==0
-        probn1=probofchild; % If dont have infant and f=0 then definitely no infant;
+        probn1=probofchild; % If don't have infant and f=0 then definitely no infant;
     elseif n1prime==1
         probn1=1-probofchild;
     end

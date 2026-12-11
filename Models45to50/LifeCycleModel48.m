@@ -43,13 +43,13 @@
 
 % Seventh, before you estimate a model you need to think about which moments
 % to target given the parameters you want to estimate. We are going to care
-% about the derivates of the target moments with respect to the estimated
-% parameters for two reasons, identification and the width of the confidince
+% about the derivatives of the target moments with respect to the estimated
+% parameters for two reasons, identification and the width of the confidence
 % intervals. The width confidence intervals will roughly be the variance of
 % the data moments divided by the derivative of the moment with respect to
 % the parameter. So, conditional on the variance of the data moments, if we
-% can find moments where the derivative with repsect to the parameter is
-% large then the confidience intervals will be smaller. So we might be
+% can find moments where the derivative with respect to the parameter is
+% large then the confidence intervals will be smaller. So we might be
 % interest, before we collect data and start estimating, in looking at
 % which moments have large derivatives with respect to which parameters.
 % While in principle we care about the derivatives at the estimated
@@ -402,7 +402,7 @@ estsummary.notes.localidentification
 % We might be interested in thinking about how the moments pin down the
 % parameters: which moments matter for which parameters? and how much would
 % a change in the value of a given moment alter the value of a given
-% parameter? This is question of sensistivity.
+% parameter? This is question of sensitivity.
 
 % We can look at the sensitivity matrix
 estsummary.sensitivitymatrix
@@ -452,13 +452,13 @@ estsummary.sensitivitytocalibrationmatrix
 %% Derivatives of moments with respect to parameters
 % Before you estimate a model you need to think about which moments
 % to target given the parameters you want to estimate. We are going to care
-% about the derivates of the target moments with respect to the estimated
-% parameters for two reasons, identification and the width of the confidince
+% about the derivatives of the target moments with respect to the estimated
+% parameters for two reasons, identification and the width of the confidence
 % intervals. The width confidence intervals will roughly be the variance of
 % the data moments divided by the derivative of the moment with respect to
 % the parameter. So, conditional on the variance of the data moments, if we
-% can find moments where the derivative with repsect to the parameter is
-% large then the confidience intervals will be smaller. So we might be
+% can find moments where the derivative with respect to the parameter is
+% large then the confidence intervals will be smaller. So we might be
 % interest, before we collect data and start estimating, in looking at
 % which moments have large derivatives with respect to which parameters.
 % While in principle we care about the derivatives at the estimated

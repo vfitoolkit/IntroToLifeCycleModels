@@ -32,7 +32,7 @@
 % shocks are transitory, then consumption will not show the same increasing
 % cross-sectional inequality (people will consumption-smooth the shocks).
 % We know that empirically the cross-section inequality of consumption
-% conditional on age, is also inceasing in age. This will be the case if we
+% conditional on age, is also increasing in age. This will be the case if we
 % use highly persistent shocks (which change life-cycle permanent income, and
 % therefore change consumption). [Note: obviously we could do the same with
 % permanent shocks, see Life-Cycle Models A3 and A4 for how to implement permanent shocks.]
@@ -96,7 +96,7 @@ Params.kappa_j=[linspace(0.5,2,Params.Jr-15),linspace(2,1,14),zeros(1,Params.J-P
 Params.rho_z=0.7596+0.2039*((1:1:37)/10)-0.0535*((1:1:37)/10).^2+0.0028*((1:1:37)/10).^3; % Chosen following Karahan & Ozkan (2013) [as used by Fella, Gallipoli & Pan (2019)]
 Params.sigma_epsilon_z=0.0518-0.0405*((1:1:37)/10)+0.0105*((1:1:37)/10).^2-0.0002*((1:1:37)/10).^3; % Chosen following Karahan & Ozkan (2013) [as used by Fella, Gallipoli & Pan (2019)]
 % Note that 37 covers 24 to 60 inclusive
-% Now repeat the first and last values to fill in working age, and put zeros for retirement (where it is anyway irrelevalt)
+% Now repeat the first and last values to fill in working age, and put zeros for retirement (where it is anyway irrelevant)
 Params.rho_z=[Params.rho_z(1)*ones(1,4),Params.rho_z,Params.rho_z(end)*ones(1,4),zeros(1,100-65+1)];
 Params.sigma_epsilon_z=[Params.sigma_epsilon_z(1)*ones(1,4),Params.sigma_epsilon_z,Params.sigma_epsilon_z(end)*ones(1,4),Params.sigma_epsilon_z(end)*ones(1,100-65+1)];
 % Comment: These are the numbers of Fella, Gallipoli & Pan (2019). Karahan & Ozkan (2013) have 

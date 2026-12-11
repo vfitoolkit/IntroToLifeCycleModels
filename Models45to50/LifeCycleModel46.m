@@ -262,7 +262,7 @@ EstimParamNames={'sigma','eta','psi','rho_z','sigma_epsilon_z','ah2021p1','ah202
 estimoptions.constrain0to1={'ah2021p3'};
 %  - we restrict sigma_epsilon_z and the standard deviations of the initial dist to being positive
 estimoptions.constrainpositive={'sigma_epsilon_z','ah2021p1','ah2021p2'};
-%  - we restrict the autocorrletation rho_z to be between 0 and 0.95 [if you use 0 to 1, then 1 causes errors in the quadrature process to discretize the AR(1)]
+%  - we restrict the autocorrelation rho_z to be between 0 and 0.95 [if you use 0 to 1, then 1 causes errors in the quadrature process to discretize the AR(1)]
 estimoptions.constrainAtoB={'rho_z'};
 estimoptions.constrainAtoBlimits.rho_z=[0,0.95]; % 'constrainAtoBlimits' has to have the fieldnames that match the parameter names in constrainAtoB
 
@@ -332,7 +332,7 @@ EstimParams
 
 % If you were to look at the confidence intervals you would see that some
 % parameters, like rho_z, ah2021p2 and ah2021p3 are poorly identified (large
-% confidence intervals). This is unsuprising given what these parameters are 
+% confidence intervals). This is unsurprising given what these parameters are 
 % and what our target moments are. In practice we should be thinking more
 % carefully about what moments to target for the parameters we want to
 % estimate.

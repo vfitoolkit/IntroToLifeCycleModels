@@ -104,7 +104,7 @@ for jj=1:Params.J
         pi_z_J(:,:,jj)=[0,1; 0,1]; % Everyone starts healthy (zero medical expense shock)
     else
         z_grid_J(:,jj)=[0.3;0];
-        pi_z_J(:,:,jj)=[0.2,0.8;0.3,0.7]; % Medical expense shocks are resonably rare and not very persistent
+        pi_z_J(:,:,jj)=[0.2,0.8;0.3,0.7]; % Medical expense shocks are reasonably rare and not very persistent
     end
 end
 

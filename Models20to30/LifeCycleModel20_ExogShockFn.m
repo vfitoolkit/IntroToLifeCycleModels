@@ -14,8 +14,8 @@ pi_z_young=[0.5,0.5; 0.5,0.5]; % Probability of remaining employed is 0.5
 pi_z_old=[0.9,0.1;0.5,0.5]; % Probability of remaining employed is 0.9
 
 % I want weight on young to be one when agej=1
-% I want weignt on old to be one when agej=Jr
-% (Note: z is irrelavant to model when retired)
+% I want weight on old to be one when agej=Jr
+% (Note: z is irrelevant to model when retired)
 
 w=(Jr-agej)/(Jr-1); % =1 when agej=1, =0 when agej=Jr
 

@@ -98,14 +98,14 @@ tic;
 vftime1=toc
 
 %% Solve the value function iteration problem, with divide-and-conquer
-vfoptions.divideandconquer=1; % turn on divide-and-conquer, speeds up runtimes by exploiting (conditional) montonicity
+vfoptions.divideandconquer=1; % turn on divide-and-conquer, speeds up runtimes by exploiting (conditional) monotonicity
 % vfoptions.level1n=round(sqrt(n_a)); % default, number of points in 'first level' when performing divide-and-conquer (setting this is optional, different values will slightly change gpu memory use and runtimes)
 tic;
 [V2, Policy2]=ValueFnIter_Case1_FHorz(n_d,n_a,n_z,N_j, d_grid, a_grid, z_grid, pi_z, ReturnFn, Params, DiscountFactorParamNames, [], vfoptions);
 vftime2=toc
 
 %% Check that the two solutions are identical
-% as long as 'conditional monotonicity' is satisified, using divide-and-conquer gives us the exact same solution
+% as long as 'conditional monotonicity' is satisfied, using divide-and-conquer gives us the exact same solution
 max(abs(V1(:)-V2(:))) % equals zero, so value fn is identical when we use divide-and-conquer
 max(abs(Policy1(:)-Policy2(:))) % equals zero, so policy fn is identical when we use divide-and-conquer
 

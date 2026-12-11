@@ -159,7 +159,7 @@ subplot(3,1,3); plot(1:1:Params.J,AgeConditionalStats.assets.Mean)
 title('Life Cycle Profile, Mean: Assets (a)')
 
 %% Unchanged from Life-Cycle Model 9 until here (except deleting some graphs)
-% Except minor change to titles of the Life Cycle Profiles ploted just a
+% Except minor change to titles of the Life Cycle Profiles plotted just a
 % few lines above. So that it will be clearer the difference from what we plot next.
 
 %% 1. Aggregate variables

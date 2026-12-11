@@ -108,7 +108,7 @@ Params.sigma_eta2=0.046*ones(1,Params.Jr-1);
 % Initial agej=0 distribution of the life-cycle AR(1) process with gaussian-mixture innovations
 Params.sigma_z0=0.450; % N(0,sigma_z0)
 kfttoptions.initialj0sigma_z=Params.sigma_z0;
-% Now we can set up grids and transtition probabilities for all ages
+% Now we can set up grids and transition probabilities for all ages
 Params.sigma_eta=[Params.sigma_eta1;Params.sigma_eta2];
 Params.mu_eta=Params.mu_eta1; % Using kirkbyoptions.setmixturemutoenforcezeromean=1
 % Discretize using KFTT (Kirkby-Farmer-Tanaka-Toda, is an extension of Tanaka-Toda to life-cycle AR(1) processes)

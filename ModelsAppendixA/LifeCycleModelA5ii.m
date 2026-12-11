@@ -3,7 +3,7 @@
 % All we do is look at a different way to set up z_grid, as a 'joint-grid'
 % rather than a 'stacked column vector'.
 % 
-% To be able to use some more advanced approches to creating grids on z1
+% To be able to use some more advanced approaches to creating grids on z1
 % and z2, we need to move away from the 'stacked column vector' that we
 % used for z_grid in Life-Cycle model A5i.
 %
@@ -28,14 +28,14 @@
 % the grid for z2). Notice that the first column of the joint-grid version
 % of z_grid are the value for z1, and that the second column of the
 % joint-grid version of z_grid are the values of z2. This joint-grid is
-% just the cross-product (all possible cominations) of the grids on z1 and z2.
+% just the cross-product (all possible combinations) of the grids on z1 and z2.
 %
 % We can just leave pi_z as is, and now we use the joint-grid version of
 % z_grid, which will be size(z_grid)=prod(n_z)-by-length(n_z).
 %
 % VFI Toolkit internally looks at size(n_z), and based on this it
 % understands whether you used z_grid as a stacked column vector or as a
-% joint-grid and actss appropriately.,
+% joint-grid and acts appropriately.,
 %
 % The only change in the following code from Life-Cycle Model A5i is the
 % lines creating z_grid from z1_grid and z2_grid.

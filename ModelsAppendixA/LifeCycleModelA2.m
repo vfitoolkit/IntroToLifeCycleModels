@@ -18,7 +18,7 @@
 % process than AR(1) with gaussian shocks. To get a decent approximation
 % requires us to put a lot more points on z.
 %
-% Immediately after the code that distretizes the gaussian mixture shock I
+% Immediately after the code that discretizes the gaussian mixture shock I
 % create a plot of the stationary distribution of the process so that we
 % can see how using AR(1) with gaussian mixture shocks allows us to create
 % complex distributions.
@@ -71,7 +71,7 @@ Params.mixtureprobabilities=[0.3,0.7];
 Params.mu_epsilon_z=[-0.1,0.3];
 Params.sigma_epsilon_z=[0.02,0.07];
 % For this to be a shock to an AR(1), it needs to be mean zero
-% Set mean of Gaussian-Mixture equal to zero. Adjust mu_epsilon_z(2) to acheive this.
+% Set mean of Gaussian-Mixture equal to zero. Adjust mu_epsilon_z(2) to achieve this.
 Params.mu_epsilon_z(2)=-(Params.mixtureprobabilities(1)*Params.mu_epsilon_z(1))/Params.mixtureprobabilities(2);
 % At the end of this script are codes that plot the gaussian mixture shocks
 
@@ -193,7 +193,7 @@ title('Life Cycle Profile: Assets (a)')
 %% Because an AR(1) with gaussian mixture shocks is a more complicated process let's
 % do some graphs to see if our discretization of it looks reasonable
 
-% Start with just ploting the stationary distribution of z
+% Start with just plotting the stationary distribution of z
 figure(6)
 plot(z_grid,statdist_z)
 title('Stationary distribution of z; log(z) is AR(1) with gaussian mixture shocks')

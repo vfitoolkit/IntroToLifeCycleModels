@@ -23,7 +23,7 @@ end
 if n==0
     if f==0
         if nprime==0
-            probn=1; % If dont have infant and f=0 then definitely no infant;
+            probn=1; % If don't have infant and f=0 then definitely no infant;
         elseif nprime==1
             probn=0;
         elseif nprime==2

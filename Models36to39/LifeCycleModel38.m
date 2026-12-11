@@ -108,7 +108,7 @@ d_grid=[];
 a_grid=[asset_grid; clag_grid];
 
 
-%% Set up the residual asset, we need to expain how to get value of rprime given (d,aprime,a,z) (this model does not have d)
+%% Set up the residual asset, we need to explain how to get value of rprime given (d,aprime,a,z) (this model does not have d)
 % Note that the residual asset is NOT one of the inputs
 vfoptions.rprimeFn=@(aprime,a,z,w,agej,Jr,pension,r,kappa_j) LifeCycleModel38_ConsumptionLagFn(aprime,a,z,w,agej,Jr,pension,r,kappa_j); % consumption (today, as this is then next period's lag of consumption)
 simoptions.rprimeFn=vfoptions.rprimeFn;

@@ -232,11 +232,11 @@ title('Life Cycle Profile, shock minus no shock: Assets (a)')
 
 
 %% Aggregate Variables
-% This is not something we have looked at before because it does not make a
-% lot of sense in a life-cycle model. It is more for OLG models (combining
-% this household with a 'whole economy' in the form of firms and general equilibrium).
+% We saw aggregate variables, and AllStats, in Life-Cycle Model 14. They are mostly used in OLG models (combining
+% this household with a 'whole economy' in the form of firms and general equilibrium), but here we use them to
+% compare total assets with and without shocks.
 AllStats=EvalFnOnAgentDist_AllStats_FHorz_Case1(StationaryDist, Policy, FnsToEvaluate, Params, [], n_d, n_a, n_z,N_j, d_grid, a_grid, z_grid,simoptions);
-% AllStats are 'aggregate variables' and sum up the FnsToEvaluate across the
+% AllStats.assets.Mean is the aggregate (mean) assets, summing up across the
 % whole stationary distribution (in the theory they are integrals not sums).
 
 AllStats_noshock=EvalFnOnAgentDist_AllStats_FHorz_Case1(StationaryDist_noshock, Policy_noshock, FnsToEvaluate, Params, [], n_d, n_a, n_z_noshock,N_j, d_grid, a_grid, z_grid_noshock,simoptions);

@@ -51,7 +51,7 @@
 % If we want to use age-dependent i.i.d shocks, or we want to use
 % joint-grids instead of stacked column vectors, or we want to have the two
 % shocks probabilities depend on each other, all of this can be done
-% analagous to how we did it for markov shocks.
+% analogous to how we did it for markov shocks.
 % Note: you can find an age-dependent i.i.d shock in Life-Cycle model 26,
 % and you can find correlated i.i.d. shocks in Life-Cycle model 27.
 %

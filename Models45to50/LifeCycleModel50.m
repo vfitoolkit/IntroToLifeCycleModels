@@ -3,7 +3,7 @@
 % We will have two permanent types, 'funtimes' and 'worktimes'. 
 % Almost all parameters will be common, but the psi parameter (the weight
 % on leisure in the utility function) will differ across the two types.
-% Specfically 'funtimes' will have a higher value of psi, and 'worktimes' a
+% Specifically 'funtimes' will have a higher value of psi, and 'worktimes' a
 % lower value of psi.
 
 % We will estimate the three preference parameters, sigma, psi and eta.
@@ -210,7 +210,7 @@ Params.psi.worktimes=10;
 % Note: the estimation will allow parameters to differ by permanent type
 % (or not) following what we have in our initial guesses (what is in the
 % parameter structure when we call EstimateLifeCycleModel_MethodOfMoments_PType)
-% So it is very important here that our intial guesses follow what we want
+% So it is very important here that our initial guesses follow what we want
 % to estimate in the sense that sigma and eta do not depend on permanent
 % type, while psi does depend on permanent type.
 

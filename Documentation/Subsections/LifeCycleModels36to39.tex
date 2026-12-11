@@ -143,11 +143,10 @@ We will introduce ambiguity aversion to life-cycle model 21. The reason for this
 
 Our household problem is thus,
 \begin{eqnarray*}
- V(a,z,j)&=& \max_{c,aprime,h} \frac{c^{1-\sigma}}{1-\sigma} - \psi \frac{h^{1+\eta}}{1+\eta} + (1-s_j)\beta   \mathbb{I}_{(j>=Jr+10)} warmglow(aprime)   \\
- && \quad \quad \quad \quad \quad \quad + s_j \beta \min_{\pi(z) \in \mathcal{P}} E^{\pi(z)}[V(aprime,zprime,j+1)|z] \\
-&& \text{if }j<Jr: \; c+aprime=(1+r)a+w \kappa_j z h \\
+ V(a,z,j)&=& \max_{c,aprime} \frac{c^{1-\sigma}}{1-\sigma} + s_j \beta \min_{\pi(z) \in \mathcal{P}} E^{\pi(z)}[V(aprime,zprime,j+1)|z] \\
+&& \text{if }j<Jr: \; c+aprime=(1+r)a+w \kappa_j z \\
 && \text{if }j>=Jr: \; c+aprime=(1+r)a -z +pension\\
-&& 0\leq h \leq 1, aprime\geq 0 \\
+&& aprime\geq 0 \\
 && zprime=\pi_z(z), \text{  is a two-state markov}
 \end{eqnarray*}
 Observe how our expectations are now based on the minimum across the multiple priors \[\min_{\pi(z) \in \mathcal{P}} E^{\pi(z)}[V(aprime,zprime,j+1)|z],\] where $\mathcal{P}$ is the set of multiple priors (in practice, different transition matrices for $z$). $E^{\pi(z)}$ denotes the expectation taken using the prior (transition matrix) $\pi(z)$. Note that during working age ($j<Jr$) $z$ is an employment/unemployment shock, while in retirement $z$ is a medical shock (at all ages it can take two values).
@@ -155,6 +154,17 @@ Observe how our expectations are now based on the minimum across the multiple pr
 Implementing this in the codes we first need to say that we are using ambiguity aversion by setting \textit{vfoptions.exoticpreferences='AmbiguityAversion'}. Then define the number of multiple priors as \textit{vfoptions.n\_{}ambiguity}. Lastly define the (different) transition matrices for each of the multiple priors in \textit{vfoptions.ambiguity\_{}pi\_{}z} (or \textit{vfoptions.ambiguity\_{}pi\_{}z\_{}J} if they depend on age). Note that you still need to define the 'true' process for $z$ in the standard manner (it is not used for the value function, but is used for simulation), and it is required by the codes that all of the multiple priors use the same grid as the true process.
 
 For an explanation of how Ambiguity Aversion works, see Appendix \ref{app:AmbiguityAversion}.
+
+\subsubsection{Life-Cycle model 39B: Ambiguity Aversion with Endogenous Labor}
+Adds endogenous labor supply to Life-Cycle model 39, so the household problem is now
+\begin{eqnarray*}
+ V(a,z,j)&=& \max_{c,aprime,h} \frac{c^{1-\sigma}}{1-\sigma} - \psi \frac{h^{1+\eta}}{1+\eta} + s_j \beta \min_{\pi(z) \in \mathcal{P}} E^{\pi(z)}[V(aprime,zprime,j+1)|z] \\
+&& \text{if }j<Jr: \; c+aprime=(1+r)a+w \kappa_j z h \\
+&& \text{if }j>=Jr: \; c+aprime=(1+r)a -z +pension\\
+&& 0\leq h \leq 1, aprime\geq 0 \\
+&& zprime=\pi_z(z), \text{  is a two-state markov}
+\end{eqnarray*}
+The ambiguity aversion is set up exactly as in Life-Cycle model 39, the only change is adding the decision variable $h$ (hours worked) to the return function.
 
 
 

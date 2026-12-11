@@ -28,7 +28,7 @@
 % joint transition probability matrix on z=(z1,z2).
 %
 % This modelling technique originates with Imrohoroglu (1989) - "Cost of business cycles with indivisibilities and liquidity constraints"
-% More sophisticated versions of this concept would be "rational inattention" so that households do not react (much) to the macroecomic variables. See,
+% More sophisticated versions of this concept would be "rational inattention" so that households do not react (much) to the macroeconomic variables. See,
 % MaćkowiakWiederholt (2015) - “Business Cycle Dynamics under Rational Inattention."
 % Or as life-cycle model in Carroll, Crawley, Slacalek, Tokuoka & White (2020) - Sticky Expectations and Consumption Dynamics"
 % (sticky expectations is a reduced-form way to model the concept of rational inattention) 

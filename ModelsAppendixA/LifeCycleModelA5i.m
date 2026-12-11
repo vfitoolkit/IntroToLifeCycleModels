@@ -23,7 +23,7 @@
 % Say z1 has three values [z1a;z1b;z1c], and z2 has two values [z2a; z2b]
 % Consider putting them together, so that we count through all the z1
 % values, keeping z2 value fixed, and once we complete all z1 values we
-% incrememnt z2 value and start counting through z1 values again.
+% increment z2 value and start counting through z1 values again.
 % So think of
 % [z1a, z2a;
 %  z1b, z2a;

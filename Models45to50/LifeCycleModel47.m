@@ -7,7 +7,7 @@
 % comparing some different options in terms of the weighting matrix.
 
 % We will use a profile for age-conditional mean earnings as our target.
-% We estimate the parameter kappa_j (the determinitistic component of earnings, which is age-dependent)
+% We estimate the parameter kappa_j (the deterministic component of earnings, which is age-dependent)
 % Note, this is not simple because there is endogenous labor.
 paramerizeKappaj=1; % Can be set to 0 or 1
 % =1: We parameterize kappa_j (as a fifth order polynomial) and then estimate 
@@ -18,7 +18,7 @@ paramerizeKappaj=1; % Can be set to 0 or 1
 % variables, like kappa_j, as polynomials. We set this up as an option so you can
 % see how the toolkit can handle both approaches.
 
-% We use the publically available PSID data to estimate the age-conditional
+% We use the publicly available PSID data to estimate the age-conditional
 % mean of earnings (you will need to download the data before you run this
 % command, as explained a few lines below). When we do the data work we
 % show how to do time vs cohort fixed effects (and discuss the issue
@@ -105,7 +105,7 @@ if paramerizeKappaj==1
     Params.kappa_j_c5=0;
     ParametrizeParamsFn=@(Params) LifeCycleModel47_ParametrizeKappajFn(Params);
     % LifeCycleModel47_ParametrizeKappajFn creates Params.kappa_j based on the
-    % values of [kappa_j_c0, kappa_j_c1,...,kappa_j_c5] (evalutes the fifth-order polynomial on kappa_j)
+    % values of [kappa_j_c0, kappa_j_c1,...,kappa_j_c5] (evaluates the fifth-order polynomial on kappa_j)
     Params=ParametrizeParamsFn(Params);
 else
     % Age-dependent labor productivity units
@@ -248,7 +248,7 @@ title('Life Cycle Profile (pre-calibration): Assets (a)')
 % Note that because labor is endogenous this is far from a trivial exercise.
 
 if paramerizeKappaj==1    
-    % As an initial guess, we prentend labor supply is 0.5 at all ages
+    % As an initial guess, we pretend labor supply is 0.5 at all ages
     % I just use the mean as the constant term, and ignore all the other polynomial coefficients
     Params.kappa_j_c0=log(mean(MeanEarningsProfile_CFE'/0.5)); % Note, these values will be the initial guess, which is a very naive initial guess
     % note that earnings=w*kappa_j*h*z, and w=1, E[z]=1
@@ -258,7 +258,7 @@ if paramerizeKappaj==1
     Params.kappa_j_c4=0;
     Params.kappa_j_c5=0;
 else
-    % As an initial guess, we prentend labor supply is 0.5 at all ages
+    % As an initial guess, we pretend labor supply is 0.5 at all ages
     Params.kappa_j=[MeanEarningsProfile_CFE'/0.5,zeros(1,N_j-Params.Jr+1)];
     % note that earnings=w*kappa_j*h*z, and w=1, E[z]=1
 end
@@ -394,7 +394,7 @@ WeightingMatrix=diag(diag(CovarMatrixDataMoments_CFE.^(-1)));
 EstimParams1 % W=I
 EstimParams2 % Efficient GMM, W=Omega^(-1)
 EstimParams3 % W=diag(Omega)^(-1)
-% And we can also compare the confidence intervals, the efficent estimator
+% And we can also compare the confidence intervals, the efficient estimator
 % has generally smaller confidence intervals (which is what efficient is about)
 EstimParamsConfInts1 % W=I
 EstimParamsConfInts2 % Efficient GMM, W=Omega^(-1)

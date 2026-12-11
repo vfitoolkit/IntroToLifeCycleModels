@@ -15,7 +15,7 @@
 %  z1b, z2a;
 %  z1b, z2b;
 %  z1c, z2b]
-% Notice how I have elimanted the possiblity that (z1c,z2a) [large z1 with
+% Notice how I have eliminated the possibility that (z1c,z2a) [large z1 with
 % small z2] and that (z1a,z2b) [small z1 with large z2].
 % This is still a joint-grid on z, but it is now also a 'correlated grid',
 % and is no longer a cross-product of two independent grids.
@@ -33,7 +33,7 @@
 % We need to modify pi_z appropriately. Since there are four possible
 % values of z (four combinations of z1,z2), pi_z will be 4-by-4 and will
 % represent the transitions between these. So for example the 4th row 2nd
-% column of pi_z is the probility that tomorrow is (z1b,z2a) given that
+% column of pi_z is the probability that tomorrow is (z1b,z2a) given that
 % today is (z1c,z2b).
 %
 % Notice that now we set n_z=[4,1], it is still true that
