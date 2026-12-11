@@ -34,9 +34,10 @@ Params.pw_gamma=0.61; % Tversky and Kahneman (1992) estimate
 
 %% How does VFI Toolkit think about this?
 %
-% One endogenous state variable: a, assets (total household savings)
+% Two endogenous state variables: a, assets (total household savings); clag, lag of consumption (a residual asset)
 % One stochastic exogenous state variable: z, an AR(1) process (in logs), idiosyncratic shock to labor earnings
 % Age: j
+% Preferences: rank-dependent expected utility (vfoptions.exoticpreferences='RankDependentEUtility')
 
 %% Begin setting up to use VFI Toolkit to solve
 % Lets model agents from age 20 to age 100, so 81 periods
