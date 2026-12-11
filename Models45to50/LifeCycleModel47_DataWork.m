@@ -63,7 +63,7 @@ MyPSIDdataset=ImportPSIDdata('J325247',PSIDoptions);
 % Whether or not family is in SEO is based on data variable "Family Number"
 % Let's do a fully described example of creating a binary variable indicating SEO
 
-% MyPSIDdataset is a structure containing both the data and all the indentifying info 
+% MyPSIDdataset is a structure containing both the data and all the identifying info 
 % We look at it
 MyPSIDdataset % shows variables (by code)
 % We happen to already have learnt that V3 is the family number
@@ -203,7 +203,7 @@ sum(sum(I2.*I4.*I1))
 sum(sum(I3A.*I4.*I1))
 sum(sum(I5.*I4.*I1))
 sum(sum(I_broad))
-% Yeah, almost all of resticting the sample comes from main sample (not SEO) and age of head.
+% Yeah, almost all of restricting the sample comes from main sample (not SEO) and age of head.
 
 
 %% Take a look at some basics about our data set
@@ -212,7 +212,8 @@ sum(sum(I_broad))
 % There are 25 years, so the average number of observations per panel-year is
 fprintf('Average number of observations per panel-year is %5.0f \n', numel(BroadSample.Earnings)/25)
 
-[cnt_unique, ~] = hist(BroadSample.Year,unique(BroadSample.Year));
+[~,~,yearindex]=unique(BroadSample.Year); % yearindex(ii) is which of the distinct years observation ii is in
+cnt_unique=accumarray(yearindex,1); % number of observations in each year
 fprintf('The standard deviation of the number of observations per panel year is %5.0f \n', std(cnt_unique))
 
 
