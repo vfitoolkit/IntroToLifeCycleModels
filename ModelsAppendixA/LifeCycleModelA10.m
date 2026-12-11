@@ -9,9 +9,9 @@
 
 %% How does VFI Toolkit think about this?
 %
-% No decision variable. Can set n_d=[], d_grid=[]
-% One endogenous state variable: a, assets (total household savings), normalized by the permanent shock
-% Two exogenous state variable: z and lag of z, z is the AR(2) process on idiosyncratic productivity units
+% One decision variable: h, labour hours worked
+% One endogenous state variable: a, assets (total household savings)
+% Two exogenous state variables: z and lag of z, z is the AR(2) process on idiosyncratic productivity units
 % Age: j
 
 %% Begin setting up to use VFI Toolkit to solve
@@ -21,7 +21,7 @@ Params.agejshifter=19; % Age 20 minus one. Makes keeping track of actual age eas
 Params.J=100-Params.agejshifter; % =81, Number of period in life-cycle
 
 % Grid sizes to use
-n_d=51; % None
+n_d=51; % Endogenous labour choice (fraction of time worked)
 n_a=201; % Endogenous asset holdings
 n_z=[7,7]; % Exogenous labor productivity units shock (and it's lag)
 N_j=Params.J; % Number of periods in finite horizon

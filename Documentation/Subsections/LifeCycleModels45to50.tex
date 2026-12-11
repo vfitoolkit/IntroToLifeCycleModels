@@ -22,7 +22,7 @@ Appendix \ref{app:GMMestimation} gives a brief formal explanation of GMM and how
 The GMM Estimation of Life-Cycle Models is based around the same value function and agent distribution commands as all the examples in this Intro to Life-Cycle Models. This means that every model we have seen ---from Epstein-Zin preferences, to semi-exogenous shocks, to 'riskyasset', to 'experienceasset'--- can be GMM estimated in exactly the same way.\footnote{VFI Toolkit can GMM estimate any model that uses \textit{ValueFnIter\_{}Case1\_{}FHorz()} with \textit{EstimateLifeCycleModel\_{}MethodOfMoments}, and any model that uses \textit{ValueFnIter\_{}Case1\_{}FHorz\_{}PType()} with \textit{EstimateLifeCycleModel\_{}PType\_{}MethodOfMoments'}.}
 
 
-\subsection{Life-Cycle model 45: GMM Estimation, the basics}
+\subsection{Life-Cycle Model 45: GMM Estimation, the basics}
 We will GMM estimate Life-Cycle model 9. We make one change, namely to the initial age $j=1$ agent distribution; previously it was singular, which is not good for doing statistical estimation. We instead use a joint-normal distribution on $(a,z)$ as the initial age $j=1$ distribution. The model to be estimated is the household value function,
 \begin{eqnarray*}
  V(a,z,j)&=& \max_{c,aprime,h} \frac{c^{1-\sigma}}{1-\sigma} - \psi \frac{h^{1+\eta}}{1+\eta} + (1-s_j)\beta  \mathbb{I}_{(j>=Jr+10)} warmglow(aprime)    \\
@@ -37,7 +37,7 @@ with initial agent distribution joint-normally distributed over assets and exoge
 GMM estimation requires us to decide which parameters to estimate ---we will estimate the preference parameters $\sigma$, $\eta$ and $\psi$--- and which moments to target ---we will target the age-conditional mean earnings (for working ages). We also need to pick a weighting matrix ---we will use the identity matrix--- and we need to include the variance-covariance matrix of the data moments so that we can compute standard deviations and confidence intervals for the estimated parameters. We discuss how to actually estimate the target data moments, their covariance matrix, and how to choose a weighting matrix in Life-Cycle Model 47; for now they are just given in the codes.
 
 
-\subsection{Life-Cycle model 46: GMM Estimation, parameter restrictions, estimating shocks and initial dist}
+\subsection{Life-Cycle Model 46: GMM Estimation, parameter restrictions, estimating shocks and initial dist}
 We repeat the GMM estimation exercise from Life-Cycle Model 45, but with some changes. First, we show how by setting up exogenous shock processes and initial agent distributions as parametrized functions we can estimate these as part of the GMM estimation. Second, we show how a parameter to be estimated can be restricted, e.g., to be positive valued.
 
 There are three types of parameter restrictions: (i) we can restrict a parameter to be positive, (ii) we can restrict a parameter to be between 0 and 1, (iii) we can restrict a parameter to be between any to constants, A and B.\footnote{Say the parameter is $\theta$. VFI Toolkit imposes restrictions by reformulating the problem as an unconstrained problem. So if we restrict parameter $\theta$ to be positive, then internally we instead work with estimating $\mu=log(\theta)$, which can take any value, and the model is passed $exp(\mu)$. If we restrict a parameter $\theta$ to be zero to one, then internally we instead work with estimating $\mu=log(\theta/(1-\theta))$, which can take any value, and the model is passed $1/(1+exp(-\mu))$. If we restrict a parameter $\theta$ to be A to B, we do the same as for 0 to 1, but with additional step before of $(\theta-A)/(B-A)$, and after of $A+\theta*(B-A)$ to convert between A-to-B and 0-to-1, and back again.} All of these are trivial to implement using \textit{estimoptions}. To restrict parameters to be positive, we set \textit{estimoptions.constrainpositive} to contain the names of the parameters we wish to restrict to be positive. To restrict parameters to be between 0 and 1, we set \textit{estimoptions.constrain0to1} to contain the names of the parameters we wish to restrict to be positive. To restrict parameters to be between A and B, we set \textit{estimoptions.constrainAtoB} to contain the names of the parameters we wish to restrict to be between A and B, and then use \textit{estimoptions.constrainAtoBlimits} to set the values of A and B.
@@ -55,7 +55,7 @@ To make it more likely that we can identify so many parameters, we still target 
 
 
 
-\subsection{Life-Cycle model 47: GMM Estimation, using data and how to choose Weighting Matrix}
+\subsection{Life-Cycle Model 47: GMM Estimation, using data and how to choose Weighting Matrix}
 We now reestimate the same model as in Life-Cycle Model 45, we again target age-conditional mean earnings but the parameters to be estimated is $\kappa_j$, the deterministic age-dependent component of earnings. The big difference will be that this time we use real-world data. We show how to use panel data to get the data moments and the covariance matrix of the data moments. Specifically, we use the PSID panel data to estimate the age-conditional mean earnings, and the covariance matrix of these. We also consider three different choice for the weighting matrix and discuss the pros and cons of these in terms of robustness, statistical efficiency, and scale-independence.
 
 Once we have a Life-Cycle Model that we want to estimate, and have decided what data moments we want to target (by getting the model moments to match them) there are two main things we need to calculate from the data. The first is the data moments themselves. The second is the covariance matrix of the data moments.
@@ -85,7 +85,7 @@ In the codes we first estimate $\hat{\Omega}$, and we then do the estimation thr
 
 Note that regardless of which weighting matrix we use, we need to estimate $\Omega$ in any case as it is needed as an input to the estimation command because it appears in the formula for calculating $\Sigma$, the covariance matrix of the estimated parameters.
 
-\subsection{Life-Cycle model 48: GMM Estimation, various extras}
+\subsection{Life-Cycle Model 48: GMM Estimation, various extras}
 We largely just reperform the estimation from Life-Cycle model 45, but this time looking at various \textit{estimoptions} and some of the other outputs.
 
 First, instead of targeting the same moments, for half of them we target the log of the moment. To do this we set \textit{estimoptions.logmoments} to be a column vector zeros of the length of the vector of moments to be estimated, but with ones in the elements that correspond to the moments we wish to restrict to be positive.
@@ -107,7 +107,7 @@ Finally, just a few \textit{estimoptions} we don't use. \textit{estimoptions.ver
 Note that Appendix \ref{app:GMMestimation} has formulae and explanations of many of these concepts: The formula for the covariance matrix of the estimated parameter vector. How to calculate standard deviations of the estimated parameters from the covariance matrix of the estimated parameter vector. How to calculate confidence intervals from the standard deviations. How to evaluate local identification. How to calculate local sensitivity of the estimated parameters to the target moments. How to calculate local sensitivity of the estimated parameters to the pre-calibrated parameters.
 
 
-\subsection{Life-Cycle model 49: GMM Estimation, permanent types as unobserved heterogeneity}
+\subsection{Life-Cycle Model 49: GMM Estimation, permanent types as unobserved heterogeneity}
 We modify Life-Cycle model 9 to have permanent types, specifically a fixed-effect in hourly-earnings. This requires a minorly different GMM Estimation command to be used (as is standard in VFI Toolkit when using permanent types).
 
 When doing GMM Estimation of Life-Cycle Models with permanent types, you can choose to just use moments that are across all permanent types, or choose to use moments that are conditional on permanent type, or a mixture of the two. In this model we will use a moments that do not depend on permanent type (they are an average across permanent types) and we will see how to use permanent types for unobserved heterogeneity. In Life-Cycle Model 50 we will show how to use targets that are conditional on permanent type.
@@ -135,7 +135,7 @@ Note, an alternative approach (but more complicated) is to include the permanent
 Two comments on the estimation itself. First, normally you would not be able to tell the mean of $\alpha_i$ apart from adding a constant to $\kappa_j$, so you would probably just be normalizing $\alpha_i$ to be mean zero rather than estimating it. Second, the results show that while $\bar{\alpha}$ is fairly well estimated, $\sigma_{\alpha}$ is not. Notice that while $\sigma_{\alpha}$ does matter for the variance of earnings, $z$ plays a much larger role in the variance of earnings (given the parametrization of our model) and so the estimation struggles to pin down $\sigma_{\alpha}$. This is deliberately left here to remind you about the importance of thinking about parameter identification.
 
 
-\subsection{Life-Cycle model 50: GMM Estimation, permanent types 2}
+\subsection{Life-Cycle Model 50: GMM Estimation, permanent types 2}
 We will have two permanent types, call them 'funtimes' and 'worktimes'. This example shows two things. First, how to have estimation parameters, some of which are the same across permanent types and some of which are different across permanent types (we kind of already saw this). Second, how to have estimation target moments some of which are the same across permanent types (we saw this already) and some of which are specific to certain permanent types.
 
 Our model is identical to that used in Life-Cycle Model 45, except that we allow the parameter $\psi$ (the weight on leisure in the utility function) to differ across permanent types, specifically it will be larger for 'funtimes' and smaller for 'worktimes'.

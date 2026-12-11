@@ -2,7 +2,7 @@ We now turn to various behavioural models. We look at behavioural models for mod
 Most of these are based off of Life-Cycle Model 10 (exogenous labor and an idiosyncratic markov shock; here without warm-glow of bequests\footnote{We would have to be careful about how the warm-glow of bequests might interact with the various behavioural aspects being modelled here, so I just remove it for simplicity.}), and modify it for a variety of behavioural aspects (the exception is Ambiguity Aversion which is based off of Life-Cycle Model 21).
 For impatience and temptation we also have a 'Model B', which has endogenous labor and is based off of Life-Cycle Model 9 (except without warm-glow of bequests).
 
-\subsection{Life-Cycle model 36: Impatience (Quasi-Hyperbolic Discounting)}
+\subsection{Life-Cycle Model 36: Impatience (Quasi-Hyperbolic Discounting)}
 Quasi-Hyperbolic discounting is a way to model 'impatience'. Impatient households are those that take decisions today, which put little weight on the future, and which their future-self would not like. Every model until now has used 'exponential discounting', with every future period discounted by factor $\beta$. The idea of quasi-hyperbolic discounting is that while you still use $\beta$ to discount between any two future periods, you use an additional discount factor $\beta_0$ to discount between the current period and next period; so you take decisions today that put little weight on the future.
 
 There are two types of quasi-hyperbolic discounting, called \textit{sophisticated} and \textit{naive}, based on whether are sophisticated and recognise that your future-self will suffer the same impatience problems as you do, or whether you are naive and simply (incorrectly) assume your future-self will not suffer from the same impatience, respectively.
@@ -43,7 +43,7 @@ where in a slight abuse of notation I am now using $\hat{c},\hat{a}prime$ to sig
 
 Quasi-hyperbolic preferences are explained in Appendix \ref{app:QuasiHyperbolic}
 
-\subsubsection{Life-Cycle model 36B: Quasi-Hyperbolic Discounting with Endogenous Labor Supply}
+\subsubsection{Life-Cycle Model 36B: Quasi-Hyperbolic Discounting with Endogenous Labor Supply}
 Adds Quasi-Hyperbolic discounting to Life-Cycle Model 9 (except without warm-glow of bequests).
 
 So for a naive quasi-hyperbolic discounter the continuation value solves,
@@ -78,7 +78,7 @@ notice that I have denoted the policy variables with hats, $\hat{c}$, $\hat{a}pr
 \end{eqnarray*}
 
 
-\subsection{Life-Cycle model 37: Temptation and Self-Control (Gul-Pesendorfer Preferences)}
+\subsection{Life-Cycle Model 37: Temptation and Self-Control (Gul-Pesendorfer Preferences)}
 Under standard preferences, more options is always better. Temptation is the idea that having more options can make you worse off, and self-control captures that you can resist that temptation at a cost. We
 
 We will use Life-Cycle Model 10, and simply change to temptation and self-control (Gul-Pesendorfer) preferences.
@@ -98,7 +98,7 @@ We set the temptation function to be much the same as the return function, namel
 
 For an explanation of how Gul-Pesendorfer preferences conceive of and implement temptation and self-control, see Appendix \ref{app:GulPesendorfer}.
 
-\subsubsection{Life-Cycle model 37B: Temptation and Self-Control, Gul-Pesendorfer preferences with Endogenous Labor}
+\subsubsection{Life-Cycle Model 37B: Temptation and Self-Control, Gul-Pesendorfer preferences with Endogenous Labor}
 Adds Gul-Pesendorfer preferences to Life-Cycle Model 9 (except without warm-glow of bequests). Assumes that temptation is in consumption (and not in leisure).
 
 \begin{eqnarray*}
@@ -111,7 +111,7 @@ Adds Gul-Pesendorfer preferences to Life-Cycle Model 9 (except without warm-glow
 \end{eqnarray*}
 
 
-\subsection{Life-Cycle model 38: Prospect Theory (Loss Aversion and Rank-Dependent Expected Utility)}
+\subsection{Life-Cycle Model 38: Prospect Theory (Loss Aversion and Rank-Dependent Expected Utility)}
 Prospect Theory has two parts: loss aversion, and probability weighting. With standard preferences people like gains, and dislike losses. Loss aversion is that people dislike losses more than they like gains. Losses and gains are defined relative to a 'reference point', and in our model the reference point is the lag of consumption. Probability weighting is that when people form expectations they do not use the actual probabilities, but instead overweight some outcomes (typically the unlikely extreme ones) and underweight others; this is modelled using rank-dependent expected utility. There are two keys to setting up loss-aversion: setting up the reference point as a 'residual asset', and using a specific return function so that there is loss-aversion relative to the reference point. Probability weighting is then just an option we set for the value function.
 
 First, we need to add the lag of consumption as an endogenous state, but it is a 'residual asset' in the sense that once we choose our other decisions and next-period endogenous states we have already residually determined next period consumption lag (which is of course just this period consumption). The codes take advantage of setting it up as a residual asset.
@@ -134,7 +134,7 @@ Third, for the probability weighting, we use rank-dependent expected utility. Fo
 Note that from the perspective of the toolkit, loss-aversion is really just a specific setup for the return function (specifically the utility function). Hence why we do not need to tell the toolkit that we are using prospect theory to implement the loss-aversion. Probability weighting by contrast changes how the expectation of next period value is taken, and so it is something we do need to tell the toolkit, which is why it is set in vfoptions. We did need to use a residual asset to implement the reference point (that determines what is a loss/gain), but mathematically we could define the reference point however we like (obviously we want something economically reasonable); residual assets are not specific to prospect theory and can be used for various other purposes.
 
 
-\subsection{Life-Cycle model 39: Ambiguity Aversion}
+\subsection{Life-Cycle Model 39: Ambiguity Aversion}
 Risk is 'known unknowns', we know all the possible future states and assign a probability to each of them. Ambiguity aims to capture the idea of 'unknown unknowns', we still know all the possible future states, but we cannot assign a specific probability to each of them.
 
 In practice, ambiguity is modelled as 'multiple priors'. Each prior assigns (different) specific probabilities to each possible future state, and we then behave based on the 'worst case' (minimum) across our multiple priors. Notice that ambiguity aversion is solely about the way we form expectations about the future, the way the present is handled is unchanged.
@@ -155,7 +155,7 @@ Implementing this in the codes we first need to say that we are using ambiguity 
 
 For an explanation of how Ambiguity Aversion works, see Appendix \ref{app:AmbiguityAversion}.
 
-\subsubsection{Life-Cycle model 39B: Ambiguity Aversion with Endogenous Labor}
+\subsubsection{Life-Cycle Model 39B: Ambiguity Aversion with Endogenous Labor}
 Adds endogenous labor supply to Life-Cycle model 39, so the household problem is now
 \begin{eqnarray*}
  V(a,z,j)&=& \max_{c,aprime,h} \frac{c^{1-\sigma}}{1-\sigma} - \psi \frac{h^{1+\eta}}{1+\eta} + s_j \beta \min_{\pi(z) \in \mathcal{P}} E^{\pi(z)}[V(aprime,zprime,j+1)|z] \\

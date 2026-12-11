@@ -25,7 +25,7 @@ For all alternative endogenous states, while the decision variable is chosen on 
 Both divide-and-conquer and grid interpolation layer can only be applied to standard endogenous states, not the any of the alternative endogenous states.\footnote{This is a limitation of codes, conceptually it could be done.} In a model with two standard endogenous states, when you use divide-and-conquer and grid interpolation layer the are applied only to the first of the two standard endogenous states. For models with one standard endogenous state and one non-standard endogenous state, you can use divide-and-conquer and grid interpolation layer and they will be applied only to the standard endogenous state.
 
 
-\subsection{Life-Cycle model 40: Two Endogenous States (Housing)}
+\subsection{Life-Cycle Model 40: Two Endogenous States (Housing)}
 The household has two standard endogenous states: financial assets $a$ and housing $house$. In each period the household chooses whether to be a renter ($houseprime=0$) or an owner ($houseprime>0$). Renters purchase housing services $d$ at rental price $p$. Owners receive housing services equal to the size of their house, so housing services are $houseprime$. Owners may borrow against their house subject to a downpayment requirement $\gamma$, so $aprime\geq -(1-\gamma)houseprime$. Renters cannot borrow ($aprime\geq 0$). A transactions cost $\phi house$ is paid whenever the household changes house ($houseprime \neq house$), and owner-occupied housing depreciates at rate $\delta_o$. Every other feature of the model (preferences over consumption, earnings process, retirement, survival, warm glow) follows the earlier intro Life-Cycle Models.
 
 Per-period utility is CES over the nondurable consumption good and housing services,
@@ -53,7 +53,7 @@ Setting up two standard endogenous states is straightforward: $n\_{}a=[n\_{}a_1,
 
 Two standard endogenous states is a flexible setup. We use it here for housing but the same code structure can be used for any two-asset problem (e.g.\ liquid plus illiquid assets without the housing-services interpretation, or assets plus a second savings vehicle).
 
-\subsection{Life-Cycle model 41: experienceasset (Female Labor Force Participation History)}
+\subsection{Life-Cycle Model 41: experienceasset (Female Labor Force Participation History)}
 The household will have two endogenous states, the first is a standard endogenous state $a$, and the second is female-labor-force-participation-history $h$ which is an 'experienceasset'. Each period the household will decide whether the female works or not (a binary decision variable, $p$), and the female-labor-force-participation-history will evolve based on this decision, $hprime(p,h)$.
 
 The household represents a couple. For simplicity the male always works (for earnings $y_m$). The household can save assets $a$, and the female gets earnings $y_f=p h z$ where $p$ is the labor-force-participation decision (1 is working, 0 if not working), $h$ is female-labor-force-participation-history, and $z$ is a markov process on female productivity (per unit of human capital).
@@ -77,7 +77,7 @@ This kind of model is used to understand decision around female labor-force part
 
 More generally, experienceasset will be useful for any kind of model where you want next period endogenous state to be a function of this period endogenous state and a decision variable, so $aprime(d,a)$. Note that it is important when setting up $n\_{}a$ that the endogenous state is the second asset, and for the grids you create $a\_{}grid$ as a stacked column vector of the grids for each of the two assets. And that if you have multiple decision variables, when setting up $n\_{}d$ the decision that matters for the experienceasset must be the last one, and for the grids you create $d\_{}grid$ as a stacked column vector of the grids for each decision variable. You can also use an experienceasset in a one endogenous state model (as the only endogenous state).
 
-\subsection{Life-Cycle model 42: experienceassetu (Uncertain Human Capital)}
+\subsection{Life-Cycle Model 42: experienceassetu (Uncertain Human Capital)}
 The household will have two endogenous states, the first is a standard endogenous state $a$, and the second is human capital $h$ which is accumulated with uncertainty, and hence an 'experienceassetu'. Each period the household will decide what fraction of time to spend studying (a decision variable, $s$) and the human capital will evolve based on this decision $hprime(d,h,u)$ with uncertainty due to a between-period i.i.d shock, $u$. We also have two decision variables, $l$, the labor supply, and $s$ the time spent studying. When using experienceassetu with multiple decision variables, the last decision variable will be the one that influences the experienceassetu.
 
 The household problem is,
@@ -98,7 +98,7 @@ The human capital production function is $hprime=u (ability (s h)^{\alpha_h} + (
 More generally, experienceassetu will be useful for any kind of model where you want next period endogenous state to be a function of this period endogenous state, a decision variable, and a between-period iid shock, so $aprime(d,a,u)$. Note that it is important when setting up $n\_{}a$ that the endogenous state is the second asset, and for the grids you create $a\_{}grid$ as a stacked column vector of the grids for each of the two assets. And that if you have multiple decision variables, when setting up $n\_{}d$ the decision that matters for the experienceassetu must be the last one, and for the grids you create $d\_{}grid$ as a stacked column vector of the grids for each decision variable. You can also use an experienceassetu in a one endogenous state model (as the only endogenous state).
 
 
-\subsection{Life-Cycle model 43: experienceassetz (Earnings-Indexed Pensions)}
+\subsection{Life-Cycle Model 43: experienceassetz (Earnings-Indexed Pensions)}
 Every model so far has paid retirees a pension that was simply a parameter, identical for everyone. Some pension systems instead pay you according to what you earned while working, and so the pension is a function of your own earnings history. To model this we need to carry that history around as a state.
 
 The household will have two endogenous states, the first is a standard endogenous state $a$, and the second is lifetime average earnings $\bar{e}$, which is an 'experienceassetz'. Each period the household decides what fraction of time to work (a decision variable, $h$), and the entitlement evolves based on this decision, on its current level, and on the exogenous shock, $\bar{e}prime(h,\bar{e},z)$.
@@ -129,7 +129,7 @@ The interesting economics is what this does to labor supply. Working an extra ho
 
 More generally, experienceassetz will be useful for any kind of model where you want next period endogenous state to be a function of this period endogenous state, a decision variable, and the exogenous markov state, so $aprime(d,a,z)$. Note that it is important when setting up $n\_{}a$ that the endogenous state is the second asset, and for the grids you create $a\_{}grid$ as a stacked column vector of the grids for each of the two assets. And that if you have multiple decision variables, when setting up $n\_{}d$ the decision that matters for the experienceassetz must be the last one, and for the grids you create $d\_{}grid$ as a stacked column vector of the grids for each decision variable. You can also use an experienceassetz in a one endogenous state model (as the only endogenous state).
 
-\subsection{Life-Cycle models 44A, 44B and 44C: Three Endogenous States}
+\subsection{Life-Cycle Models 44A, 44B and 44C: Three Endogenous States}
 So far we have seen two endogenous states set up in a few different ways: two standard endogenous states (Life-Cycle model 40), and a standard endogenous state together with an experience asset (Life-Cycle models 41-43). Life-Cycle models 44A, 44B and 44C show how to set up models with three endogenous states, one for each of the ways these can be combined:
 \begin{itemize}
 \item 44A: three standard endogenous states (financial assets, housing, and whether retired).

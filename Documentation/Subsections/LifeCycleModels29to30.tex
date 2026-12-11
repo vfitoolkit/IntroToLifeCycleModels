@@ -1,4 +1,4 @@
-\subsection{Life-Cycle model 29: Exploiting Monotonicity for Faster Solutions (Divide-and-Conquer)}
+\subsection{Life-Cycle Model 29: Exploiting Monotonicity for Faster Solutions (Divide-and-Conquer)}
 There is no new model here. Instead we just add a single line of code to (almost) any of the Life-Cycle Models, namely
 \\ \textit{vfoptions.divideandconquer=1}
 \\ \noindent and as a result, it solves more than twice as fast! In fact the model also uses less GPU memory when solving, meaning it is not only faster, but that you can solve bigger models on a given GPU!\footnote{Because of how GPUs parallelize there is an exception, namely for very small models it may actually be slower.} Most of the models in this Intro to Life-Cycle Models actually already have this activated.
@@ -17,7 +17,7 @@ For a more comprehensive explanation of what divide-and-conquer is and what exac
 \url{http://discourse.vfitoolkit.com/t/divide-and-conquer-solve-one-endogenous-state-models-faster/265}
 
 
-\subsection{Life-Cycle model 30: Linear Interpolation of $aprime$ (Grid Interpolation Layer)}
+\subsection{Life-Cycle Model 30: Linear Interpolation of $aprime$ (Grid Interpolation Layer)}
 There is no new model here either.  Instead we just add four lines of code to (almost) any of the Life-Cycle Models, namely
 \\ \textit{vfoptions.gridinterplayer=1}
 \\ \textit{vfoptions.ngridinterp=20}

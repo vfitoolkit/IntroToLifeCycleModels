@@ -1,5 +1,5 @@
 
-\subsection{Life-Cycle model 6: Chance of dying}
+\subsection{Life-Cycle Model 6: Chance of dying}
 Currently everyone in the model lives to age 100 (period $j$=81). In reality of course some people die at age 70, and others at age 93, and we would like to add this possibility of dying to our model.\footnote{Partly because uncertainty about how long they will live means people save more assets for old age in a manner that is more realistic (relative to just dying earlier, not relative to dying later which is how it will look in our codes relative to the previous life-cycle model), partly because if we want to later turn this model into a model of the economy as a whole, rather than just of a household, then we want a more realistic age distribution (you have probable seen '\href{https://en.wikipedia.org/wiki/Population_pyramid}{demographic pyramid}'s).}
 
 From the perspective of the household we do this by introducing a 'conditional survival probability', $s_j$, that is the probability of surviving to age $j+1$ given you are age $j$ (or equivalently, it is $1-d_j$, where $d_j$ is the conditional probability of death, the probability of dying this year given you are of age $j$. We can get these from real world data (many countries calculate them), and we use those for the US from 2010.\footnote{We are calling our agents 'households', but the data is for individuals. We will ignore this distinction here and deal with it in later models where we can think about individuals as distinct from households within the model.}
@@ -19,7 +19,7 @@ We need to add the parameter $s_j$ to the codes (it will be $J$-by-1 as it depen
 
 If you compare the asset profiles you will see that people have changed the amount of assets they keep for retirement because there is a chance they will die before getting to consume them.
 
-\subsection{Life-Cycle model 7: Warm-glow of bequests}
+\subsection{Life-Cycle Model 7: Warm-glow of bequests}
 Households in our model currently aim to die with zero assets; this was possible to achieve exactly until we introduced the conditional survival probabilities, you can see it in the life-cycle profiles of assets. In reality many people leave assets behind when they die, and not just people leaving bequests/inheritances to their children, even people without children leave assets, often to charities. One way to deal with this would be to model children explicitly, such 'dynastic OLG' models exists, but are more complex. We will instead model a 'warm glow of bequests': households get utility from leaving assets behind when they die. As a result households with aim to die with non-zero assets, which is realistic.
 
 The warm glow of bequests from leaving behind assets $a$ is, $warmglow(a)=wg1 \frac{(1+a/wg2)^{1-wg3}}{1-wg3}$; where $wg2$ controls the degree to which bequests are a luxury good ($\geq 1$; $=1$ would be a normal good), and $wg1$ determines the importance of the warm glow of bequests (relative to, e.g., consumption or leisure). Notice how the functional form is almost exactly the same as the utility of consumption, and $wg3$ acts like the curvature parameter. By using the same functional form it is much easier to choose an appropriate calibration of the parameters for the warm-glow of bequests.
@@ -42,7 +42,7 @@ Implementing this requires us to create the warm glow parameters and then pass t
 
 We will set $wg2=3$, which makes bequests a luxury good. You can see the impact this has on assets when old by looking at the life-cycle profile of assets.
 
-\subsection{Life-Cycle model 8: Idiosyncratic shocks and heterogeneity (and explain agent distribution)}
+\subsection{Life-Cycle Model 8: Idiosyncratic shocks and heterogeneity (and explain agent distribution)}
 Until now the only way households could differ is if they started with different assets at 'birth' ($j=1$). Everything about the model is deterministic, and people in the same state always make the same decisions. We will add 'idiosyncratic shocks', which essentially means that each household will be hit with a shock that affects just them (rather than the economy as a whole; since we do not yet model the economy as a whole the distinction is not yet important, but will be later). We will start with the simplest thing we can, an unemployment shock. The unemployment shock will take two possible values, employed and unemployed. If a household currently has the employed value then they can choose to work just as before. If a household currently has the unemployed value then they are unable to earning income by working (their labor supply, $h$, must equal zero).\footnote{Note that for the retired households these unemployment shocks are irrelevant; we will still model them as that is easier to set up, but we will see in a later model how to change the shocks depending on age (in this case get rid of them when age is of retirement age).}
 
 We will assume that the value of the unemployment shocks next period depend on the value of the unemployment shock today; that the unemployment shocks are a (first-order) markov process.\footnote{A (first-order) Markov process is one in which $Pr(y_{t+1}|y_t,y_{t-1},y_{t-2},...)=Pr(y_{t+1}|y_t)$, that is, to predict the value of the markov process next period, $y_{t+1}$, the only useful information is $y_t$ (if we didn't know the value of $y_t$ other things would be useful, but as long as we know $y_t$ that is all that matters).} Let $z$ be the unemployment shock. Let $z=1$ be employment state and $z=0$ be the unemployment state. So we could think of the possible values of z as $[1,0]$. We can define the 'markov transition function' as the matrix
@@ -80,7 +80,7 @@ The result is $StationaryDist$, a 3D array of size $[n_a, n_z, N_j]$ which repre
 
 From here on out, you will see lines turning on \textit{vfoptions.divideandconquer} and \textit{vfoptions.gridinterplayer} in most of the codes; these make the value function iteration faster and more accurate, and are explained in Life-Cycle Models 29 and 30.
 
-\subsection{Life-Cycle model 9: Idiosyncratic shocks again, AR(1)}
+\subsection{Life-Cycle Model 9: Idiosyncratic shocks again, AR(1)}
 We introduced a shock $z$ that takes two possible values: employed or unemployed. Now let's change $z$ to being about labor productivity. We already have $\kappa_j$ as deterministic labor productivity depending on age. We will make $z$ an AR(1) process on labor productivity units.\footnote{AR(1) means 'autoregressive process of order 1'. An AR(1) process $y_t$ follows $y_t=(1-\rho)c+\rho+\epsilon_t$, $\epsilon_t \sim N(0,\sigma_{\epsilon}^2)$. It is a standard model in time-series econometrics. Note that by making the constant $(1-\rho)c$ it follows that $E[y_t]=c$, which gives a nice easy way to interpret $c$ and $\rho$.} The code allows for exogenous shock variables to be any discrete markov process, so we have to convert the AR(1) process $z$ into a markov process. There are many ways to do this, we will use Farmer-Toda; if you are interested in the alternatives like Rouwenhorst, Tauchen and Tauchen-Hussey, see Life-Cycle model A1.
 
 Our household value function is essentially unchanged,
@@ -104,7 +104,7 @@ A very brief explanation of how Farmer-Toda works: in a first step, a grid for $
 
 The main weakness of Farmer-Toda is that it takes about 1 second to run, while the alternatives take more like 1/1000th of a second. For our purposes this is irrelevant but may matter if you want to do, e.g., simulated likelihood estimation or simulated method of moments estimation of the life-cycle model. (Don't worry if you don't understand what these are, they are much more advanced than our current focus.)
 
-\subsection{Life-Cycle model 10: Exogenous labor supply}
+\subsection{Life-Cycle Model 10: Exogenous labor supply}
 We solve a version of Life-Cycle model 9 in which the labor supply is exogenous, that is there is no choice of hours worked,
 \begin{eqnarray*}
  V(a,z,j)&=& \max_{c,aprime} \frac{c^{1-\sigma}}{1-\sigma}+ (1-s_j)\beta  \mathbb{I}_{(j>=Jr+10)} warmglow(aprime)   \\

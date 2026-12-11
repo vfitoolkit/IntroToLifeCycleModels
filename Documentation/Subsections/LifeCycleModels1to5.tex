@@ -76,7 +76,7 @@ You will need to add the parameter $\tau_l$, which you can give the value $\tau_
 
 A code implementing this can be found in the assignments folder: Assignment1\_{}LifeCycleModel.m and the related return fn code.
 %
-\subsection{Life-Cycle model 5: Earnings are hump-shaped (and explain agent distribution)}
+\subsection{Life-Cycle Model 5: Earnings are hump-shaped (and explain agent distribution)}
 If we plotted the life-cycle of earnings using real-world data we would see a clear 'hump-shape'. Earning increase when young, peak around age 45-55, and then fall slightly until retirement. We want to capture this fact with our model. To do this we will introduce deterministic labor productivity units as a function of age. The basic idea is that when young people work one hour, they are less productive/efficient, and so get paid less. This 'hourly labor efficiency' will increase until around 45-55 years old and then decrease.\footnote{The equivalent in the data to find realistic numbers would be to look at how hourly wages change with age.}
 
 We will introduce a parameter, $\kappa_j$ ('kappa'), that is the labor productivity units. Note that this parameter depends on age, so it is a vector of length $J$, rather than just a single number like all of our previous parameters. The codes will recognise that the parameter is of size $J$-by-1 and automatically understand that this parameter depends on age and use it appropriately.\footnote{The codes do not care if it is $J$-by-1 or 1-by-$J$, both work fine.}

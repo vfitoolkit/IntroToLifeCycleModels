@@ -1,5 +1,5 @@
 
-\subsection{Life-Cycle model 11: Idiosyncratic shocks again, persistent and transitory}
+\subsection{Life-Cycle Model 11: Idiosyncratic shocks again, persistent and transitory}
 We introduced an idiosyncratic shock to labor productivity units. We modelled that shock as an AR(1) process, which was discretized and entered the model as a markov exogenous state. But empirical work suggests we can do better by modelling changes in labor productivity units as a combination of two shocks, one persistent and one transitory. The persistent shocks we will model as an AR(1). The transitory shock we will model as i.i.d.
 
 We can include an i.i.d exogenous state, which VFI Toolkit calls 'e', into our model. This will be the first thing we have seen that takes us beyond the 'baseline setup' of VFI Toolkit which has a model 'action space' being $(d,aprime,a,z,..)$, we have seen in our models up until now. Because we go beyond the baseline we need to use \textit{vfoptions} and \textit{simoptions} to tell VFI Toolkit that we are using an i.i.d. exogenous state, e.
@@ -67,7 +67,7 @@ An alternative non-separable utility function is GHH preferences.\footnote{Green
 \end{equation*}
 what matters to labor supply is just the wage. As the marginal rate of substitution is independent of consumption and only depends on the real wage, there is no wealth effect on the labour supply. They are not consistent with a balanced growth path (that would result from deterministic growth). A version that extends this to allow a balanced growth path are \href{https://en.wikipedia.org/wiki/Jaimovich\%E2\%80\%93Rebelo_preferences}{Jaimovich-Rebelo preferences}.
 
-\subsection{Life-Cycle model 12: Epstein-Zin preferences}
+\subsection{Life-Cycle Model 12: Epstein-Zin preferences}
 Epstein-Zin preferences avoids an 'restriction' implicit in the use of CES utility functions (with von-Neumann Morgenstern expected utility), namely that a single parameter determines both risk aversion and the intertemporal elasticity of substitution. Epstein-Zin preferences have an additional parameter than modifies the degree of risk aversion.
 
 Implementing Epstein-Zin preferences involves a reformulation of the value function problem itself. In this model we will use 'Epstein-Zin in utility units', note that traditionally Epstein-Zin was done in 'consumption units'; Appendix \ref{app:EpsteinZin} explains these, and how you can use the consumption-units version by setting \textit{vfoptions}. The other issue with Epstein-Zin preferences is that we have to be careful how we handle warm-glow of bequests.
@@ -92,7 +92,7 @@ Note that with Epstein-Zin preferences we want to separate out the conditional s
 When using Epstein-Zin preferences we have to be careful about how we treat warm-glow of bequests. VFI Toolkit handles this for you, and you just set up \textit{vfoptions.WarmGlowBequestsFn} which depends on next-period endogenous state (on \textit{aprime}). The idea is to use the same thing as your utility function. In this model the utility of consumption is $\frac{c^{1-\sigma}}{1-\sigma}$, and so we use the warm-glow of bequests function $\frac{(1+aprime/wg2)^{1-wg3}}{1-wg3}$, with curvature $wg3$ set equal to $\sigma$ and $wg2$ controlling the degree to which bequests are a luxury good ($\geq 1$; $=1$ would be a normal good). We multiply this by a constant $wg$ to determine the importance of bequests, and  we also use a term so that bequests are only received ten periods after retirement (in line with previous models). Hence our final warm-glow of bequest function is $ \mathbb{I}_{(agej\geq Jr+10)}wg\frac{(1+aprime/wg2)^{1-wg3}}{1-wg3}$.
 Here $wg$ controls the strength of the bequest motive. For an explanation see Appendix \ref{app:EZbequests} which explains how to set up the bequests for Epstein-Zin preferences, as well exactly what the codes are doing.
 
-\subsection{Life-Cycle model 13: Simulating Panel Data}
+\subsection{Life-Cycle Model 13: Simulating Panel Data}
 We used the FnsToEvaluate to create the life-cycle profiles. We can also use the same FnsToEvaluate to simulate panel data (now that we have idiosyncratic shocks). Note that a single household can be simulated to create a time series, and by starting numerous household simulations we get panel data.
 
 We will use the model of Life-Cycle model 9, so we do not repeat that here. And we will simulate the same FnsToEvaluate as we used in that model.
@@ -100,7 +100,7 @@ We will use the model of Life-Cycle model 9, so we do not repeat that here. And 
 We can choose the number of time periods for the panel data simulations using $simoptions.simperiods$ (it cannot be larger than number of model periods in a life-cycle model), and can choose the number of individuals time series simulations using $simoptions.numbersims$ (1000 by default). Any simulation needs to start from somewhere. The codes use 'InitialDist' as a distribution from which the starting state of agents is drawn ($seedpoint$ is what VFI Toolkit calls it internally), we will just set InitialDist to be equal to the stationary distribution in the current example, but in principle any distribution could be used.
 
 
-\subsection{Life-Cycle model 14: Model Statistics}
+\subsection{Life-Cycle Model 14: Model Statistics}
 Now that our models have idiosyncratic shocks, households of the same age are no longer identical and there are lots of model statistics worth looking at. We look at the commands VFI Toolkit has for evaluating model statistics from the agent distribution. Each takes the same inputs (the agent distribution, the policy, the FnsToEvaluate, the parameters, and the model setup) and each takes just one line of code.
 
 The model is exactly that of Life-Cycle model 9, so we do not repeat that here. The only change is that we use more points for the exogenous shock $z$, so that the earnings quintiles used for the transition probabilities are close to equal in size.

@@ -133,11 +133,15 @@ If you have any questions about the material, or spot a typo in the codes, or wo
 
 \newpage
 \section{What Next?} \label{sec:whatnext}
-If you want to learn to solve more complex life-cycle models you will need to learn how to code them yourself, and the numerical methods used to do so. There are a lot of materials online,\footnote{I rate the \href{https://www.fatihguvenen.com/phd-computational-methods}{material of Fatih Guvenen}. Check \href{Kenneth Judds lecture notes}{https://github.com/KennethJudd/CompEcon2020} for the underlying theory on computation, there are no end of more applied resources and where you should look depends heavily on what kind of problem you want to solve.} and a fast method like endogenous grid points for solving the value function problem is probably a good place to start. If you just want to use one asset life-cycle models then the VFI Toolkit is nowadays plenty good enough for everything. Even for two endogenous state models, the toolkit can now handle essentially all models but does depend on having a good GPU, and many three endogenous state models are also possible (see Life-Cycle Models 44A, 44B and 44C).
+\textit{Using VFI Toolkit for your own models.} Everything here used the same few commands. For one and two endogenous state models VFI Toolkit can solve essentially all models used in the literature, and many three endogenous state models (Life-Cycle Models 44A--44C). The \href{https://www.vfitoolkit.com/2025-workshop-lse/}{VFI Toolkit workshop} covers the concepts and options in more depth.
 
-If you are interested in building Macroeconomic models then OLG models are the next obvious step. In life-cycle models we just have individual households. An OLG model combines the life-cycle model of a household with general equilibrium to create a model of the entire economy. Take a look at: \href{https://www.vfitoolkit.com/updates-blog/2022/an-introduction-to-olg-models/}{An Introduction to OLG models}.
+\textit{OLG models.} An OLG model combines the life-cycle model of a household with general equilibrium (firms, markets, government) to create a model of the whole economy, and is the obvious next step for macroeconomics. See \href{https://www.vfitoolkit.com/updates-blog/2022/an-introduction-to-olg-models/}{An Introduction to OLG models}, which also covers transition paths.
 
-If you have any questions about the material, or spot a typo in the codes, or would just like to ask a clarifying question, etc., please use the forum: \href{http://discourse.vfitoolkit.com/}{discourse.vfitoolkit.com}
+\textit{Estimation.} Section \ref{sec:estimation} and Appendix \ref{app:GMMestimation} cover GMM estimation of life-cycle models. VFI Toolkit also has commands for calibration and maximum likelihood estimation.
+
+\textit{Writing your own codes.} For models beyond what VFI Toolkit handles, or when you need more speed, you will need to code them yourself. The \href{https://www.fatihguvenen.com/phd-computational-methods}{material of Fatih Guvenen} is a good place to start, and \citet{Judd1998} covers the underlying theory. The endogenous grid method \citep{Carroll2006} is the natural first method for finite-horizon problems.
+
+\textit{Questions.} Please use the forum: \href{https://discourse.vfitoolkit.com/}{discourse.vfitoolkit.com}
 
 \newpage
 
