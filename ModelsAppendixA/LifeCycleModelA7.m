@@ -224,7 +224,8 @@ size(V)
 % Policy is
 size(Policy)
 % which is the same as
-[length(n_d)+length(n_a),n_a,n_z,n_e,N_j]
+[length(n_d)+length(n_a)+2,n_a,n_z,n_e,N_j]
+% (the +2 is two extra entries for the grid interpolation layer, see Life-Cycle Model 30)
 % The n_a,n_e(1),n_e(2),N_j represent the state on which the decisions/policies
 % depend, and there is one decision for each decision variable 'd' and each
 % endogenous state variable 'a', one for each exogenous markov state

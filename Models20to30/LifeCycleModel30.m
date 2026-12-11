@@ -120,10 +120,10 @@ vftime2=toc
 
 %% Compare the two solutions
 % Unlike with divide-and-conquer, turning on the grid interpolation layer changes the answer: V differs (the second solution is more accurate, since
-% aprime is allowed to take values not on a_grid), and even the size of Policy changes (there is now an extra entry storing aprime's position on the
-% interpolation layer between the two relevant a_grid points).
+% aprime is allowed to take values not on a_grid), and even the size of Policy changes (there are now two extra entries: one storing aprime's position on the
+% interpolation layer between the two relevant a_grid points, and a flag the toolkit uses when aprime is next to a grid point that is not feasible).
 size(Policy1) % size [length(n_d)+length(n_a),n_a,n_z,N_j]
-size(Policy2) % size [length(n_d)+length(n_a)+1,n_a,n_z,N_j]; one more entry, for the interpolation layer position
+size(Policy2) % size [length(n_d)+length(n_a)+2,n_a,n_z,N_j]; two extra entries, for the interpolation layer
 max(abs(V1(:)-V2(:))) % nonzero: V differs because aprime can now take values that are not on a_grid
 
 % Note: for any given n_a, the grid interpolation layer will be marginally slower but more accurate than the standard solution.

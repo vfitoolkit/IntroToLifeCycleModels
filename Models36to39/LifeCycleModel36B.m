@@ -16,10 +16,8 @@ vfoptions.exoticpreferences='QuasiHyperbolic'; % Use the quasi-hyperbolic prefer
 % If you turn this off you would just solve the same model but with standard exponential discounting (parameter beta0 removed from discount factor by code below). 
 % This is intended as purely illustrative. A serious comparison of the preference types would require you to recalibrate the model.
 
-% 2. (optional) Use vfoptions to state whether you want 'naive' or 'sophisticated' Quasi-Hyperbolic discounting. (Optional as naive by default)
-% Also need to choose which of the two quasi-hyperbolic solutions, naive or sophisticated, to use.
-% vfoptions.quasi_hyperbolic='Naive' % This is the default, alternative is 'Sophisticated'.
-vfoptions.quasi_hyperbolic='Sophisticated'; % Default is 'Naive', alternative is 'Sophisticated'.
+% 2. Use vfoptions to state whether you want 'naive' or 'sophisticated' Quasi-Hyperbolic discounting.
+vfoptions.quasi_hyperbolic='Sophisticated'; % The alternative is 'Naive'
 
 % 3. Set the appropriate preference parameters.
 Params.beta0=0.85; % The quasi-hyperbolic discounting parameter controlling 'additional' discounting between 'today and tomorrow'

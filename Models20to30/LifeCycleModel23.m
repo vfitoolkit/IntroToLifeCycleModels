@@ -173,7 +173,8 @@ size(V.ptype001)
 % Policy likewise depends on type, e.g.,
 size(Policy.ptype001)
 % which is the same as
-[length(n_d)+length(n_a),n_a,n_z,n_e,N_j]
+[length(n_d)+length(n_a)+2,n_a,n_z,n_e,N_j]
+% (the +2 is two extra entries for the grid interpolation layer, see Life-Cycle Model 30)
 % The other permanent types are numbered through N_i, so the last in our current case is
 % V.ptype005
 % The n_a,n_z,n_e,N_j represent the state on which the decisions/policies

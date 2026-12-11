@@ -18,7 +18,7 @@ vfoptions.EZpositiveutility=0; % If utility function was positive valued, you wo
 % 2. Set the appropriate preference parameters.
 % Epstein-Zin preference parameters
 vfoptions.EZriskaversion='phi'; % Name of the relative risk aversion parameter
-Params.phi=-1;
+Params.phi=5; % Additional risk aversion (from Epstein-Zin preferences); phi=0 is standard von-Neumann-Morgenstern preferences, phi>0 is more risk averse
 
 % 3. Minor adjustment to 'discount factors' and 'return function'.
 % To be able to use a warm-glow-of-bequests with Epstein-Zin preferences we have to distinguish
@@ -146,10 +146,10 @@ d_grid=h_grid;
 %% Now, create the return function
 DiscountFactorParamNames={'beta'}; 
 vfoptions.survivalprobability='sj';
-% Divide-and-conquer and Grid Interpolation Layer have not yet been implemented with Epstein-Zin preferences.
-% vfoptions.divideandconquer=1; % turn on divide-and-conquer (divide-and-conquer is explained in Life-Cycle Model 29)
-% vfoptions.gridinterplayer=1; % turn on grid interpolation layer (grid interpolation layer is explained in Life-Cycle Model 30)
-% vfoptions.ngridinterp=20; % 20 evenly-spaced points between each pair of consecutive a_grid points
+% Use divide-and-conquer and grid interpolation layer (explained in Life-Cycle Models 29 and 30)
+vfoptions.divideandconquer=1; % turn on divide-and-conquer
+vfoptions.gridinterplayer=1; % turn on grid interpolation layer
+vfoptions.ngridinterp=20; % 20 evenly-spaced points between each pair of consecutive a_grid points
 % Note that because we have a warm-glow-of-bequests together with Epstein-Zin preferences we can no longer treat sj 
 % as just another discount factor (if you have EZ preferences but no warm-glow you can just put sj as another discount factor)
 
@@ -174,7 +174,8 @@ size(V)
 % Policy is
 size(Policy)
 % which is the same as
-[length(n_d)+length(n_a),n_a,n_z,N_j]
+[length(n_d)+length(n_a)+2,n_a,n_z,N_j]
+% (the +2 is two extra entries for the grid interpolation layer, see Life-Cycle Model 30)
 % The n_a,n_z,N_j represent the state on which the decisions/policies
 % depend, and there is one decision for each decision variable 'd' and each endogenous state variable 'a'
 
@@ -269,7 +270,9 @@ for jj=2:length(Params.mewj)
 end
 Params.mewj=Params.mewj./sum(Params.mewj); % Normalize to one
 AgeWeightsParamNames={'mewj'}; % So VFI Toolkit knows which parameter is the mass of agents of each age
-simoptions=struct(); % Use the defaults (Epstein-Zin preferences affect the Policy, but once we have that they are irrelevant, except for welfare calculations)
+simoptions=struct(); % Epstein-Zin preferences affect the Policy, but once we have that they are irrelevant, except for welfare calculations
+simoptions.gridinterplayer=vfoptions.gridinterplayer; % grid interpolation layer must also be set in simoptions (because it changes Policy size/interpretation)
+simoptions.ngridinterp=vfoptions.ngridinterp;
 StationaryDist=StationaryDist_FHorz_Case1(jequaloneDist,AgeWeightsParamNames,Policy,n_d,n_a,n_z,N_j,pi_z,Params,simoptions);
 
 %% FnsToEvaluate are how we say what we want to graph the life-cycles of

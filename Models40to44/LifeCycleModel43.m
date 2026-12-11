@@ -188,7 +188,8 @@ size(V)
 % Policy is
 size(Policy)
 % which is the same as
-[length(n_d)+length(n_a)-1,n_a,n_z,N_j]
+[length(n_d)+length(n_a)+1,n_a,n_z,N_j]
+% (minus one for the experience asset, which is explained below, plus two extra entries for the grid interpolation layer, see Life-Cycle Model 30)
 % minus one because the next period experienceassetz cannot be chosen directly
 
 %% Let's take a quick look at what we have calculated, namely V and Policy
