@@ -103,7 +103,7 @@ We can choose the number of time periods for the panel data simulations using $s
 \subsection{Life-Cycle model 14: Model Statistics}
 Now that our models have idiosyncratic shocks, households of the same age are no longer identical and there are lots of model statistics worth looking at. We look at the commands VFI Toolkit has for evaluating model statistics from the agent distribution. Each takes the same inputs (the agent distribution, the policy, the FnsToEvaluate, the parameters, and the model setup) and each takes just one line of code.
 
-The model is exactly that of Life-Cycle model 9, so we do not repeat that here.
+The model is exactly that of Life-Cycle model 9, so we do not repeat that here. The only change is that we use more points for the exogenous shock $z$, so that the earnings quintiles used for the transition probabilities are close to equal in size.
 
 \textit{Aggregate variables:} $EvalFnOnAgentDist\_AggVars\_FHorz\_Case1$ gives the mean of each of the FnsToEvaluate over the whole population (all ages together). This is what we use most in general equilibrium models, for example in an OLG model the aggregate assets are the capital stock.
 

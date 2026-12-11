@@ -9,7 +9,7 @@
 % 6. Auto-correlations and transition probabilities, how variables are related across ages for the same household
 % 7. The values of a function on the grid
 %
-% The model is just that of Life-Cycle Model 9, and there is no change until line 161
+% The model is just that of Life-Cycle Model 9 (except more points for z, n_z), and there is no change until line 161
 
 %% How does VFI Toolkit think about this?
 %
@@ -27,7 +27,7 @@ Params.J=100-Params.agejshifter; % =81, Number of period in life-cycle
 % Grid sizes to use
 n_d=51; % Endogenous labour choice (fraction of time worked)
 n_a=201; % Endogenous asset holdings
-n_z=21; % Exogenous labor productivity units shock
+n_z=51; % Exogenous labor productivity units shock (more points than Life-Cycle Model 9, see the transition probabilities below)
 N_j=Params.J; % Number of periods in finite horizon
 
 %% Parameters
@@ -317,6 +317,7 @@ xlabel('Age j')
 % We need to input pi_z, as the auto-correlations depend on how the exogenous shocks evolve
 simoptions.transprobs={'earnings'}; % compute the transition probabilities for earnings (by default none are computed)
 simoptions.transprobquantiles=5; % compute the transition probabilities between quintiles
+% Note: we use more points for z (n_z=51) than in Life-Cycle Model 9 so that the earnings quintiles are close to equal in size; with few points many households have exactly the same earnings, and these ties make the quintiles unequal in size
 CorrTransProbs=EvalFnOnAgentDist_AutoCorrTransProbs_FHorz(StationaryDist,Policy,FnsToEvaluate,Params,[],n_d,n_a,n_z,N_j,d_grid,a_grid,z_grid,pi_z,simoptions);
 figure(10)
 plot(1:1:Params.Jr-2,CorrTransProbs.earnings.AutoCorrelation(1:Params.Jr-2))
