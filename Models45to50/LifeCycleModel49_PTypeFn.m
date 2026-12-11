@@ -9,11 +9,10 @@ function Params=LifeCycleModel49_PTypeFn(Params)
 % So this function needs to use the values of logalpha_mean and
 % logalpha_stddev to update the values of alpha_i and alphadist.
 
-[alpha_grid,pi_alpha]=discretizeAR1_FarmerToda(Params.logalpha_mean,0,Params.logalpha_stddev,Params.N_i); % discretize normal distribution
-pi_alpha=pi_alpha(1,:); % iid, just use first row
+[alpha_grid,pi_alpha]=discretizeIIDNormal_TanakaToda(Params.logalpha_mean,Params.logalpha_stddev,Params.N_i); % discretize normal distribution; pi_alpha is a column vector of probabilities
 
 alpha_grid=exp(alpha_grid);
-alpha_grid=alpha_grid*exp(Params.logalpha_mean)/sum(alpha_grid.*pi_alpha'); % normalize to mean exp(Params.logmean_stddev)
+alpha_grid=alpha_grid*exp(Params.logalpha_mean)/sum(alpha_grid.*pi_alpha); % normalize to mean exp(Params.logmean_stddev)
 
 % alpha_i and alphadist are both stored in PTypeParams, and so will VFI
 % Toolkit will put them into Params and we can use them like any other parameter

@@ -161,15 +161,13 @@ pi_z=kron(pi_z3,pi_z1z2); % note reverse order
 %% Dealing with three i.i.d.: grid and transition matrix, e_grid and pi_e
 % First, just discretize each of our three i.i.d. normal processes
 % Discretize the i.i.d. log-normal e1
-[e1_grid,pi_e1]=discretizeAR1_FarmerToda(Params.mew_e1,0,Params.sigma_epsilon_e1,n_e(1));
+[e1_grid,pi_e1]=discretizeIIDNormal_TanakaToda(Params.mew_e1,Params.sigma_epsilon_e1,n_e(1)); % pi_e1 is a column vector of probabilities
 e1_grid=exp(e1_grid); % Take exponential of the grid
-[mean_e1,~,~,~]=MarkovChainMoments(e1_grid,pi_e1); % Calculate the mean of the grid so as can normalise it
+mean_e1=pi_e1'*e1_grid; % Calculate the mean of the grid so as can normalise it
 e1_grid=e1_grid./mean_e1; % Normalise the grid on e1 (so that the mean of e1 is exactly 1)
-pi_e1=pi_e1(1,:)'; % i.i.d., so just use first row of matrix (and transpose it to column)
 
 % Discretize the i.i.d. normal e2
-[e2_grid,pi_e2]=discretizeAR1_FarmerToda(Params.mew_e2,0,Params.sigma_epsilon_e2,n_e(2));
-pi_e2=pi_e2(1,:)'; % i.i.d., so just use first row of matrix (and transpose it to column)
+[e2_grid,pi_e2]=discretizeIIDNormal_TanakaToda(Params.mew_e2,Params.sigma_epsilon_e2,n_e(2)); % pi_e2 is a column vector of probabilities
 
 % Discretize the i.i.d. uniform e3
 e3_grid=linspace(Params.e3_min,Params.e3_max,n_e(3))';

@@ -76,10 +76,9 @@ Params.sigma_epsilon_z=0.03;
 Params.logalpha_mean=0;
 Params.logalpha_stddev=0.1;
 % Following few lines just illustrate what PTypeDistParamNames function is doing
-[alpha_grid,pi_alpha]=discretizeAR1_FarmerToda(Params.logalpha_mean,0,Params.logalpha_stddev,N_i);
-pi_alpha=pi_alpha(1,:); % iid, just use first row
+[alpha_grid,pi_alpha]=discretizeIIDNormal_TanakaToda(Params.logalpha_mean,Params.logalpha_stddev,N_i); % discretize normal distribution; pi_alpha is a column vector of probabilities
 alpha_grid=exp(alpha_grid);
-alpha_grid=alpha_grid*exp(Params.logalpha_mean)/sum(alpha_grid.*pi_alpha'); % normalize to mean exp(Params.logmean_stddev)
+alpha_grid=alpha_grid*exp(Params.logalpha_mean)/sum(alpha_grid.*pi_alpha); % normalize to mean exp(Params.logmean_stddev)
 Params.alpha_i=alpha_grid;
 PTypeDistParamNames={'alphadist'};
 Params.alphadist=pi_alpha; % Must sum to one

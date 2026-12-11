@@ -21,7 +21,7 @@
 % We will define vectors for how rho_{z,j} and sigma_{epsilon,z,j} depend on age (following Karahan & Ozkan, 2013)
 % We assume that the initial distribution z_0 is deterministic/singular (standard deviation of zero, and zero mean)
 % Specifically z_0=0 (notice that there is no allowing for a constant in the life-cycle AR(1) process)
-% We then use the Fella-Gallipoli-Pan method to discretize z (getting a
+% We then use the KFTT method (an extension of Tanaka-Toda) to discretize z (getting a
 % z_grid that depends on age, which we call z_grid_J, and a pi_z that
 % depends on age, which we call pi_z_J).
 
