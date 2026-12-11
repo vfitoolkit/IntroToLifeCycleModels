@@ -1,5 +1,6 @@
 %% Life-Cycle Model 38: Prospect Theory (Loss Aversion and Rank-Dependent Expected Utility)
-% Alter life-cycle model 10 to have loss-aversion, and use rank-dependent expected utility
+% Alter life-cycle model 10 to have loss-aversion, and use rank-dependent expected utility.
+% We explain implementing each of these in turn
 
 % There are essentially three parts to using loss aversion.
 % 1. Set up the loss-aversion parameters
