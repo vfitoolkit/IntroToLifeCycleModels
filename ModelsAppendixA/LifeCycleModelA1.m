@@ -1,4 +1,4 @@
-%% Life-Cycle Model A1: Idiosyncratic shocks again, AR(1), different discretization methods
+%% Life-Cycle Model A1: AR(1) process, alternative quadrature methods
 % This is the exact same model as Life-Cycle Model 9, it simply shows three
 % alternative methods to discretize the AR(1) process on z.
 % AR(1) process, z_t=0+rho_z z_{t-1}+epsilon_{z,t}, epsilon_{z,t} ~N(0,sigma_{epsilon,z}^2)

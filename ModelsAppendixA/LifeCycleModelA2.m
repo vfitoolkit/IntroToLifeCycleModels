@@ -1,4 +1,4 @@
-%% Life-Cycle Model A2: Idiosyncratic shocks again, AR(1) with non-gaussian shocks (modelled as gaussian mixture shocks)
+%% Life-Cycle Model A2: AR(1) with gaussian-mixture innovations
 % Change the exogenous shock z to be a (discretized markov approximation
 % of an) AR(1) process with gaussian mixture shocks, 
 %    z_t=rho_z z_{t-1}+epsilon_{z,t}, epsilon_{z,t}~F, 

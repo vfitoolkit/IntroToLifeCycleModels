@@ -1,4 +1,4 @@
-%% Life-Cycle Model 35Balt: Portfolio-Choice with Housing
+%% Life-Cycle Model 35Balt: Portfolio-Choice with Housing, without Epstein-Zin preferences
 % Same as life-cycle model 35, but without the Epstein-Zin preferences
 
 % Now with housing which is modelled as a standard endogenous state that

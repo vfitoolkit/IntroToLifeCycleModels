@@ -1,6 +1,6 @@
 % \section{Temptation and Self-Control: Gul-Pesendorfer preferences}
 \label{app:GulPesendorfer}
-Under standard preferences, more options is always better. Temptation is the idea that having more options can make you worse off, and self-control captures that you can resist that temptation at a cost. Let $A$ be a set of options, and $B$ be another set of options, and assume $A$ is preffered to $B$; standard preferences are that $A \cup B$ is preferred to both $A$ and $B$, as more options is always better. The key to Gul-Pesendorfer preferences is the concept of \textit{set betweenness}: $A$ is preferred $B$, but the union is now 'between' these, that is $A$ is preferred to $A\cup B$ is preferred to $B$, so adding the option of $B$ to $A$ makes the agent worse off.
+Under standard preferences, more options is always better. Temptation is the idea that having more options can make you worse off, and self-control captures that you can resist that temptation at a cost. Let $A$ be a set of options, and $B$ be another set of options, and assume $A$ is preferred to $B$; standard preferences are that $A \cup B$ is preferred to both $A$ and $B$, as more options is always better. The key to Gul-Pesendorfer preferences is the concept of \textit{set betweenness}: $A$ is preferred $B$, but the union is now 'between' these, that is $A$ is preferred to $A\cup B$ is preferred to $B$, so adding the option of $B$ to $A$ makes the agent worse off.
 
 First, let's revisit standard preferences. We can think of the standard utility of a set of options as $U(x)=\max_{x \in A} u(x)$. This view of preferences over a set of options is how we need to think to introduce Gul-Pesendorfer preferences.
 
@@ -10,7 +10,7 @@ So we will use a two-period setting: the first-period is a decision over sets, i
 \begin{equation*}
  U(A)=\max_{x \in A} u(x)+w(x)-\max_{y\in A} v(y)
 \end{equation*}
-where both $u$ and $w$ are standard von Neumann-Morgenstern utility functions. Notice that what is being ranked by these preferences is a set $A$, not an element of the set. $u$ is the \textit{commitment ranking} and $w$ is the \textit{temptation ranking}. $\max_{y\in A} w(y) -w(x)$ is interpreted as the (utility) cost of temptation (and is always postitive). Choosing a lottery to maximize $u+w$ represents the optimal compromise between the utility that could have been acheived under commitment and the cost of self-control. Notice also that only the most tempting element of $B$ matters for the (dis)utility of temptation, not anything else in $B$.
+where both $u$ and $w$ are standard von Neumann-Morgenstern utility functions. Notice that what is being ranked by these preferences is a set $A$, not an element of the set. $u$ is the \textit{commitment ranking} and $w$ is the \textit{temptation ranking}. $\max_{y\in A} w(y) -w(x)$ is interpreted as the (utility) cost of temptation (and is always postitive). Choosing a lottery to maximize $u+w$ represents the optimal compromise between the utility that could have been achieved under commitment and the cost of self-control. Notice also that only the most tempting element of $B$ matters for the (dis)utility of temptation, not anything else in $B$.
 
 Gul-Pesendorfer as described so far is just preferences at period 1, but can be naturally extended to choice behaviour in the second period, when finding yourself in e.g. set $A$, of choosing the element in $A$ that maximizes $u+w$; $U^{*}(x; A)=\max_{x \in A} u(x)+w(x)$.
 
@@ -39,7 +39,8 @@ To implement this, we define the temptation function $F_w(d,a',a,z)$, everything
 
 The extension of this to problems with uncertainty ($z$ and $e$ variables) is trivial,
 \begin{eqnarray*}
- V(a,z,e,j) = \max_{d, a' \in D(a,z,e,j)} [ F_u(d,a',a,z,e) + F_w(d,a',a,z,e) + E[V(a',z',e',j+1)|z] - \max_{\hat{d},\hat{a}' \in D(a,z,e,j)} F_w(d,a',a,z,e) \\
+ V(a,z,e,j) &=& \max_{d, a' \in D(a,z,e,j)} [ F_u(d,a',a,z,e) + F_w(d,a',a,z,e) + E[V(a',z',e',j+1)|z] \\
+ && \quad - \max_{\hat{d},\hat{a}' \in D(a,z,e,j)} F_w(d,a',a,z,e) \\
 \end{eqnarray*}
 
 

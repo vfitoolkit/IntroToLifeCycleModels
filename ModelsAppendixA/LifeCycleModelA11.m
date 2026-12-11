@@ -1,4 +1,4 @@
-%% Life-Cycle Model A11: Idiosyncratic shocks again, persistent and transitory
+%% Life-Cycle Model A11: Model an i.i.d. shock as a markov exogenous state
 % Use two exogenous shocks: z1 and z2, persistent and transitory shocks to labor efficiency units, respectively
 % Shows how you can model an i.i.d shock by pretending it is a markov shocks.
 % This is not something you would ever want to do in practice (it is slower), and is just here to help you understand markov transition matrices better.

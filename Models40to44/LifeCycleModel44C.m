@@ -1,4 +1,4 @@
-%% Life-Cycle Model 44C: Three Endogenous States: one standard and two experienceassetz (Human Capital and Earnings-Indexed Pensions)
+%% Life-Cycle Model 44C: One standard endogenous state and two experienceassetz (Human Capital and Earnings-Indexed Pensions)
 % Three endogenous states: a (assets), hc (human capital), ebar (lifetime average earnings)
 % One decision variable: h, fraction of time worked
 % One exogenous state: z (AR(1) on labor productivity units)

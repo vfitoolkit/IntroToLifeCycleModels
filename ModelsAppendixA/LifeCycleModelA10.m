@@ -1,4 +1,4 @@
-%% Life-Cycle Model A10: Idiosyncratic shocks as AR(2) process
+%% Life-Cycle Model A10: Second-Order Markov Processes (implementing an AR(2) persistent shock)
 % We modify Life-Cycle Model 9 changing the persistent shock z from AR(1)
 % to AR(2). Because we need to keep track of two lags, we have to include
 % both z and the lag of z as exogenous state variables.

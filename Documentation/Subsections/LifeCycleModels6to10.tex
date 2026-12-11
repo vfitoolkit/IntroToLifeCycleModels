@@ -20,7 +20,7 @@ We need to add the parameter $s_j$ to the codes (it will be $J$-by-1 as it depen
 If you compare the asset profiles you will see that people have changed the amount of assets they keep for retirement because there is a chance they will die before getting to consume them.
 
 \subsection{Life-Cycle model 7: Warm-glow of bequests}
-Households in our model currently aim to die with zero assets; this was possible to acheive exactly until we introduced the conditional survival probabilities, you can see it in the life-cycle profiles of assets. In reality many people leave assets behind when they die, and not just people leaving bequests/inheritances to their children, even people without children leave assets, often to charities. One way to deal with this would be to model children explicitly, such 'dynastic OLG' models exists, but are more complex. We will instead model a 'warm glow of bequests': households get utility from leaving assets behind when they die. As a result households with aim to die with non-zero assets, which is realistic.
+Households in our model currently aim to die with zero assets; this was possible to achieve exactly until we introduced the conditional survival probabilities, you can see it in the life-cycle profiles of assets. In reality many people leave assets behind when they die, and not just people leaving bequests/inheritances to their children, even people without children leave assets, often to charities. One way to deal with this would be to model children explicitly, such 'dynastic OLG' models exists, but are more complex. We will instead model a 'warm glow of bequests': households get utility from leaving assets behind when they die. As a result households with aim to die with non-zero assets, which is realistic.
 
 The warm glow of bequests from leaving behind assets $a$ is, $warmglow(a)=wg1 \frac{(1+a/wg2)^{1-wg3}}{1-wg3}$; where $wg2$ controls the degree to which bequests are a luxury good ($\geq 1$; $=1$ would be a normal good), and $wg1$ determines the importance of the warm glow of bequests (relative to, e.g., consumption or leisure). Notice how the functional form is almost exactly the same as the utility of consumption, and $wg3$ acts like the curvature parameter. By using the same functional form it is much easier to choose an appropriate calibration of the parameters for the warm-glow of bequests.
 
@@ -38,7 +38,7 @@ So our households problem is now
 \end{eqnarray*}
 notice that the $(1-s_j)\beta warmglow(aprime)$ term is going into the return function.
 
-Implementing this requires us to create the warm glow parameters and then pass these (and $\beta$ and $s_j$) into the return function which needs to be modified to include the warm glow of bequests. The warm glow is only given when age j is at years into retirement, this is just done for convenience as otherwise it distorts assets decisions at young ages too much because the risk of dying is non-zero at yound ages; it is close to zero, but not zero.
+Implementing this requires us to create the warm glow parameters and then pass these (and $\beta$ and $s_j$) into the return function which needs to be modified to include the warm glow of bequests. The warm glow is only given when age j is at years into retirement, this is just done for convenience as otherwise it distorts assets decisions at young ages too much because the risk of dying is non-zero at young ages; it is close to zero, but not zero.
 
 We will set $wg2=3$, which makes bequests a luxury good. You can see the impact this has on assets when old by looking at the life-cycle profile of assets.
 
@@ -114,9 +114,9 @@ We solve a version of Life-Cycle model 9 in which the labor supply is exogenous,
 && aprime\geq 0 \\
 && log(zprime)=\rho_z log(z) + \epsilon, \; \epsilon \sim N(0,\sigma_{\epsilon,z}^2)
 \end{eqnarray*}
-notice that $h$ has disappeared from the 'decision variables', and so has the disutility of hours worked. $z$ is now a 'stochastic endowment' or 'exogenous labor income' or 'exogenous earnings' (more precisely $w \kappa_j z$ is the endowment/labor income endowment); just different ways to describe it.  This problem is often called the '\textit{income flucations}' problem in the literature.
+notice that $h$ has disappeared from the 'decision variables', and so has the disutility of hours worked. $z$ is now a 'stochastic endowment' or 'exogenous labor income' or 'exogenous earnings' (more precisely $w \kappa_j z$ is the endowment/labor income endowment); just different ways to describe it.  This problem is often called the '\textit{income fluctuations}' problem in the literature.
 
-Implementing this first sets $n_d=0$ and is then essentially just setting the 'decision variable grid' to be empty; $d\_{}grid=[]$, and deleting $h$ from all the formulaes (as well as removing the parameters that related to hours worked in either the utility function or the budget constraint). You could do the same by setting $d\_{}grid=0$.
+Implementing this first sets $n_d=0$ and is then essentially just setting the 'decision variable grid' to be empty; $d\_{}grid=[]$, and deleting $h$ from all the formulae (as well as removing the parameters that related to hours worked in either the utility function or the budget constraint). You could do the same by setting $d\_{}grid=0$.
 
 Note that keeping $w$ is slightly odd here, but it makes it easier to compare results to the endogenous labor supply models. In any case $w=1$ so that is irrelevant.
 

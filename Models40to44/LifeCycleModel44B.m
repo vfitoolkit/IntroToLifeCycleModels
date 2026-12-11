@@ -1,4 +1,4 @@
-%% Life-Cycle Model 44B: Three Endogenous States: two standard and an experienceasset (Housing and Human Capital)
+%% Life-Cycle Model 44B: Two standard endogenous states and an experienceasset (Housing and Human Capital)
 % Three endogenous states: a (financial assets), house (housing), hc (human capital)
 % One decision variable: p, whether to work (p=1) or not (p=0)
 % One exogenous state: z (AR(1) on labor productivity units)

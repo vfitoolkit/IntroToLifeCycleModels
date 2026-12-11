@@ -1,4 +1,4 @@
-% Life-Cycle Model A9:  Two age-dependent semi-exogenous (semiz) shocks
+%% Life-Cycle Model A9: Two age-dependent semi-exogenous (semiz) shocks
 % 
 % Model has two semi-exogenous states, n and work, that represent the
 % number of children and whether household has a job. The transitions of

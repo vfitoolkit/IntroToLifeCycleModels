@@ -1,4 +1,4 @@
-%% Life-Cycle Model 44A: Three Endogenous States: three standard (Housing and Retirement)
+%% Life-Cycle Model 44A: Three standard endogenous states (Housing and Retirement)
 % Three endogenous states: a (financial assets), house (housing), retired (=1 if retired, =0 if working)
 % Two exogenous states: zprod (AR(1) on labor productivity units), health (three-state markov: good, fair, poor)
 %

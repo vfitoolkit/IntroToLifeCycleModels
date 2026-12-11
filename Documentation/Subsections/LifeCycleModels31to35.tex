@@ -1,7 +1,7 @@
 \subsection{Life-Cycle model 31: Portfolio-Choice}
 Households saving for retirement face a 'portfolio-choice' decision about how to allocate their savings; households can either save in a safe asset that returns $r$ with certainty, or in a risky-asset that has a stochastic return (and a higher expected return). We build on Life-Cycle model 9, adding the decision on whether to invest in the safe or risky asset (and switching to exogenous labor for simplicity). We take advantage of the insight that (in the absence of portfolio-adjustment costs) once we have the returns to each asset we only need to know total assets next period. This way we can have only one endogenous state (total assets), and then need two decision variables, savings and the 'share of savings invested in the risky asset'. Note however that this means we cannot choose next period endogenous state (total assets) directly, as it depends on our two decision variables, but also on the return to the risky asset which depends on an i.i.d. shock that occurs between this period and next.
 
-Because $aprime$ can no longer be choosen directly, we cannot use a standard endogenous state as we have done for all the examples until now. Instead we will use a '\textit{riskyasset}', which is where $aprime(d,u)$, that is the next period endogenous state, $aprime$, is a function of the decision variables $d$ and an i.i.d. shock $u$ that occurs between this period and next period. Until now the return function and any functions to evaluate always had $(d,aprime,a,z...)$ as their first arguments, now with a \textit{riskyasset} they will instead have $(d,a,z,...)$ as their first arguments. We also need to set up $aprime(d,u)$, which will be a function that takes $d$ and $u$ as inputs and returns the value of $aprime$ (the codes will then interpolate this onto the grid on the endogenous state).
+Because $aprime$ can no longer be chosen directly, we cannot use a standard endogenous state as we have done for all the examples until now. Instead we will use a '\textit{riskyasset}', which is where $aprime(d,u)$, that is the next period endogenous state, $aprime$, is a function of the decision variables $d$ and an i.i.d. shock $u$ that occurs between this period and next period. Until now the return function and any functions to evaluate always had $(d,aprime,a,z...)$ as their first arguments, now with a \textit{riskyasset} they will instead have $(d,a,z,...)$ as their first arguments. We also need to set up $aprime(d,u)$, which will be a function that takes $d$ and $u$ as inputs and returns the value of $aprime$ (the codes will then interpolate this onto the grid on the endogenous state).
 
 Our household value function is thus,
 \begin{eqnarray*}
@@ -69,7 +69,8 @@ We will now add endogenous labor supply to Life-Cycle model 33. This just involv
 
 Our household problem is,
 \begin{eqnarray*}
- V(a,z,j)&=& \max_{c,savings,riskyshare,h} \frac{c^{1-\sigma}}{1-\sigma} + \psi \frac{(1-h)^{1+\eta}}{1+\eta} - \beta  E[- s_j  V(aprime,zprime,j+1)^{1+\phi} - (1-s_j) W(aprime)|z]^\frac{1}{1+\phi} \\
+ V(a,z,j)&=& \max_{c,savings,riskyshare,h} \frac{c^{1-\sigma}}{1-\sigma} + \psi \frac{(1-h)^{1+\eta}}{1+\eta} \\
+ && \quad \quad - \beta  E[- s_j  V(aprime,zprime,j+1)^{1+\phi} - (1-s_j) W(aprime)|z]^\frac{1}{1+\phi} \\
 && \text{if }j<Jr: \; c+savings=a+w \kappa_j z h\\
 && \text{if }j>=Jr: \; c+savings=a +pension \\
 && \quad aprime=(1+r) (1-riskyshare) savings + (1+u) \, riskyshare \, savings \\
@@ -86,7 +87,7 @@ Remember how we go about setting up \textit{vfoptions.refine\_{}d}. The three el
 
 
 \subsection{Life-Cycle model 35: Portfolio-Choice with Housing}
-We will now add housing to Life-Cycle model 32. This involves adding a standard endogenous state alongside our 'riskyasset' state. We will make housing take six values, the smalllest of which is zero and represents not owning a house.
+We will now add housing to Life-Cycle model 32. This involves adding a standard endogenous state alongside our 'riskyasset' state. We will make housing take six values, the smallest of which is zero and represents not owning a house.
 
 Households get utility from consumption, $c$ and housing services $s$. Homeowners get housing services as a fraction of their house value/size, renters get housing services equal to half the housing services of owning the smallest house size and have to pay rent. When households buy/sell a house there are housing transaction costs, $htc$. Previously we imposed that $savings\geq 0$ (implicitly via the grid on savings), now we allow borrowing up to a fraction, $f\_{}coll$, of the house value (using the house as collateral); when borrowing the borrowed assets are restricted to be safe assets (a mortgage).
 

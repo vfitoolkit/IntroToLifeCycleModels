@@ -10,13 +10,13 @@ Notice how $\beta$ is used as the discount rate between periods one-and-two as w
 \begin{equation}
  u(c_1)+\beta_0 \beta u(c_2) +\beta_0  \beta^2 u(c_3)+ \beta_0 \beta^3 u(c_4) \label{eqn:qhdiscount}
 \end{equation}
-Because we have not fully specified the optimization problem (what is being choosen, just $c_1$? or also $c_2$, $c_3$, \& $c_4$?) it is not so obvious in this formulation that there are two types of quasi-hyperbolic discounter: naive and sophisticated. A \textit{naive} quasi-hyperbolic discounter assumes that their future self will not be impatient even though their present self is (their future self is using exponential discounting). A \textit{sophisticated} quasi-hyperbolic discounter; one who realises that their future self will also behave impatiently by discounting in a quasi-hyperbolic manner. This will be much clearer when we now switch to recursive notation and write out the optimization problem in full.
+Because we have not fully specified the optimization problem (what is being chosen, just $c_1$? or also $c_2$, $c_3$, \& $c_4$?) it is not so obvious in this formulation that there are two types of quasi-hyperbolic discounter: naive and sophisticated. A \textit{naive} quasi-hyperbolic discounter assumes that their future self will not be impatient even though their present self is (their future self is using exponential discounting). A \textit{sophisticated} quasi-hyperbolic discounter; one who realises that their future self will also behave impatiently by discounting in a quasi-hyperbolic manner. This will be much clearer when we now switch to recursive notation and write out the optimization problem in full.
 
 We now express the same thing in recursive notation, but adding stochastics ($z$ and the expectations). We have that standard exponential discounting can be expressed as the value function
 \begin{equation} \label{eqn:naive1}
     V(a,z)=max_{c,a' \in D(a,z)} u(c)+\beta E[V(a',z')]
 \end{equation}
-where $a$ is an endogenous state, and $z$ is an exogenous stochastic state. $c$ and $a'$ are constrainted to be in some feasible decision space $D(a,z)$. In finite time $V(a',z')$ would be next period value function and so not the same as $V(a,z)$, in infinite time they are the same.
+where $a$ is an endogenous state, and $z$ is an exogenous stochastic state. $c$ and $a'$ are constrained to be in some feasible decision space $D(a,z)$. In finite time $V(a',z')$ would be next period value function and so not the same as $V(a,z)$, in infinite time they are the same.
 
 We can express naive quasi-hyperbolic discounting in terms of the exponential discounting solution. Let $\tilde{V}$ be the value function of the naive quasi-hyperbolic discounter, then
 \begin{equation} \label{eqn:naive2}

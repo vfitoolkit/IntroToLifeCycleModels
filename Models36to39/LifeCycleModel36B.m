@@ -1,4 +1,4 @@
-%% Life-Cycle Model 36B: Quasi-Hyperbolic Discounting
+%% Life-Cycle Model 36B: Quasi-Hyperbolic Discounting with Endogenous Labor Supply
 % With endogenous labor supply (based on Life-Cycle Model 9 instead of 10)
 
 % Use Quasi-Hyperbolic discounting. I have put all the lines that relate to Quasi-hyperbolic discounting together to simplify reading.

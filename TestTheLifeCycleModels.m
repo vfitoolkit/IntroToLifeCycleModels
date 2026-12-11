@@ -204,7 +204,7 @@ if doPart(5)==1
     LifeCycleModel37
 
     clearvars -except doPart
-    fprintf('Now solving Life-Cycle Model 37B: Gul-Pesendorfer Preferences with Endogenous Labor \n')
+    fprintf('Now solving Life-Cycle Model 37B: Temptation and Self-Control, Gul-Pesendorfer preferences with Endogenous Labor \n')
     LifeCycleModel37B
 
     clearvars -except doPart
@@ -304,7 +304,7 @@ if doPart(8)==1
     LifeCycleModelA4
 
     clearvars -except doPart
-    fprintf('Now solving Life-Cycle Model A5i: Two markov exogenous states, z \n')
+    fprintf('Now solving Life-Cycle Model A5i: Two markov (z) shocks, independent \n')
     LifeCycleModelA5i
 
     clearvars -except doPart
@@ -312,7 +312,7 @@ if doPart(8)==1
     LifeCycleModelA5ii
 
     clearvars -except doPart
-    fprintf('Now solving Life-Cycle Model A5iii: Joint-grids for Correlated Shocks, two markov z \n')
+    fprintf('Now solving Life-Cycle Model A5iii: Two markov (z) shocks, correlated-grids \n')
     LifeCycleModelA5iii
 
     clearvars -except doPart
@@ -320,7 +320,7 @@ if doPart(8)==1
     LifeCycleModelA5iv
 
     clearvars -except doPart
-    fprintf('Now solving Life-Cycle Model A6: Two i.i.d. (e) shocks \n')
+    fprintf('Now solving Life-Cycle Model A6: Two i.i.d. (e) shocks, independent \n')
     LifeCycleModelA6
 
     clearvars -except doPart
@@ -340,7 +340,7 @@ if doPart(8)==1
     LifeCycleModelA10
 
     clearvars -except doPart
-    fprintf('Now solving Life-Cycle Model A11: Model an i.i.d. as an markov exogenous state \n')
+    fprintf('Now solving Life-Cycle Model A11: Model an i.i.d. shock as a markov exogenous state \n')
     LifeCycleModelA11
 
     clearvars -except doPart
