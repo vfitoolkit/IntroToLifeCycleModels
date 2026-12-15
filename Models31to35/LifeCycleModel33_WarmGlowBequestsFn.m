@@ -1,12 +1,10 @@
-function W=LifeCycleModel33_WarmGlowBequestsFn(aprime,wg,sigma,agej,J) 
+function W=LifeCycleModel33_WarmGlowBequestsFn(aprime,wg1,wg2,sigma,agej,J)
 
 W=0;
 
 if agej==J
-    W=-Inf;
-    if aprime>0
-        W=wg*(aprime^(1-sigma))/(1-sigma);
-    end
+    % Warm glow of bequests: bequests are a luxury good
+    W=wg1*((1+aprime/wg2)^(1-sigma))/(1-sigma);
 end
 
 end

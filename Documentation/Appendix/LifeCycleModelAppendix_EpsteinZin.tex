@@ -96,7 +96,7 @@ Notice how in all three of these cases it is not possible to simply pull $s_j$ o
 
 Using Epstein-Zin preferences instead of standard preferences has important advantages around the 'value of life' in life-cycle models \citep*{CordobaRipoll2017}. Note that if you are looking at the value of life, then if death is associated with zero utility you clearly want to use a positive-valued utility function with the Epstein-Zin preferences so that life is preferred to death.
 
-Note, how exactly survival probabilities should be treated in Epstein-Zin preferences remains controversial. If you do want the conditional surivival probability to be treated as just another discount factor, you can do this by just not specifying \textit{vfoptions.survivalprobability}, and instead including it in the \textit{DiscountFactorParamNames}.
+Note, how exactly survival probabilities should be treated in Epstein-Zin preferences remains controversial. If you do want the conditional survival probability to be treated as just another discount factor, you can do this by just not specifying \textit{vfoptions.survivalprobability}, and instead including it in the \textit{DiscountFactorParamNames}.
 
 For this reason the codes also allow another possible formulation, suggested by \cite*{CordobaRipoll2017}, which essentially uses Epstein-Zin twice, once for the uncertainty, and once for the conditional survival probabilities, with a different parameter for each. Epstein-Zin in utility units with positive-valued utility function it will be,
 \begin{eqnarray*}

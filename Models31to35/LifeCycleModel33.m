@@ -7,11 +7,12 @@ vfoptions.survivalprobability='sj';
 
 % Second, we set up a warm-glow of bequest function that takes (next period endogenous state)
 % aprime as input (plus any parameters)
-vfoptions.WarmGlowBequestsFn=@(aprime,wg,sigma,agej,J) LifeCycleModel33_WarmGlowBequestsFn(aprime,wg,sigma,agej,J);
-% This is essentially putting aprime into the utility function, and then
-% also multiplying the whole thing by wg, which is thus a parameter that
-% controls the strength of the bequest motive
-Params.wg=1;
+vfoptions.WarmGlowBequestsFn=@(aprime,wg1,wg2,sigma,agej,J) LifeCycleModel33_WarmGlowBequestsFn(aprime,wg1,wg2,sigma,agej,J);
+% This is essentially putting (1+aprime/wg2) into the utility function, and then
+% also multiplying the whole thing by wg1, which is thus a parameter that
+% controls the strength of the bequest motive. wg2 makes bequests a luxury good.
+Params.wg1=1; % (relative) importance of bequests
+Params.wg2=3; % degree to which bequests are a luxury good (>=1; =1 would be a normal good)
 
 %% How does VFI Toolkit think about this?
 %

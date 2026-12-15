@@ -85,7 +85,7 @@ The household problem is,
  V(a,h,z,j) &=& \max_{aprime,s,l} \frac{c^{1-\sigma}}{1-\sigma} + \varphi \frac{leisure^{1-\eta}}{1-\eta} + (1-s_j)\beta  \mathbb{I}_{(j>=Jr+10)} warmglow(aprime)    \\
  && \quad \quad \quad \quad \quad \quad  + s_j \beta E[V(aprime,hprime,zprime,j+1)|z] \\
 && \text{if }j<Jr: \; c+aprime=(1+r)a+ w h l z \\
-&& \phantom{\text{if }j<Jr:} \; hprime=u (ability (s h)^{\alpha_h} + (1-\delta_h) h) \\
+&& \phantom{\text{if }j<Jr:} \; hprime=[ability (s h)^{\alpha_h} + (1-\delta_h) h]u \\
 && \text{if }j>=Jr: \; c+aprime=(1+r)a +pension \\
 && leisure+s+l=1, aprime\geq 0 \\
 && log(zprime)=\rho_z log(z) + \epsilon, \; \epsilon \sim N(0,\sigma_{\epsilon,z}^2) \\
@@ -93,7 +93,7 @@ The household problem is,
 \end{eqnarray*}
 where $l$ is labor supply and $s$ is time spent studying.
 
-The human capital production function is $hprime=u (ability (s h)^{\alpha_h} + (1-\delta_h) h)$, and it is this that we set up as \textit{vfoptions.aprimeFn} for $aprime(d,a,u)$.
+The human capital production function is $hprime=[ability (s h)^{\alpha_h} + (1-\delta_h) h]u$, and it is this that we set up as \textit{vfoptions.aprimeFn} for $aprime(d,a,u)$.
 
 More generally, experienceassetu will be useful for any kind of model where you want next period endogenous state to be a function of this period endogenous state, a decision variable, and a between-period iid shock, so $aprime(d,a,u)$. Note that it is important when setting up $n\_{}a$ that the endogenous state is the second asset, and for the grids you create $a\_{}grid$ as a stacked column vector of the grids for each of the two assets. And that if you have multiple decision variables, when setting up $n\_{}d$ the decision that matters for the experienceassetu must be the last one, and for the grids you create $d\_{}grid$ as a stacked column vector of the grids for each decision variable. You can also use an experienceassetu in a one endogenous state model (as the only endogenous state).
 

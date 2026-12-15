@@ -1,10 +1,19 @@
 %% Life-Cycle Model 34: Portfolio-Choice with Endogenous Labor Supply
-% Extend Life-Cycle Model 32 to endogenous labor. So we have
-% portfolio-choice with Epstein-Zin preferences and endogenous labor.
+% Extend Life-Cycle Model 33 to endogenous labor. So we have
+% portfolio-choice with Epstein-Zin preferences, warm-glow of bequests, and endogenous labor.
 
 % Just involves adding a decision variable for the labor supply
 % Note that you need to include it as an input to the return function, the
 % aprime function, and all the functions to evaluate.
+
+% As in Life-Cycle Model 33, with Epstein-Zin preferences we treat the
+% conditional survival probabilities as a risk (and so they are not part of the discount factor)
+vfoptions.survivalprobability='sj';
+
+% Warm-glow of bequests, exactly as in Life-Cycle Model 33 (bequests are a luxury good)
+vfoptions.WarmGlowBequestsFn=@(aprime,wg1,wg2,sigma,agej,J) LifeCycleModel33_WarmGlowBequestsFn(aprime,wg1,wg2,sigma,agej,J);
+Params.wg1=1; % (relative) importance of bequests
+Params.wg2=3; % degree to which bequests are a luxury good (>=1; =1 would be a normal good)
 
 %% How does VFI Toolkit think about this?
 %
@@ -140,9 +149,9 @@ simoptions.d_grid=d_grid;
 
 
 %% Now, create the return function
-DiscountFactorParamNames={'beta','sj'};
+DiscountFactorParamNames={'beta'}; % Note: does not contain the conditional survival probability (as vfoptions.survivalprobability='sj')
 
-% Use 'LifeCycleModel34_ReturnFn'
+% Use 'LifeCycleModel34_ReturnFn' (warm-glow of bequests is handled via vfoptions.WarmGlowBequestsFn, not inside the return function, with Epstein-Zin preferences)
 ReturnFn=@(h,savings,a,z,w,sigma,agej,Jr,pension,kappa_j,eta,psi) ...
     LifeCycleModel34_ReturnFn(h,savings,a,z,w,sigma,agej,Jr,pension,kappa_j,eta,psi);
 % vfoptions.refine_d: only (d1,d3,..) are input to ReturnFn
