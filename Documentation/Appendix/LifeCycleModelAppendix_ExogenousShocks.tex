@@ -1,5 +1,5 @@
 \section{Alternative exogenous shock processes} \label{app:exogshocks}
-These are a variety of life-cycle models that lightly modify Life-Cycle Models 9 and 11 to illustrate a variety of alternative kinds of exogenous shock processes that you could use. I use the works 'exogenous shock' and 'exogenous state' rather interchangeably in this Appendix.
+These are a variety of life-cycle models that lightly modify Life-Cycle Models 9 and 11 to illustrate a variety of alternative kinds of exogenous shock processes that you could use. I use the words 'exogenous shock' and 'exogenous state' rather interchangeably in this Appendix.
 
 VFI Toolkit understands three types of exogenous state: semi-exogenous Markov, exogenous Markov, and exogenous i.i.d., which are denoted $semiz$, $z$ and $e$, respectively. VFI Toolkit always uses the ordering that the shocks come immediately after the endogenous states, and that they follow $semiz$, $z$, $e$. You can have up to four of each of $semiz$, $z$ and $e$, in which case all the shocks of the same type enter in order, so for example if we had a model with one semi-exogenous shock, zero exogenous Markovs and three exogenous i.i.d., then the inputs for the ReturnFn and FnsToEvaluate will be (...,$semiz$,$e1$,$e2$,$e3$,...). Note that if you are not using a type of shock you simply omit it when writing the inputs. All three types of shocks can be made to depend on age (both the grid and transition probabilities can depend on age). When you use $semiz$ and $e$ shocks you tell this to the toolkit by putting them in $vfoptions$ and $simoptions$.
 
@@ -7,7 +7,7 @@ A quick discussion of all of the different shock types/combos that we have seen 
 
 In this Appendix, first there are lots of examples that are just different versions of using a single Markov exogenous shock $z$. These examples focus on how to turn different stochastic processes ---an AR(1) with gaussian innovations, an AR(1) with gaussian-mixture innovations, a unit-root/random-walk--- into discretized Markov processes so that they can be used in the models; models A1, A2, A3. Then an example that show how to do age-dependent shocks, for both Markov and i.i.d. exogenous states; model A4. These first four models, A1-A4, are all using the exact same model, just changing the exogenous shock processes.
 
-Next we turn to how to do multiple shocks of a given type. There are four examples that demonstrate two Markov shocks, $z1$ and $z2$; they first illustrate two independent shocks, and then show how to handle that the grids and/or transitions can depend on each other or even be correlated. The basic setup in VFI Toolkit is that with two independent Markovs you simply stack the columns for the two grids, but we can also switch to 'joint-grids', and these allow the values of the shocks to be correlated; models A5i, A5ii, A5iii, A5iv.\footnote{Internally VFI Toolkit actually turns everything into joint-grids and works solely with these. But being able to input stack columns is much easier and more intuitive for beginners, so the toolkit lets you work with these, and then just reformats them internally. The reason for this is that anything we can do with stacked columns can be done with joint-grids, but there are plenty of things with joint-grids that cannot be done with stacked columns. Hence joint-grids, while more complicated, are also much more powerful/featured. If you ever look at the internal code 'gridvals' is what the joint-grids get called, e.g. $z\_{}gridvals\_{}J$.} These four models, A5i-A5iv, are all using the exact same model, just changing the exogenous shock processes, and the only meaningful difference of this model from that used in A1-A4 is that there are now two Markov exogenous states, rather than one.
+Next we turn to how to do multiple shocks of a given type. There are four examples that demonstrate two Markov shocks, $z1$ and $z2$; they first illustrate two independent shocks, and then show how to handle that the grids and/or transitions can depend on each other or even be correlated. The basic setup in VFI Toolkit is that with two independent Markovs you simply stack the columns for the two grids, but we can also switch to 'joint-grids', and these allow the values of the shocks to be correlated; models A5i, A5ii, A5iii, A5iv.\footnote{Internally VFI Toolkit actually turns everything into joint-grids and works solely with these. But being able to input stacked columns is much easier and more intuitive for beginners, so the toolkit lets you work with these, and then just reformats them internally. The reason for this is that anything we can do with stacked columns can be done with joint-grids, but there are plenty of things with joint-grids that cannot be done with stacked columns. Hence joint-grids, while more complicated, are also much more powerful/featured. If you ever look at the internal code 'gridvals' is what the joint-grids get called, e.g. $z\_{}gridvals\_{}J$.} These four models, A5i-A5iv, are all using the exact same model, just changing the exogenous shock processes, and the only meaningful difference of this model from that used in A1-A4 is that there are now two Markov exogenous states, rather than one.
 
 Then an example with two i.i.d shocks, $e1$ and $e2$; models A6. To be sure that it is clear how to use lots of shocks, we then do an example with three Markov with three i.i.d; model A7. We also show how to do two semi-exogenous shocks that are determined by two decision variables; model A9. Other than changing the number of shocks, and the types of shocks, we keep largely the same model as used in the previous examples
 
@@ -18,7 +18,7 @@ The last example is just for understanding/interest. Model A11 shows how you can
 \subsection{List of Discretization methods in VFI Toolkit}
 Following is a brief list of the discretization methods present in VFI Toolkit. If you open the code for one of these at the top is a description of all the inputs, outputs, options, and it writes out the exact equation for the process being discretized.
 
-These methods use four core approaches to discretize, so this paragraph attempts rough guide to how they set the grids and probabilities: Given a grid (typically evenly spaced points) Tauchen sets probabilities based on the conditional cdf, and Tanaka-Toda sets probabilities based on hitting the first few conditional moments. Tauchen-Hussey jointly chooses grids and probabilities based on analytic solutions to hitting moments of an integral with respect to normal distribution. Rouwenhorst, reworks the probabilities to hit unconditional moments.
+These methods use four core approaches to discretize, so this paragraph attempts a rough guide to how they set the grids and probabilities: Given a grid (typically evenly spaced points) Tauchen sets probabilities based on the conditional cdf, and Tanaka-Toda sets probabilities based on hitting the first few conditional moments. Tauchen-Hussey jointly chooses grids and probabilities based on analytic solutions to hitting moments of an integral with respect to normal distribution. Rouwenhorst, reworks the probabilities to hit unconditional moments.
 
 In all of the following, I recommend the Tanaka-Toda method as it tends to be the best performing these discretization methods.
 
@@ -28,7 +28,7 @@ To discretize an \textbf{AR(1) process with normally distributed innovations}
  \item \textit{discretizeAR1\_{}FarmerToda}: Tanaka-Toda method
  \item \textit{discretizeAR1\_{}Tauchen}: Tauchen method
  \item \textit{discretizeAR1\_{}TauchenHussey}: Tauchen-Hussey method
- \item \textit{discretizeAR1\_{}Rouwenhorst}: Tauchen method
+ \item \textit{discretizeAR1\_{}Rouwenhorst}: Rouwenhorst method
 \end{itemize}
 'Farmer-Toda' is the extension of Tanaka-Toda to Markov processes (Tanaka-Toda was about i.i.d.).
 
@@ -41,19 +41,42 @@ To discretize an \textbf{i.i.d. normal distribution}
 These return a grid and a column vector of probabilities, which is how VFI Toolkit expects i.i.d. variables.
 
 \smallskip
+To discretize an \textbf{i.i.d. distribution} (normal by default)
+\begin{itemize}
+ \item \textit{discretizeIID\_{}TanakaToda}: Tanaka-Toda method; options allow other distributions, truncations, a grid you supply, target moments given directly, and mass points
+ \item \textit{discretizeIID\_{}Tauchen}: Tauchen method
+\end{itemize}
+
+\smallskip
 To discretize an \textbf{AR(1) process with gaussian-mixture innovations}
 \begin{itemize}
  \item \textit{discretizeAR1wGM\_{}FarmerToda}: Tanaka-Toda method
+ \item \textit{discretizeAR1wGM\_{}Tauchen}: Tauchen method
 \end{itemize}
 
 \smallskip
 To discretize an \textbf{AR(1) process with stochastic volatility}
 \begin{itemize}
  \item \textit{discretizeAR1wSV\_{}FarmerToda}: Tanaka-Toda method
+ \item \textit{discretizeAR1wSV\_{}Tauchen}: Tauchen method
 \end{itemize}
 
 \smallskip
-To discretize an \textbf{VAR(1) process with normally distributed innovations}
+To discretize an \textbf{AR(p) process}
+\begin{itemize}
+ \item \textit{discretizeARp\_{}FarmerToda}: Tanaka-Toda method, normally distributed innovations
+ \item \textit{discretizeARpwGM\_{}FarmerToda}: Tanaka-Toda method, gaussian-mixture innovations
+\end{itemize}
+An AR(p) needs $p$ lags in the state, so these return a $p$-dimensional Markov process (see Life-Cycle Model A10).
+
+\smallskip
+To discretize a \textbf{CIR (Cox-Ingersoll-Ross) process}
+\begin{itemize}
+ \item \textit{discretizeCIR\_{}FarmerToda}: Tanaka-Toda method
+\end{itemize}
+
+\smallskip
+To discretize a \textbf{VAR(1) process with normally distributed innovations}
 \begin{itemize}
  \item \textit{discretizeVAR1\_{}FarmerToda}: Tanaka-Toda method
  \item \textit{discretizeVAR1\_{}Tauchen}: Tauchen method
@@ -74,6 +97,13 @@ Note, these processes are sometimes also called 'non-stationary AR(1)' as they '
 To discretize a \textbf{Life-Cycle AR(1) process with gaussian-mixture innovations}
 \begin{itemize}
  \item \textit{discretizeLifeCycleAR1wGM\_{}KFTT}: Tanaka-Toda method
+ \item \textit{discretizeLifeCycleAR1wGM\_{}Tauchen}: Tauchen method
+\end{itemize}
+
+\smallskip
+To discretize a \textbf{Life-Cycle VAR(1) process with normally distributed innovations}
+\begin{itemize}
+ \item \textit{discretizeLifeCycleVAR1\_{}Tauchen}: Tauchen method
 \end{itemize}
 
 Note, this is not an exhaustive collection of discretization methods. Others exist in the literature.
@@ -87,7 +117,7 @@ We revisit Life-Cycle Model 9, which has AR(1) shocks that we discretized using 
 Since there is no change in the model itself we will not repeat it here, see Life-Cycle Model 9. As a matter of good practice I recommend always checking that your results are not overly sensitive to your discretization (e.g., if you use 5 grid points, makes sure changing to 7 does not massively impact your results), you should also always describe in your paper which method you use to discretize shocks (so that other people can understand what you did; put it in the appendix, but it should be there somewhere).
 
 \subsection{Life-Cycle Model A2: AR(1) with gaussian-mixture innovations}
-The only change we make from Life-Cycle Model 9 is that instead of $z$ being a AR(1) with iid normal innovations, it is an AR(1) with i.i.d. gaussian-mixture innovations; the gaussian distribution is just another work for normal distribution. Much like you can approximate real-valued continuous functions using polynomials, similarly you can approximate a wide range of probability distributions with a 'mixture' of normal distributions. So an AR(1) with gaussian mixture shocks is a way of modeling an AR(1) with complicated non-gaussian shocks, which are approximated with gaussian mixture shocks. We will use the method of \cite*{FarmerToda2017} to discretize it as a Markov process. The rest of the model is unchanged so we do not report the whole model here. Instead we just report the equations for the AR(1) with gaussian mixture shocks.
+The only change we make from Life-Cycle Model 9 is that instead of $z$ being an AR(1) with iid normal innovations, it is an AR(1) with i.i.d. gaussian-mixture innovations; the gaussian distribution is just another work for normal distribution. Much like you can approximate real-valued continuous functions using polynomials, similarly you can approximate a wide range of probability distributions with a 'mixture' of normal distributions. So an AR(1) with gaussian mixture shocks is a way of modeling an AR(1) with complicated non-gaussian shocks, which are approximated with gaussian mixture shocks. We will use the method of \cite*{FarmerToda2017} to discretize it as a Markov process. The rest of the model is unchanged so we do not report the whole model here. Instead we just report the equations for the AR(1) with gaussian mixture shocks.
 
 A general AR(1) with non-gaussian shocks is given by,
 \begin{equation*}
@@ -95,7 +125,7 @@ A general AR(1) with non-gaussian shocks is given by,
 \end{equation*}
 where the innovations $\epsilon_t$ are i.i.d. and their distribution is given by $F$.
 
-An AR(1) with 'gaussian mixture shocks' is exactly the same just with the addition that $F$ is a gaussian mixture. We can have a gaussian mixture of $n$ different normal distributions, but we will start with an example with a mixture of two normal distributions to get the idea. We have two normal distributions, $N(\mu_1, \sigma_1^2)$, and $N(\mu_2,\sigma_2^2)$, a gaussian mixture has probability $p_1$ of being drawn from the first of these, and probability $p_2$ of being drawn from the second (obviously $p_1+p_2=1$, so that the total probability is one). So we can write a gaussian mixture of two normal (gaussian) distributions as, $F=p_1 N(\mu_1, \sigma_1^2)+p_2 N(\mu_2,\sigma_2^2)$. A general gaussian mixture of $n$ normal distributions can be written as
+An AR(1) with 'gaussian mixture shocks' is exactly the same just with the modification that $F$ is a gaussian mixture. We can have a gaussian mixture of $n$ different normal distributions, but we will start with an example with a mixture of two normal distributions to get the idea. We have two normal distributions, $N(\mu_1, \sigma_1^2)$, and $N(\mu_2,\sigma_2^2)$, a gaussian mixture has probability $p_1$ of being drawn from the first of these, and probability $p_2$ of being drawn from the second (obviously $p_1+p_2=1$, so that the total probability is one). So we can write a gaussian mixture of two normal (gaussian) distributions as, $F=p_1 N(\mu_1, \sigma_1^2)+p_2 N(\mu_2,\sigma_2^2)$. A general gaussian mixture of $n$ normal distributions can be written as
 \begin{equation*}
 F= \sum_{i=1}^n p_i N(\mu_i,\sigma_i^2)
 \end{equation*}
@@ -105,10 +135,10 @@ Notice that in the code to implement this we are going to have to provide the ve
 
 We model $F$ as a gaussian mixture. A gaussian mixture is flexible, so it can model a complicated $F$, yet analytically tractable, as all moments and the moment generating function have closed-form expressions. To give some intuition on why gaussian mixtures are useful, try to visualize the following $0.5 N(2,0.5)+0.5 N(0,0.02)$, it will have a 'usual' normal distribution around 2, but also a sharp spike around 0, giving us a distribution with two peaks. To understand why they are convenient computationally the key is that the normal distributions is completely defined by just its first two moments, the mean and variance; all the higher moments are just combinations of these. So when we add normal distributions together in a gaussian mixture everything just becomes weighted sums of these first two moments of each of the normal distributions we are mixing together.
 
-We use the Farmer-Toda method to discretize the AR(1) with gaussian mixture shocks. The Rouwenhorst and Tauchen-Hussey methods cannot discretize this process as they are designed around just the first two moments. It is possible to extend the Tauchen method to AR(1) with gaussian mixture shocks, see \cite*{CivalesDiezCatalanFazilet2017}, but VFI Toolkit does not presently contain an implementation of the Tauchen method for an AR(1) with gaussian-mixture innovations.\footnote{If anyone knows of code for this please let me know and I will adapt and add it.}
+We use the Farmer-Toda method to discretize the AR(1) with gaussian mixture shocks. The Rouwenhorst and Tauchen-Hussey methods cannot discretize this process as they are designed around just the first two moments. It is possible to extend the Tauchen method to AR(1) with gaussian mixture shocks, see \cite*{CivalesDiezCatalanFazilet2017}, and VFI Toolkit contains this as \textit{discretizeAR1wGM\_{}Tauchen} (and \textit{discretizeLifeCycleAR1wGM\_{}Tauchen} for the life-cycle version), but we use the Farmer-Toda method as it performs better.
 
 \subsection{Life-Cycle Model A3: Permanent (unit-root/random-walk) shocks}
-The only change we make from Life-Cycle Model 9 is that instead of $z$ being a AR(1) with iid normal innovations, we instead have $z$ follow a random-walk. We won't rewrite the value function problem itself, we just need to change the AR(1) process, $log(zprime)=\rho_z log(z) + \epsilon, \; \epsilon \sim N(0,\sigma_{\epsilon,z}^2)$, to instead be a (bounded) random walk process, $zprime=z+\epsilon_z$. Modelling permanent states typically requires more states for $z$ to remain accurate and we use 101, specifically $z\_{}grid=linspace(0.2,2,101)'$ (101 points equally spaced from 0.2 to 2, inclusive). We just need to set the transition matrix $\pi_z$ to be a (bounded) random walk. We will choose $\epsilon_z$ to be have a probability of 0.5 of staying at the current value of $z$, a probability of 0.25 of going one grid point lower, and a probability of 0.25 of going one grid point higher. At the minimum grid point we will have a probability of 0.5 of staying, and a probability of 0.5 of going one point higher. At the maximum grid point we will have a probability of 0.5 of staying, and a probability of 0.5 of going one point lower. Notice that this is a random walk, as $E[zprime|z]=z$, everywhere except at the maximum and minimum values, hence it acts as a random walk, except when it runs into the bounds.
+The only change we make from Life-Cycle Model 9 is that instead of $z$ being an AR(1) with iid normal innovations, we instead have $z$ follow a random-walk. We won't rewrite the value function problem itself, we just need to change the AR(1) process, $log(zprime)=\rho_z log(z) + \epsilon, \; \epsilon \sim N(0,\sigma_{\epsilon,z}^2)$, to instead be a (bounded) random walk process, $zprime=z+\epsilon_z$. Modelling permanent states typically requires more states for $z$ to remain accurate and we use 101, specifically $z\_{}grid=linspace(0.2,2,101)'$ (101 points equally spaced from 0.2 to 2, inclusive). We just need to set the transition matrix $\pi_z$ to be a (bounded) random walk. We will choose $\epsilon_z$ to be have a probability of 0.5 of staying at the current value of $z$, a probability of 0.25 of going one grid point lower, and a probability of 0.25 of going one grid point higher. At the minimum grid point we will have a probability of 0.5 of staying, and a probability of 0.5 of going one point higher. At the maximum grid point we will have a probability of 0.5 of staying, and a probability of 0.5 of going one point lower. Notice that this is a random walk, as $E[zprime|z]=z$, everywhere except at the maximum and minimum values, hence it acts as a random walk, except when it runs into the bounds.
 
 The only things we need to change in the code are n\_{}z, z\_{}grid, and pi\_z.
 
@@ -135,7 +165,7 @@ notice the difference from a standard AR(1) because $\rho_j$ and $\sigma_{\epsil
 
 Note that we enforce that the constant term is zero, so there is no 'drift' in the 'non-stationary AR(1)' process. We also need an initial condition, and we use $z_0=0$ (it has probability 1 of equaling zero), as in \cite*{FellaGallipoliPan2019}. In the codes this is the default setting, but other initial distributions for $z_0$ (or for $z_1$) can be implemented using the 'options' input.
 
-Note that the generalized-Rouwenhorst method and an extended Tauchen method also exist (both are in VFI Toolkit, but not used in any of these examples).
+Note that the generalized-Rouwenhorst method and an extended Tauchen method also exist (both are in VFI Toolkit, but not used in any of these examples). \cite*{Kirkby2025KFTT} provides detail on the KFTT discretization.
 
 \subsection{Life-Cycle Model A5i: Two Markov (z) shocks, independent}
 We now consider models with two exogenous Markov states, which we will call $z1$ and $z2$.
@@ -154,7 +184,7 @@ Notice that $z1$ and $z2$ are independent of each other.
 
 There are three changes we need to make to the codes to handle our two Markov exogenous states, $z1$ and $z2$. First is just putting $(...,z1,z2,...)$ as inputs to the ReturnFn and FnsToEvaluate. Second is to create $z\_{}grid$. Third is to create $pi\_{}z$.
 
-The two shocks are independent, so we can just use the Tanaka-Toda method to discretize and AR(1) for each of $z1$ and $z2$ separately, giving us $z1\_{}grid$, $z2\_{}grid$, $pi\_{}z1$, and $pi\_{}z2$.
+The two shocks are independent, so we can just use the Tanaka-Toda method to discretize an AR(1) for each of $z1$ and $z2$ separately, giving us $z1\_{}grid$, $z2\_{}grid$, $pi\_{}z1$, and $pi\_{}z2$.
 
 We just combine the two grids as a stacked column vector, $z\_{}grid=[z1\_{}grid; z2\_{}grid]$ ($z1\_{}grid$ and $z2\_{}grid$ are both column vectors, and we are just 'stacking' them one on top of the other). Note that $size(z\_{}grid)=sum(n\_{}z)-by-1$, this will always be true for stacked column vectors.
 
@@ -177,15 +207,15 @@ but if this is the 'grid' that $pi\_{}z$ is thinking about, we can just use it d
 
 So we set $z\_{}grid=[z1a,z2a; z1b,z2a; z1c,z2a; z1a,z2b; z1b,z2b; z1c,z2b]$. The interpretation is that the different rows index the possible combinations of $z1$ and $z2$ values, while the first column is all the $z1$ values and the second column is all the $z2$ values.
 
-VFI Toolkit recognizes based on the size of the $z\_{}grid$, which is now $prod(n\_{}z-by-length(n\_{}z)$ that this is a joint-grid and behaves appropriately.\footnote{Actually, internally VFI Toolkit converts everything into joint-grids and then works exclusively with joint-grids. Joint-grids are much more powerful/flexible in what kinds of things you can represent with joint-grids, as the next A5iii will make clear. But the stacked column vectors are much easier for users to setup and understand, as well as avoiding pointless duplication in the setup when the $z1$ and $z2$ grids are independent and we use the cross-product. So VFI Toolkit accepts the stacked column vectors, and internally just converts them to joint-grids and works with those. Internally the age-dependent joint-grids are referred to as $z\_{}gridvals\_{}J$, I called them gridvals instead of grid so I know they are joint-grids.}
+VFI Toolkit recognizes based on the size of the $z\_{}grid$, which is now $prod(n\_{}z)-by-length(n\_{}z)$ that this is a joint-grid and behaves appropriately.\footnote{Actually, internally VFI Toolkit converts everything into joint-grids and then works exclusively with joint-grids. Joint-grids are much more powerful/flexible in what kinds of things you can represent with joint-grids, as the next A5iii will make clear. But the stacked column vectors are much easier for users to setup and understand, as well as avoiding pointless duplication in the setup when the $z1$ and $z2$ grids are independent and we use the cross-product. So VFI Toolkit accepts the stacked column vectors, and internally just converts them to joint-grids and works with those. Internally the age-dependent joint-grids are referred to as $z\_{}gridvals\_{}J$, I called them gridvals instead of grid so I know they are joint-grids.}
 
 \subsubsection{Age-Dependent Joint-Grids}
 When we saw age-dependent shocks in Life-Cycle model A4, we essentially added an extra dimension to the end of $z\_{}grid$ and $pi\_{}z$ of length $N\_{}j$. The same thing applies for creating age-dependent shocks with joint-grids, we add model period as an extra dimension.
 
-So since a joint-grid was  $size(z\_{}grid)=prod(n\_{}z)-by-length(n\_{}z)$, we can set up an age-dependent joint-grid which will be $size(z\_{}grid\_{}J)=prod(n\_{}z)-by-length(n\_{}z)-by-N\_{}j$. Since $size(pi\_{}z)=prod(n\_{}z)-by-prod(n\_{}z)$ when using joint-grids, the age-dependent process will instead have $size(pi\_{}z\_{}J)=prod(n\_{}z)-by-prod(n\_{}z)-by-N\_{}j$. You just input these into commands as normal and based on their size VFI Toolkit understands to treat them as age-dependent shocks with joint-grids.
+So since a joint-grid was  $size(z\_{}grid)=prod(n\_{}z)-by-length(n\_{}z)$, we can set up an age-dependent joint-grid which will be $size(z\_{}grid\_{}J)=prod(n\_{}z)-by-length(n\_{}z)-by-N\_{}j$. Since $size(pi\_{}z)=prod(n\_{}z)-by-prod(n\_{}z)$ when using joint-grids, the age-dependent process will instead have $size(pi\_{}z\_{}J)=prod(n\_{}z)-by-prod(n\_{}z)-by-N\_{}j$ (you can also give just $N\_{}j-1$ in the third dimension, as the transition matrix in the final period is never used; the life-cycle discretization commands return $N\_{}j-1$). You just input these into commands as normal and based on their size VFI Toolkit understands to treat them as age-dependent shocks with joint-grids.
 
 \subsection{Life-Cycle Model A5iii: Two Markov (z) shocks, correlated-grids}
-The only change to the household problem from Life-Cycle Model A5iii is that we change the two Markov processes $z1$ and $z2$, so we will not repeat the setup.
+The only change to the household problem from Life-Cycle Model A5i is that we change the two Markov processes $z1$ and $z2$, so we will not repeat the setup.
 
 When we have two shocks that are correlated it makes sense to use a correlated joint-grid, as opposed to a cross-product grid (a.k.a. kronecker grid) as we have used until now. In a cross-product grid we choose, e.g., five points for $z1$ and three points for $z2$, and our grid on $(z1,z2)$ will be the cross-product of these, that is the 15 points we get from all combinations of the 5 points on $z1$ with the 3 points on $z2$. But when the shocks are correlated this may not make much sense as a grid. Imagine that the two shocks have a strong positive correlation. Then it is a waste to have a point on the grid which is a small value for $z1$ and a large value for $z2$, as this will essentially never occur; a cross-product grid when the shocks are highly correlated will have many points with essentially zero weight. We can avoid this problem by using a joint-grid, which in our present example would involve 25 points on $(z1,z2)$ chosen to reflect the correlation.
 
@@ -208,13 +238,13 @@ This modelling technique originates with \cite*{Imrohoroglu1989} - "Cost of busi
 \subsection{Life-Cycle Model A6: Two i.i.d. (e) shocks, independent}
 The model is the same as in Life-Cycle model A5i, except that we now use two i.i.d. shocks, $e1$ and $e2$, instead of two Markovs.
 
-There are three changes we need to make to the codes to handle our two i.i.d. exogenous states, $e1$ and $e2$. First is just putting $(...,e1,e2,...)$ as inputs to the ReturnFn and FnsToEvaluate. Second is to create $e\_{}grid$. Third is to create $pi\_{}e$. Note the similarities to using two Markovs.
+There are three changes we need to make to the codes to handle our two i.i.d.\ exogenous states, $e1$ and $e2$. First is just putting $(...,e1,e2,...)$ as inputs to the ReturnFn and FnsToEvaluate. Second is to create $e\_{}grid$. Third is to create $pi\_{}e$. Note the similarities to using two Markovs.
 
-The two shocks are independent, we will assume the first i.i.d. shock, $e1$ is normally distributed and use Tanaka-Toda to discretize it to get $e1\_{}grid$ and $pi\_{}e1$. We assume the second i.i.d. shock, $e2$, is uniformly distributed and manually create $e2\_{}grid$ and $pi\_{}e2$
+The two shocks are independent, we will assume the first i.i.d. shock, $e1$ is normally distributed and use Tanaka-Toda to discretize it to get $e1\_{}grid$ and $pi\_{}e1$. We assume the second i.i.d.\ shock, $e2$, is uniformly distributed and manually create $e2\_{}grid$ and $pi\_{}e2$
 
 We just combine the two grids as a stacked column vector, $e\_{}grid=[e1\_{}grid; e2\_{}grid]$ Note that $size(e\_{}grid)=sum(n\_{}e)-by-1$, this will always be true for stacked column vectors.
 
-We also combine the two probabilities (they are column vectors), as $pi\_{}e=kron(pi\_{}e2,pi\_{}e1)$, taking the kronecker product, notice that they are in reverse order. Note that $size(pi\_{}e)=prod(n\_{}z)-by-1$, which is always true of probabilities for i.i.d. variables across all possible setups.
+We also combine the two probabilities (they are column vectors), as $pi\_{}e=kron(pi\_{}e2,pi\_{}e1)$, taking the kronecker product, notice that they are in reverse order. Note that $size(pi\_{}e)=prod(n\_{}e)-by-1$, which is always true of probabilities for i.i.d. variables across all possible setups.
 
 Note: we actually just reuse the $ReturnFn$ from Life-Cycle model A5i, since viewed from inside the return function there is no distinction between Markov and i.i.d variables.
 
@@ -315,10 +345,10 @@ Obviously this idea can be trivially extended to turn, e.g., a third-order Marko
 \textit{\textbf{Life-Cycle Model A10: idiosyncratic shock, AR(2)}}
 We will provide an example that takes Life-Cycle Model 9 and makes the sole change of switching from an AR(1) process for the exogenous shock on (log) labor productivity units $z$ to instead being an AR(2) process.
 \begin{equation*}
- z_t=\rho_{z,1} z_{t-1} + \rho_{z,2} z_{t-2}
+ z_t=\rho_{z,1} z_{t-1} + \rho_{z,2} z_{t-2} + \epsilon_t, \quad \epsilon_t \sim N(0,\sigma_{z,\epsilon}^2)
 \end{equation*}
 
-We can use the Farmer-Toda method to discretize this, the command we use is actually for a more general AR(p) process with gaussian mixture innovations, but we will just use an AR(2) with gaussian innovations (we will have to code it as a 'mixture of one normal').
+We can use the Farmer-Toda method to discretize this, using \textit{discretizeARp\_{}FarmerToda}, which is for a general AR(p) process with gaussian innovations; here $p=2$. (For an AR(p) with gaussian-mixture innovations there is \textit{discretizeARpwGM\_{}FarmerToda}.)
 
 The Farmer-Toda method creates a first-order Markov process on $(z_t,z_{t-1})$, which we will refer to in the codes as $(z_1,z_2)$. Note that while both $z_1$ and $z_2$ are exogenous state variables the return function will only actually use the current value $z_1$ (which represents $z_t$); both have to be passed as inputs to the return function as they are both states, but only one ends up being used in the return function (the other sill matters for things like expectations).
 

@@ -78,11 +78,10 @@ Params.wg3=Params.sigma; % By using the same curvature as the utility of consump
 a_grid=10*(linspace(0,1,n_a).^3)'; % The ^3 means most points are near zero, which is where the derivative of the value fn changes most.
 
 % Discretize the AR(2) process z
-[z_grid,pi_z] = discretizeARpwGM_FarmerToda(0,Params.Rho_z,1,0,Params.sigma_epsilon_z,n_z);
-% Note: discretizeARpwGM_FarmerToda requires that the same grid size be
+[z_grid,pi_z] = discretizeARp_FarmerToda(0,Params.Rho_z,Params.sigma_epsilon_z,n_z);
+% Note: discretizeARp_FarmerToda requires that the same grid size be
 % used for every 'dimension' (with AR(p) there will be p dimensions)
-
-% [z_grid,pi_z]=discretizeARpwGM_FarmerToda(0,Params.rho_z,Params.sigma_epsilon_z,n_z);
+% (For an AR(p) with gaussian-mixture innovations use discretizeARpwGM_FarmerToda)
 z_grid=exp(z_grid); % Take exponential of the grid
 % Skip normalizing z1 and z2
 
