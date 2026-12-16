@@ -12,7 +12,7 @@ vfoptions.WarmGlowBequestsFn=@(aprime,wg1,wg2,sigma,agej,J) LifeCycleModel33_War
 % also multiplying the whole thing by wg1, which is thus a parameter that
 % controls the strength of the bequest motive. wg2 makes bequests a luxury good.
 Params.wg1=1; % (relative) importance of bequests
-Params.wg2=3; % degree to which bequests are a luxury good (>=1; =1 would be a normal good)
+Params.wg2=3; % degree to which bequests are a luxury good (>0; larger wg2 makes bequests more of a luxury)
 
 %% How does VFI Toolkit think about this?
 %

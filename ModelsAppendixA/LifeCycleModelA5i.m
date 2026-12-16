@@ -121,7 +121,7 @@ Params.sj(end)=0; % In the present model the last period (j=J) value of sj is ac
 
 % Warm glow of bequest
 Params.wg1=0.3; % (relative) importance of bequests
-Params.wg2=3; % degree to which bequests are a luxury good (>=1; =1 would be a normal good)
+Params.wg2=3; % degree to which bequests are a luxury good (>0; larger wg2 makes bequests more of a luxury)
 Params.wg3=Params.sigma; % By using the same curvature as the utility of consumption it makes it much easier to guess appropriate parameter values for the warm glow
 
 %% Grids

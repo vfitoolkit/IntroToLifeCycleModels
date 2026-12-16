@@ -17,8 +17,13 @@ Params.J=100-Params.agejshifter; % =81, Number of period in life-cycle
 
 % Grid sizes to use
 n_d=51; % Endogenous labour choice (fraction of time worked)
-n_a=201; % Endogenous asset holdings
 n_z=21; % Exogenous labor productivity units shock
+% Divide-and-conquer only pays off when the problem is large relative to the GPU (for small problems it is slower).
+% Without divide-and-conquer each period holds two n_d-by-n_a-by-n_a-by-n_z arrays (8 bytes per number), so we choose
+% n_a so that each is about an eighth of the GPU memory: large enough that divide-and-conquer is faster, small enough
+% that solving without divide-and-conquer still fits on the GPU.
+gpu=gpuDevice();
+n_a=floor(sqrt((gpu.AvailableMemory/8)/(8*n_d*n_z))) % Endogenous asset holdings
 N_j=Params.J; % Number of periods in finite horizon
 
 %% Parameters
@@ -63,7 +68,7 @@ Params.sj(end)=0; % In the present model the last period (j=J) value of sj is ac
 
 % Warm glow of bequest
 Params.wg1=0.3; % (relative) importance of bequests
-Params.wg2=3; % degree to which bequests are a luxury good (>=1; =1 would be a normal good)
+Params.wg2=3; % degree to which bequests are a luxury good (>0; larger wg2 makes bequests more of a luxury)
 Params.wg3=Params.sigma; % By using the same curvature as the utility of consumption it makes it much easier to guess appropriate parameter values for the warm glow
 
 
@@ -99,7 +104,7 @@ vftime1=toc
 
 %% Solve the value function iteration problem, with divide-and-conquer
 vfoptions.divideandconquer=1; % turn on divide-and-conquer, speeds up runtimes by exploiting (conditional) monotonicity
-% vfoptions.level1n=round(sqrt(n_a)); % default, number of points in 'first level' when performing divide-and-conquer (setting this is optional, different values will slightly change gpu memory use and runtimes)
+% vfoptions.level1n=floor(sqrt(n_a)); % default, number of points in 'first level' when performing divide-and-conquer (setting this is optional, different values will slightly change gpu memory use and runtimes)
 tic;
 [V2, Policy2]=ValueFnIter_Case1_FHorz(n_d,n_a,n_z,N_j, d_grid, a_grid, z_grid, pi_z, ReturnFn, Params, DiscountFactorParamNames, [], vfoptions);
 vftime2=toc
@@ -111,3 +116,28 @@ max(abs(Policy1(:)-Policy2(:))) % equals zero, so policy fn is identical when we
 
 % Because Policy is not changed by the use of divide-and-conquer (neither its values, nor its size/interpretation), we do not need to tell simoptions about
 % it: any subsequent commands like StationaryDist, LifeCycleProfiles, etc. work exactly the same as without divide-and-conquer.
+
+%% Divide-and-conquer can be slower when the model is 'small' relative to the GPU
+% Without divide-and-conquer the GPU solves each period in one go. Divide-and-conquer instead solves each period in many
+% smaller pieces (one per interval between the first layer points), and each piece has a fixed overhead on the GPU. When
+% the model is 'small' relative to the GPU these overheads dominate, and divide-and-conquer can actually be slower.
+% To see this we solve the same model again, but with only 31 points on assets.
+n_a_small=31;
+a_grid_small=10*(linspace(0,1,n_a_small).^3)';
+
+disp('Solve the small model, without divide-and-conquer')
+vfoptions=struct(); % Just using the defaults.
+tic;
+[V3, Policy3]=ValueFnIter_Case1_FHorz(n_d,n_a_small,n_z,N_j, d_grid, a_grid_small, z_grid, pi_z, ReturnFn, Params, DiscountFactorParamNames, [], vfoptions);
+vftime3=toc
+
+disp('Solve the small model, with divide-and-conquer')
+vfoptions.divideandconquer=1;
+tic;
+[V4, Policy4]=ValueFnIter_Case1_FHorz(n_d,n_a_small,n_z,N_j, d_grid, a_grid_small, z_grid, pi_z, ReturnFn, Params, DiscountFactorParamNames, [], vfoptions);
+vftime4=toc
+% Compare vftime3 and vftime4: for this small model divide-and-conquer is likely to be slower (vftime4>vftime3), whereas for the
+% larger model above it was faster (vftime2<vftime1). Exactly where 'small' ends depends on your GPU.
+
+max(abs(V3(:)-V4(:))) % still equals zero, divide-and-conquer gives the same solution, it is just slower here
+max(abs(Policy3(:)-Policy4(:))) % still equals zero

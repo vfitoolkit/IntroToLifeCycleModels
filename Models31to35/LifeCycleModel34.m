@@ -13,7 +13,7 @@ vfoptions.survivalprobability='sj';
 % Warm-glow of bequests, exactly as in Life-Cycle Model 33 (bequests are a luxury good)
 vfoptions.WarmGlowBequestsFn=@(aprime,wg1,wg2,sigma,agej,J) LifeCycleModel33_WarmGlowBequestsFn(aprime,wg1,wg2,sigma,agej,J);
 Params.wg1=1; % (relative) importance of bequests
-Params.wg2=3; % degree to which bequests are a luxury good (>=1; =1 would be a normal good)
+Params.wg2=3; % degree to which bequests are a luxury good (>0; larger wg2 makes bequests more of a luxury)
 
 %% How does VFI Toolkit think about this?
 %
