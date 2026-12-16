@@ -60,7 +60,7 @@ where $W(aprime)$ is the warm-glow of bequest function.
 
 The question is then just what we want to use as the warm-glow of bequest function. The most obvious choice is the utility function, modified so that bequests are a luxury good (as in Life-Cycle Model 7), and thus we get,
 \\ \textit{vfoptions.WarmGlowBequestsFn}$= wg1*\frac{(1+aprime/wg2)^{1-\sigma}}{1-\sigma}$
-\\ \noindent Notice that this is the utility function in terms of $1+aprime/wg2$, where $wg2$ controls the degree to which bequests are a luxury good ($\geq 1$; $=1$ would be a normal good), and also has a parameter $wg1$ multiplying it that we can use to control the strength of the bequest motive. Any alternative function could be used for the warm-glow of bequests, which has as inputs the next period endogenous state ($aprime$) and any parameters.
+\\ \noindent Notice that this is the utility function in terms of $1+aprime/wg2$, where $wg2>0$ controls the degree to which bequests are a luxury good (a larger $wg2$ makes bequests more of a luxury; as $wg2$ goes to zero, with $wg1$ rescaled, bequests become proportional to wealth, just like consumption), and also has a parameter $wg1$ multiplying it that we can use to control the strength of the bequest motive. Any alternative function could be used for the warm-glow of bequests, which has as inputs the next period endogenous state ($aprime$) and any parameters.
 
 Because we already had to specify the conditional survival probabilities when using Epstein-Zin preferences this warm-glow of bequest function is simply evaluated whenever there is a non-zero risk of death (when the conditional survival probability is less than one).
 

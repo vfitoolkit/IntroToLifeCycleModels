@@ -32,6 +32,8 @@
 
 \usepackage{hyperref}
 \usepackage{xurl}
+% DOIs in the references as links to https://doi.org/ (plainnat's \doi is a \providecommand, so this one is used)
+\newcommand{\doi}[1]{doi: \href{https://doi.org/#1}{\nolinkurl{#1}}}
 \hypersetup{
   pdftitle={Life-Cycle Models},    % title
   pdfauthor={Robert Kirkby},     % author
